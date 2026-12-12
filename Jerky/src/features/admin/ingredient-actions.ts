@@ -1,15 +1,8 @@
 "use server";
 
-import { redirect } from "next/navigation";
+import { requireAdmin } from "@/features/auth/guards";
 import { prisma } from "@/lib/db/prisma";
-import { getSession } from "@/features/auth/session";
 import type { IngredientItem } from "./recipe";
-
-async function requireAdmin() {
-  const session = await getSession();
-  if (!session || session.role !== "ADMIN") redirect("/pl/login?next=/pl/admin");
-  return session;
-}
 
 async function ingredients() {
   return prisma.ingredient.findMany({

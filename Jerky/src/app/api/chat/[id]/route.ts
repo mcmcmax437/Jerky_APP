@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { accessibleThread } from "@/features/chat/access";
 import { getChatMessages } from "@/features/chat/queries";
 
 /** The client widget polls this every few seconds, so nothing here may be cached. */
@@ -7,11 +8,13 @@ export async function GET(
   context: { params: Promise<{ id: string }> },
 ) {
   const { id } = await context.params;
-  if (!/^[0-9a-z]{20,40}$/.test(id)) {
+  // Only the owner of the thread may read it; anyone else gets the same 404 as a wrong id.
+  const thread = await accessibleThread(id);
+  if (!thread) {
     return new NextResponse(null, { status: 404, headers: { "Cache-Control": "no-store" } });
   }
 
-  const messages = await getChatMessages(id);
+  const messages = await getChatMessages(thread);
   const body = messages.map((item) => ({
     id: item.id,
     body: item.body,

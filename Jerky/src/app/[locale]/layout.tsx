@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import Script from "next/script";
+import { analyticsConfig } from "@/lib/analytics";
 import { CartProvider } from "@/features/cart/cart-context";
 import { isSiteClosed } from "@/features/admin/queries";
 import { recordVisit } from "@/features/site/visits";
@@ -10,6 +12,7 @@ import { Header } from "@/components/layout/Header";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { isLocale } from "@/lib/i18n/locales";
 import { readLocale } from "@/lib/i18n/request";
+import { languageAlternates, ogLocale, privatePrefixes, stripLocale } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +24,22 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = getDictionary(locale);
-  return { description: dict.meta.description };
+  const rest = stripLocale((await headers()).get("x-pathname") ?? "") ?? "";
+  const isPrivate = privatePrefixes.some((prefix) => rest === prefix || rest.startsWith(`${prefix}/`));
+  // Keys are added only when set: an explicit undefined would drop what the root layout set (robots).
+  return {
+    description: dict.meta.description,
+    ...(isPrivate
+      ? { robots: { index: false, follow: false } }
+      : { alternates: { canonical: `/${locale}${rest}`, languages: languageAlternates(rest) } }),
+    openGraph: {
+      type: "website",
+      siteName: dict.meta.siteName,
+      locale: ogLocale(locale),
+      description: dict.meta.description,
+      images: [{ url: "/home/hero-jerky-16x9.jpg" }],
+    },
+  };
 }
 
 export function generateStaticParams() {
@@ -61,8 +79,11 @@ export default async function LocaleLayout({
     );
   }
 
+  const analytics = analyticsConfig();
+
   return (
     <>
+      {analytics ? <Script src={analytics.src} data-website-id={analytics.websiteId} strategy="afterInteractive" /> : null}
       <a
         href="#content"
         className="absolute left-4 top-4 -translate-y-24 bg-ivory-100 px-3 py-2 text-sm text-text-dark focus:translate-y-0"

@@ -1,17 +1,11 @@
 "use server";
 
+import { requireAdmin } from "@/features/auth/guards";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
 import { isLocale, type Locale } from "@/lib/i18n/locales";
-import { getSession } from "@/features/auth/session";
 import { parseRecipeForm, type RecipeDraft } from "./recipe";
 import { recipePhotoIsInvalid, removeRecipePhoto, saveRecipePhoto } from "./recipe-photo";
-
-async function requireAdmin() {
-  const session = await getSession();
-  if (!session || session.role !== "ADMIN") redirect("/pl/login?next=/pl/admin");
-  return session;
-}
 
 function localeFrom(formData: FormData): Locale {
   const value = String(formData.get("locale") ?? "pl");

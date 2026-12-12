@@ -19,7 +19,7 @@ export default async function AdminVisitorsPage({
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ range?: string }>;
 }) {
-  const { locale, dict } = await readLocale(params);
+  const { dict } = await readLocale(params);
   const query = await searchParams;
   const days = ranges.find((item) => String(item) === query.range) ?? 30;
   const counts = await listVisitCounts(days);

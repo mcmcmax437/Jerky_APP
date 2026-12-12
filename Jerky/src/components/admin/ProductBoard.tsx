@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
+import { useLayoutEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Price } from "@/components/product/Price";
@@ -46,13 +46,18 @@ export function ProductBoard({
   const startOrder = useRef<string[] | null>(null);
   const positions = useRef(new Map<string, DOMRect>());
   const shopRef = useRef(shop);
-  shopRef.current = shop;
+  useLayoutEffect(() => {
+    shopRef.current = shop;
+  }, [shop]);
   const rest = products.filter((item) => !item.published);
   const rows = [...shop, ...rest];
 
-  useEffect(() => {
+  // New products from the server replace the local order.
+  const [shopSource, setShopSource] = useState(products);
+  if (shopSource !== products) {
+    setShopSource(products);
     setShop(products.filter((item) => item.published));
-  }, [products]);
+  }
 
   useLayoutEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>("[data-product-id]");

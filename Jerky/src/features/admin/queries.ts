@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db/prisma";
 import { catalogPackshot } from "@/features/catalog/packshots";
-import { defaultLocale, isLocale } from "@/lib/i18n/locales";
+import { isLocale } from "@/lib/i18n/locales";
 import { meatTypes, type MeatTypeName } from "./recipe";
 import { isOrderStatus, type OrderStatusName } from "./order-status";
 
@@ -361,12 +361,17 @@ export async function isSiteClosed() {
   return setting?.value === "1";
 }
 
+/** Waiting reviews first, then the newest. */
 export async function listAdminReviews() {
-  return prisma.customerReview.findMany({
-    orderBy: { createdAt: "desc" },
-    take: 50,
-    include: { product: { select: { slug: true, translations: { select: { locale: true, name: true } } } } },
-  });
+  const include = {
+    product: { select: { slug: true, translations: { select: { locale: true, name: true } } } },
+    order: { select: { id: true, number: true } },
+  };
+  const [pending, rest] = await Promise.all([
+    prisma.customerReview.findMany({ where: { status: "PENDING" }, orderBy: { createdAt: "asc" }, include }),
+    prisma.customerReview.findMany({ where: { status: { not: "PENDING" } }, orderBy: { createdAt: "desc" }, take: 100, include }),
+  ]);
+  return [...pending, ...rest];
 }
 
 export async function listAccountOrders(userId: string, email: string) {

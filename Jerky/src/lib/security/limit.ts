@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { prisma } from "@/lib/db/prisma";
+import { clientIpFrom } from "./client-ip";
 
 export type RateRule = {
   limit: number;
@@ -14,9 +15,12 @@ export const buckets = {
   supportUser: { limit: 5, windowMs: 60 * 60_000, lockMs: 60 * 60_000 },
   supportIp: { limit: 8, windowMs: 60 * 60_000, lockMs: 60 * 60_000 },
   checkoutIp: { limit: 8, windowMs: 60 * 60_000, lockMs: 60 * 60_000 },
+  // Guessing promo codes: a person tries a few, a script tries thousands.
+  promoIp: { limit: 20, windowMs: 60 * 60_000, lockMs: 60 * 60_000 },
   passwordUser: { limit: 8, windowMs: 15 * 60_000, lockMs: 15 * 60_000 },
   chatIp: { limit: 20, windowMs: 10 * 60_000, lockMs: 30 * 60_000 },
   chatUser: { limit: 20, windowMs: 10 * 60_000, lockMs: 30 * 60_000 },
+  reviewUser: { limit: 5, windowMs: 60 * 60_000, lockMs: 60 * 60_000 },
 } as const satisfies Record<string, RateRule>;
 
 type RateState = {
@@ -81,10 +85,5 @@ export function isSpamTrap(value: unknown) {
 }
 
 export async function clientAddress() {
-  const headerList = await headers();
-  const forwarded = headerList.get("x-forwarded-for")?.split(",")[0]?.trim();
-  if (forwarded && forwarded.length <= 80 && !/\s/.test(forwarded)) return forwarded;
-  const real = headerList.get("x-real-ip")?.trim();
-  if (real && real.length <= 80 && !/\s/.test(real)) return real;
-  return "local";
+  return clientIpFrom(await headers()) ?? "local";
 }

@@ -1,16 +1,10 @@
 "use server";
 
+import { requireAdmin } from "@/features/auth/guards";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
 import { isLocale, type Locale } from "@/lib/i18n/locales";
-import { getSession } from "@/features/auth/session";
 import { parsePurchaseQr } from "./purchase-qr";
-
-async function requireAdmin() {
-  const session = await getSession();
-  if (!session || session.role !== "ADMIN") redirect("/pl/login?next=/pl/admin/costs");
-  return session;
-}
 
 function localeFrom(formData: FormData): Locale {
   const value = String(formData.get("locale") ?? "pl");
@@ -24,7 +18,7 @@ function parseDate(value: string) {
 }
 
 export async function createPurchase(formData: FormData) {
-  await requireAdmin();
+  await requireAdmin("/pl/admin/costs");
   const locale = localeFrom(formData);
   const name = String(formData.get("name") ?? "").trim();
   const ingredientId = String(formData.get("ingredientId") ?? "").trim();
@@ -72,7 +66,7 @@ export async function createPurchase(formData: FormData) {
 }
 
 export async function addPurchaseFromQr(formData: FormData) {
-  await requireAdmin();
+  await requireAdmin("/pl/admin/costs");
   const locale = localeFrom(formData);
   const parsed = parsePurchaseQr(String(formData.get("code") ?? ""));
   if (!parsed) redirect(`/${locale}/admin/costs?error=qr`);
@@ -94,7 +88,7 @@ export async function addPurchaseFromQr(formData: FormData) {
 }
 
 export async function deletePurchase(formData: FormData) {
-  await requireAdmin();
+  await requireAdmin("/pl/admin/costs");
   const locale = localeFrom(formData);
   const id = String(formData.get("id") ?? "");
   if (id) await prisma.purchasedProduct.deleteMany({ where: { id } });

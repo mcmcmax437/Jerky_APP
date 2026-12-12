@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { clientIpFrom } from "@/lib/security/client-ip";
 
 const floodWindowMs = 10_000;
 const floodMax = 120;
@@ -18,8 +19,8 @@ function isAppDataRead(request: NextRequest) {
 
 function flooded(request: NextRequest) {
   const now = Date.now();
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  if (!ip || ip.length > 80) return false;
+  const ip = clientIpFrom(request.headers);
+  if (!ip) return false;
   const current = floods.get(ip);
   if (!current || now - current.start > floodWindowMs) {
     floods.set(ip, { count: 1, start: now });
@@ -35,6 +36,7 @@ function flooded(request: NextRequest) {
 }
 
 const locales = ["pl", "uk", "en"] as const;
+const adminPath = /^\/(pl|uk|en)\/admin(\/|$)/;
 type Locale = (typeof locales)[number];
 
 function localeFromPath(pathname: string): Locale | undefined {
@@ -45,7 +47,7 @@ function localeFromPath(pathname: string): Locale | undefined {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const isAdmin = pathname === "/admin" || pathname.includes("/admin/") || pathname.endsWith("/admin");
+  const isAdmin = adminPath.test(pathname);
   if (!isAdmin && !isAppDataRead(request) && flooded(request)) {
     return new NextResponse("Too many requests", { status: 429, headers: { "Retry-After": "10" } });
   }
@@ -64,5 +66,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|api/|demo/|home/|catalog/|icon.svg|favicon.ico).*)"],
+  matcher: ["/((?!_next/static|_next/image|api/|demo/|home/|catalog/|icon.svg|favicon.ico|robots.txt|sitemap.xml).*)"],
 };

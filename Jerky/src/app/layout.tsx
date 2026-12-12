@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import { headers } from "next/headers";
 import Script from "next/script";
 import "./globals.css";
+import { siteIndexable, siteOrigin } from "@/lib/site";
 
 const display = Playfair_Display({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -18,13 +19,17 @@ const sans = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "JERKY",
-    template: "%s · JERKY",
-  },
-  robots: { index: false, follow: false },
-};
+export function generateMetadata(): Metadata {
+  return {
+    metadataBase: new URL(siteOrigin()),
+    title: {
+      default: "JERKY",
+      template: "%s · JERKY",
+    },
+    // Closed to search engines until SITE_INDEXABLE=1 (see lib/site.ts).
+    robots: siteIndexable() ? { index: true, follow: true } : { index: false, follow: false },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",

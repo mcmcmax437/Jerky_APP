@@ -46,22 +46,14 @@ fi
 
 node deploy/ensure-database.mjs
 npm ci
-set +e
-migrate_log=$(npx prisma migrate deploy --config prisma7.config.ts 2>&1)
-migrate_status=$?
-set -e
-printf '%s\n' "$migrate_log"
-if [ "$migrate_status" != "0" ]; then
-  if printf '%s\n' "$migrate_log" | grep -q "20261105163851_order_prices_optional"; then
-    npx prisma migrate resolve --rolled-back 20261105163851_order_prices_optional --config prisma7.config.ts
-    npx prisma migrate deploy --config prisma7.config.ts
-  else
-    exit "$migrate_status"
-  fi
-fi
+# A dump before every migration, so a bad one can be rolled back by hand.
+bash deploy/backup.sh pre-migrate
+npx prisma migrate deploy --config prisma7.config.ts
 npx tsx deploy/ensure-admin.ts
 npx tsx deploy/ensure-catalog.ts
-npm run build
+# Build next to the running site: it keeps serving the old .next until the swap below.
+rm -rf .next-new
+NEXT_DIST_DIR=.next-new npm run build
 
 echo "=== listening sockets ==="
 ss -ltnp || true
@@ -126,8 +118,16 @@ if [ -n "$pid" ]; then
 fi
 
 sed "s/__PORT__/${port}/g" deploy/jerky.service > /etc/systemd/system/jerky.service
+cp deploy/jerky-backup.service /etc/systemd/system/jerky-backup.service
+cp deploy/jerky-backup.timer /etc/systemd/system/jerky-backup.timer
 systemctl daemon-reload
 systemctl enable jerky
+systemctl enable --now jerky-backup.timer
+
+# Keep the previous build for an automatic rollback.
+rm -rf .next-prev
+if [ -d .next ]; then mv .next .next-prev; fi
+mv .next-new .next
 systemctl restart jerky
 
 if command -v nginx >/dev/null 2>&1; then
@@ -174,6 +174,18 @@ EOF
       ' "$site" > "$site.jerky-new"
       mv "$site.jerky-new" "$site"
     fi
+    # The app trusts X-Real-IP for rate limits, so nginx must always overwrite it.
+    if ! grep -q 'proxy_set_header X-Real-IP $remote_addr;' "$site"; then
+      awk '
+        /proxy_pass http:\/\/127\.0\.0\.1:/ {
+          print
+          print "        proxy_set_header X-Real-IP $remote_addr;"
+          next
+        }
+        { print }
+      ' "$site" > "$site.jerky-new"
+      mv "$site.jerky-new" "$site"
+    fi
     if ! grep -q "X-Content-Type-Options" "$site"; then
       awk '
         /server_name/ {
@@ -182,6 +194,18 @@ EOF
           print "    add_header X-Frame-Options \"SAMEORIGIN\" always;"
           print "    add_header Referrer-Policy \"strict-origin-when-cross-origin\" always;"
           print "    add_header Permissions-Policy \"camera=(self), microphone=(), geolocation=()\" always;"
+          next
+        }
+        { print }
+      ' "$site" > "$site.jerky-new"
+      mv "$site.jerky-new" "$site"
+    fi
+    # HSTS only once HTTPS works; browsers ignore it on plain HTTP anyway.
+    if [ -f "$cert" ] && grep -q "ssl_certificate" "$site" && ! grep -q "Strict-Transport-Security" "$site"; then
+      awk '
+        /server_name/ {
+          print
+          print "    add_header Strict-Transport-Security \"max-age=31536000\" always;"
           next
         }
         { print }
@@ -215,6 +239,15 @@ if [ "$ok" != "1" ]; then
   echo "Jerky did not answer on 127.0.0.1:${port}."
   systemctl status jerky --no-pager || true
   journalctl -u jerky -n 80 --no-pager || true
+  if [ -d .next-prev ]; then
+    # Only the build is rolled back. Migrations stay applied; storage/backups has the dump from before them.
+    echo "Rolling back to the previous build."
+    systemctl stop jerky || true
+    rm -rf .next-failed
+    mv .next .next-failed
+    mv .next-prev .next
+    systemctl start jerky
+  fi
   exit 1
 fi
 

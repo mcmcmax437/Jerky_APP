@@ -4,12 +4,10 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
 import { isLocale, type Locale } from "@/lib/i18n/locales";
 import { getSession } from "@/features/auth/session";
+import { after } from "next/server";
+import { mailNewChat } from "@/features/notifications/mails";
 import { buckets, clientAddress, isLocked, isSpamTrap, take } from "@/lib/security/limit";
-
-/** Thread ids are cuids: lowercase letters and digits. */
-function threadIsValid(value: string) {
-  return /^[0-9a-z]{20,40}$/.test(value);
-}
+import { accessibleThread, rememberGuestThread, threadIdIsValid } from "./access";
 
 async function floodGate(locale: Locale) {
   const ip = await clientAddress();
@@ -24,7 +22,7 @@ export async function sendChatMessage(formData: FormData) {
   const message = String(formData.get("message") ?? "").trim();
 
   if (message.length < 2 || message.length > 1000) redirect(`/${locale}/chat?error=message`);
-  if (threadId && !threadIsValid(threadId)) redirect(`/${locale}/chat?error=failed`);
+  if (threadId && !threadIdIsValid(threadId)) redirect(`/${locale}/chat?error=failed`);
 
   await floodGate(locale);
 
@@ -42,15 +40,17 @@ export async function sendChatMessage(formData: FormData) {
       },
       select: { id: true },
     });
+    if (!session) await rememberGuestThread(started.id);
+    after(() => mailNewChat(session?.name ?? null, message));
     redirect(`/${locale}/chat?t=${started.id}`);
   }
 
-  if (!threadIsValid(threadId)) redirect(`/${locale}/chat?error=failed`);
-  const thread = await prisma.chatThread.findUnique({ where: { id: threadId }, select: { id: true } });
+  // Only the owner of the thread may write to it (see access.ts).
+  const thread = await accessibleThread(threadId);
   if (!thread) redirect(`/${locale}/chat?error=failed`);
 
   await prisma.chatMessage.create({
-    data: { threadId: thread.id, authorId: session?.id, body: message },
+    data: { threadId: thread, authorId: session?.id, body: message },
   });
-  redirect(`/${locale}/chat?t=${thread.id}`);
+  redirect(`/${locale}/chat?t=${thread}`);
 }

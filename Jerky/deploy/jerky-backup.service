@@ -1,0 +1,7 @@
+[Unit]
+Description=Jerky database and uploads backup
+After=mysql.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /usr/src/Jerky_web/Jerky_APP/Jerky/deploy/backup.sh daily

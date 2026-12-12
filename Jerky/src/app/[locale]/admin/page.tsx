@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Desk } from "@/components/admin/Desk";
 import { RangeSelect } from "@/components/admin/RangeSelect";
 import { adminPulse } from "@/features/admin/queries";
+import { listLowStock } from "@/features/batches/stock-queries";
 import { readLocale } from "@/lib/i18n/request";
 
 const ranges = [7, 30, 90] as const;
@@ -25,7 +27,7 @@ export default async function AdminHomePage({
   const { locale, dict } = await readLocale(params);
   const query = await searchParams;
   const days = ranges.find((item) => String(item) === query.range) ?? 30;
-  const pulse = await adminPulse(days);
+  const [pulse, lowStock] = await Promise.all([adminPulse(days), listLowStock()]);
   const copy = dict.admin.terminal;
 
   return (
@@ -41,6 +43,17 @@ export default async function AdminHomePage({
           options={ranges.map((item) => ({ value: String(item), label: copy.ranges[String(item) as "7" | "30" | "90"] }))}
         />
       </div>
+      {lowStock.length > 0 ? (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-chili/40 bg-chili/10 px-4 py-3 text-sm">
+          <span>
+            <strong className="font-semibold">{dict.stock.lowTitle}.</strong> {dict.stock.lowBody}{" "}
+            {lowStock.map((row) => row.name).join(", ")}
+          </span>
+          <Link href={`/${locale}/admin/warehouse`} className="text-[#e7d3bc] underline-offset-4 hover:underline">
+            {dict.stock.open} →
+          </Link>
+        </div>
+      ) : null}
       <div className="mt-6">
         <Desk locale={locale} dict={dict} pulse={pulse} />
       </div>

@@ -1,18 +1,12 @@
 "use server";
 
+import { requireAdmin } from "@/features/auth/guards";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
 import { isLocale, defaultLocale, type Locale } from "@/lib/i18n/locales";
-import { getSession } from "@/features/auth/session";
-
-async function requireAdmin() {
-  const session = await getSession();
-  if (!session || session.role !== "ADMIN") redirect("/pl/login?next=/pl/admin/settings");
-  return session;
-}
 
 export async function setPanelLocale(formData: FormData) {
-  await requireAdmin();
+  await requireAdmin("/pl/admin/settings");
   const requested = String(formData.get("locale") ?? "");
   const target: Locale = isLocale(requested) ? requested : defaultLocale;
   await prisma.adminSetting.upsert({
@@ -24,7 +18,7 @@ export async function setPanelLocale(formData: FormData) {
 }
 
 export async function setSiteClosed(formData: FormData) {
-  await requireAdmin();
+  await requireAdmin("/pl/admin/settings");
   const locale = String(formData.get("current") ?? "");
   const target = isLocale(locale) ? locale : defaultLocale;
   const closed = String(formData.get("closed") ?? "") === "1";

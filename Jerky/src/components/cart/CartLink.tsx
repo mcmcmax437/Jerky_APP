@@ -66,9 +66,12 @@ export function CartLink({
     setPhase((current) => (current === "open" ? "closing" : current));
   }
 
-  useEffect(() => {
+  // Close the panel on navigation (state adjusted during render, not in an effect).
+  const [shownPath, setShownPath] = useState(pathname);
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
     setPhase("closed");
-  }, [pathname]);
+  }
 
   useEffect(() => {
     const onAdded = () => {

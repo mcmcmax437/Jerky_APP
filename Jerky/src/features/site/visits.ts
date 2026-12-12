@@ -1,44 +1,37 @@
 import { prisma } from "@/lib/db/prisma";
 import { isLocale } from "@/lib/i18n/locales";
 
-const prefix = "visit:";
 const pathPattern = /^\/[a-z0-9/-]{0,60}$/;
 const dayMs = 24 * 60 * 60 * 1000;
 
-/** Counts are stored in AdminSetting as `visit:<locale>:<path>:<yyyy-mm-dd>`. */
+/** 00:00 UTC of the day that contains `time`, as the DATE column reads back. */
+function utcDay(time: number) {
+  return new Date(new Date(time).toISOString().slice(0, 10));
+}
+
 export async function recordVisit(locale: string, pathname: string) {
   if (!isLocale(locale) || !pathPattern.test(pathname)) return;
-  const key = `${prefix}${locale}:${pathname}:${new Date().toISOString().slice(0, 10)}`;
+  // Sent as text, so the driver cannot shift the date by the server time zone.
+  const day = new Date().toISOString().slice(0, 10);
   try {
-    const existing = await prisma.adminSetting.findUnique({ where: { key }, select: { value: true } });
-    if (existing) {
-      const hits = Number(existing.value);
-      await prisma.adminSetting.update({
-        where: { key },
-        data: { value: String(Number.isFinite(hits) ? hits + 1 : 1) },
-      });
-      return;
-    }
-    await prisma.adminSetting.create({ data: { key, value: "1" } });
+    // One atomic statement, so concurrent page views are never lost.
+    await prisma.$executeRaw`
+      INSERT INTO \`PageVisit\` (\`locale\`, \`path\`, \`day\`, \`hits\`)
+      VALUES (${locale}, ${pathname}, ${day}, 1)
+      ON DUPLICATE KEY UPDATE \`hits\` = \`hits\` + 1`;
   } catch {
     // A broken counter must never break a page render.
   }
 }
 
 export async function listVisitCounts(days: number) {
-  const cutoff = new Date(Date.now() - days * dayMs).toISOString().slice(0, 10);
-  const rows = await prisma.adminSetting.findMany({
-    where: { key: { startsWith: prefix } },
-    select: { key: true, value: true },
+  const rows = await prisma.pageVisit.findMany({
+    where: { day: { gte: utcDay(Date.now() - days * dayMs) } },
+    select: { locale: true, path: true, day: true, hits: true },
   });
 
   return rows.flatMap((row) => {
-    const parts = row.key.split(":");
-    if (parts.length !== 4) return [];
-    const [, locale, path, date] = parts;
-    const hits = Number(row.value);
-    if (!isLocale(locale) || !Number.isFinite(hits) || hits < 1) return [];
-    if (date < cutoff) return [];
-    return [{ locale, path, date, hits }];
+    if (!isLocale(row.locale) || row.hits < 1) return [];
+    return [{ locale: row.locale, path: row.path, date: row.day.toISOString().slice(0, 10), hits: row.hits }];
   });
 }

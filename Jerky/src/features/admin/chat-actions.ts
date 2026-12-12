@@ -1,20 +1,14 @@
 "use server";
 
+import { requireAdmin } from "@/features/auth/guards";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
 import { isLocale, type Locale } from "@/lib/i18n/locales";
-import { getSession } from "@/features/auth/session";
-
-async function requireAdmin(locale: Locale) {
-  const session = await getSession();
-  if (!session || session.role !== "ADMIN") redirect(`/pl/login?next=/${locale}/admin/support`);
-  return session;
-}
 
 export async function sendChatReply(formData: FormData) {
   const requested = String(formData.get("locale") ?? "pl");
   const locale: Locale = isLocale(requested) ? requested : "pl";
-  const session = await requireAdmin(locale);
+  const session = await requireAdmin(`/${locale}/admin/support`);
 
   const threadId = String(formData.get("t") ?? "");
   const message = String(formData.get("message") ?? "").trim();

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageBody, PageIntro } from "@/components/layout/PageIntro";
 import { ChatPanel } from "@/components/site/ChatPanel";
+import { accessibleThread, guestThreadId } from "@/features/chat/access";
 import { readLocale } from "@/lib/i18n/request";
 
 export async function generateMetadata({
@@ -21,8 +22,12 @@ export default async function ChatPage({
 }) {
   const { locale, dict } = await readLocale(params);
   const query = await searchParams;
-  const requested = query.t ?? "";
-  const id = /^[0-9a-z]{20,40}$/.test(requested) ? requested : "";
+  // A thread from the link opens only for its owner. Without one, a guest gets back
+  // the thread remembered in their cookie.
+  const id =
+    (await accessibleThread(query.t ?? "")) ??
+    (await accessibleThread(await guestThreadId())) ??
+    "";
   const copy = dict.chat;
   const errors = dict.account.errors;
 

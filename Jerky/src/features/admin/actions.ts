@@ -1,11 +1,13 @@
 "use server";
 
+import { requireAdmin } from "@/features/auth/guards";
+import { after } from "next/server";
+import { mailStatusChange } from "@/features/notifications/mails";
 import { revalidatePath } from "next/cache";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { isLocale, type Locale } from "@/lib/i18n/locales";
-import { getSession } from "@/features/auth/session";
 import { parsePriceMinor } from "./price";
 import { photoIsInvalid, removeUploadedPhoto, saveProductPhoto } from "./product-photo";
 import { isOrderStatus, type OrderStatusName } from "./order-status";
@@ -15,12 +17,6 @@ import { slotAssignments } from "./slots";
 
 const accents = ["bone", "teriyaki", "chili"] as const;
 const locales = ["pl", "uk", "en"] as const;
-
-async function requireAdmin() {
-  const session = await getSession();
-  if (!session || session.role !== "ADMIN") redirect("/pl/login?next=/pl/admin");
-  return session;
-}
 
 function localeFrom(formData: FormData): Locale {
   const value = String(formData.get("locale") ?? "pl");
@@ -58,6 +54,7 @@ export async function moveOrder(id: string, status: string) {
         events: { create: { fromStatus: order.status, toStatus: status } },
       },
     });
+    after(() => mailStatusChange(id, status));
   }
   revalidatePath("/", "layout");
   return true;
@@ -132,6 +129,7 @@ export async function setOrderStatus(formData: FormData) {
         events: { create: { fromStatus: order.status, toStatus: status } },
       },
     });
+    after(() => mailStatusChange(id, status));
   }
   redirect(`/${locale}/admin/orders/${id}`);
 }

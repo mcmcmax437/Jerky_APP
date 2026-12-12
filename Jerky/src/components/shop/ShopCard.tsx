@@ -27,11 +27,10 @@ export function ShopCard({
   const [showAdded, setShowAdded] = useState(false);
 
   useEffect(() => {
-    if (addedTick === 0) return;
-    setShowAdded(true);
+    if (!showAdded) return;
     const timer = window.setTimeout(() => setShowAdded(false), 1100);
     return () => window.clearTimeout(timer);
-  }, [addedTick]);
+  }, [addedTick, showAdded]);
 
   const src = product.images[0]?.src ?? catalogPackshot(product.slug);
   const badge = product.accent === "bone" ? dict.home.classic : product.accent === "teriyaki" ? dict.home.sweet : dict.home.hot;
@@ -48,6 +47,11 @@ export function ShopCard({
       </Link>
       <div className="flex flex-col gap-3 p-4 md:p-5">
         <h2 className="font-display text-[28px] leading-none font-medium md:text-[34px]">{product.name}</h2>
+        {product.approvedReviewCount > 0 && product.averageRating != null ? (
+          <p className="text-sm tabular-nums text-[#d7b89a]" aria-label={`${dict.product.reviewsTitle}: ${product.averageRating.toFixed(1)} / 5`}>
+            ★ {product.averageRating.toFixed(1)} <span className="text-[#f6f1ea]/55">({product.approvedReviewCount})</span>
+          </p>
+        ) : null}
         <p className="line-clamp-3 text-base leading-relaxed text-[#f6f1ea]/70">{product.card || product.profile}</p>
         <Price amountMinor={product.priceMinor} locale={locale} comingSoon={dict.price.comingSoon} className="text-[#f3e2cc]" />
         <div className="mt-auto flex items-center gap-2 pt-1">
@@ -66,6 +70,7 @@ export function ShopCard({
             onClick={() => {
               add(product.slug, quantity, { name: product.name, image: src, priceMinor: product.priceMinor });
               setAddedTick((current) => current + 1);
+              setShowAdded(true);
             }}
             className={`press relative grid h-11 w-11 place-items-center rounded-xl text-[#1b1714] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${showAdded ? "bg-[#efe2cf]" : "bg-[#c4a574]"}`}
           >

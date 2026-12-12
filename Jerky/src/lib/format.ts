@@ -33,3 +33,16 @@ export function formatDateTime(value: Date, locale: Locale): string {
     timeStyle: "short",
   }).format(value);
 }
+
+/** 42 → "42,0 %" in pl and uk, "42.0%" in en. */
+export function formatPercent(value: number, locale: Locale, digits = 1): string {
+  return new Intl.NumberFormat(localeTag(locale), {
+    style: "percent",
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(value / 100);
+}
+
+export function formatNumber(value: number, locale: Locale, digits = 3): string {
+  return new Intl.NumberFormat(localeTag(locale), { maximumFractionDigits: digits }).format(value);
+}

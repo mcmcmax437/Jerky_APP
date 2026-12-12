@@ -6,6 +6,8 @@ import { Price } from "@/components/product/Price";
 import { Button } from "@/components/ui/Button";
 import { isOrderStatus } from "@/features/admin/order-status";
 import { catalogPackshot } from "@/features/catalog/packshots";
+import { getSession } from "@/features/auth/session";
+import { mayViewOrderDetails, rememberedGuestOrders } from "@/features/orders/access";
 import { getTestOrder } from "@/features/orders/queries";
 import { formatDate, formatPrice, formatWeight } from "@/lib/format";
 import { readLocale } from "@/lib/i18n/request";
@@ -35,6 +37,8 @@ export default async function OrderConfirmationPage({
   const { locale, dict } = await readLocale(Promise.resolve({ locale: localeParam }));
   const order = await getTestOrder(id);
   if (!order) notFound();
+  const [session, remembered] = await Promise.all([getSession(), rememberedGuestOrders()]);
+  const showDetails = mayViewOrderDetails(order, session, remembered);
   const status = isOrderStatus(order.status) ? dict.admin.statuses[order.status] : order.status;
   const address = [order.addressLine, order.postalCode, order.city, order.country].filter(Boolean).join(", ");
 
@@ -58,25 +62,29 @@ export default async function OrderConfirmationPage({
             <dt className="uppercase tracking-[0.16em]">{dict.admin.status}</dt>
             <dd>{status}</dd>
           </div>
-          <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-            <dt className="uppercase tracking-[0.16em]">{dict.checkout.name}</dt>
-            <dd className="text-right">{order.customerName}</dd>
-          </div>
-          <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-            <dt className="uppercase tracking-[0.16em]">{dict.checkout.email}</dt>
-            <dd className="text-right">{order.email}</dd>
-          </div>
-          {order.phone ? (
-            <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-              <dt className="uppercase tracking-[0.16em]">{dict.checkout.phone}</dt>
-              <dd>{order.phone}</dd>
-            </div>
-          ) : null}
-          {address ? (
-            <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3 sm:col-span-2">
-              <dt className="uppercase tracking-[0.16em]">{dict.checkout.address}</dt>
-              <dd className="text-right">{address}</dd>
-            </div>
+          {showDetails ? (
+            <>
+              <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
+                <dt className="uppercase tracking-[0.16em]">{dict.checkout.name}</dt>
+                <dd className="text-right">{order.customerName}</dd>
+              </div>
+              <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
+                <dt className="uppercase tracking-[0.16em]">{dict.checkout.email}</dt>
+                <dd className="text-right">{order.email}</dd>
+              </div>
+              {order.phone ? (
+                <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
+                  <dt className="uppercase tracking-[0.16em]">{dict.checkout.phone}</dt>
+                  <dd>{order.phone}</dd>
+                </div>
+              ) : null}
+              {address ? (
+                <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3 sm:col-span-2">
+                  <dt className="uppercase tracking-[0.16em]">{dict.checkout.address}</dt>
+                  <dd className="text-right">{address}</dd>
+                </div>
+              ) : null}
+            </>
           ) : null}
         </dl>
         <ul className="grid max-w-3xl gap-3">
@@ -105,6 +113,14 @@ export default async function OrderConfirmationPage({
             );
           })}
         </ul>
+        {order.discountMinor ? (
+          <div className="flex max-w-3xl items-center justify-between text-text-dark/80">
+            <span className="text-[13px] font-semibold uppercase tracking-[1.5px]">
+              {dict.promo.discount} ({order.promoCode})
+            </span>
+            <span className="tabular-nums">−{formatPrice(order.discountMinor, locale, dict.price.comingSoon)}</span>
+          </div>
+        ) : null}
         <div className="flex max-w-3xl items-center justify-between">
           <span className="text-[13px] font-semibold uppercase tracking-[1.5px]">{dict.cart.total}</span>
           <Price amountMinor={order.totalMinor} locale={locale} comingSoon={dict.price.comingSoon} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { Dictionary } from "@/lib/i18n/types";
 
 type Tab = "description" | "ingredients" | "nutrition" | "reviews";
@@ -12,6 +12,8 @@ export function ProductTabs({
   name,
   reviewCount,
   averageRating,
+  reviews,
+  initialTab = "description",
 }: {
   dict: Dictionary;
   profile: string;
@@ -19,8 +21,11 @@ export function ProductTabs({
   name: string;
   reviewCount: number;
   averageRating: number | null;
+  /** Server-rendered reviews and review form. */
+  reviews: ReactNode;
+  initialTab?: Tab;
 }) {
-  const [tab, setTab] = useState<Tab>("description");
+  const [tab, setTab] = useState<Tab>(initialTab);
   const tabs: { id: Tab; label: string }[] = [
     { id: "description", label: dict.product.tabDescription },
     { id: "ingredients", label: dict.product.tabIngredients },
@@ -70,13 +75,14 @@ export function ProductTabs({
         ) : null}
         {tab === "nutrition" ? <p className="max-w-2xl text-lg leading-relaxed text-text-dark/80">{dict.product.nutritionBody}</p> : null}
         {tab === "reviews" ? (
-          reviewCount === 0 ? (
-            <p className="text-lg text-text-dark/80">{dict.product.reviewsEmpty}</p>
-          ) : (
-            <p className="text-lg tabular-nums">
-              {averageRating?.toFixed(1)} / 5 · {reviewCount}
-            </p>
-          )
+          <div className="grid gap-6">
+            {reviewCount > 0 ? (
+              <p className="text-lg tabular-nums">
+                {averageRating?.toFixed(1)} / 5 · {reviewCount}
+              </p>
+            ) : null}
+            {reviews}
+          </div>
         ) : null}
       </div>
     </div>

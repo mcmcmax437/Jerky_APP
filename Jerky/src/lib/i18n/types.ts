@@ -1,9 +1,20 @@
+import type messages from "../../../messages/en.json";
+
+/** Newer sections take their shape from en.json; pl and uk must match it. */
+type Messages = typeof messages;
+
 export type FaqItem = {
   q: string;
   a: string;
 };
 
 export type Dictionary = {
+  batch: Messages["batch"];
+  stock: Messages["stock"];
+  reviews: Messages["reviews"];
+  margin: Messages["margin"];
+  mail: Messages["mail"];
+  promo: Messages["promo"];
   meta: {
     siteName: string;
     description: string;

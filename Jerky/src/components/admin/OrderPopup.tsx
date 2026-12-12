@@ -39,9 +39,12 @@ export function OrderPopup({
     };
   }, [id, locale, reload]);
 
-  useEffect(() => {
+  // A different order starts with its history folded.
+  const [historyFor, setHistoryFor] = useState(id);
+  if (historyFor !== id) {
+    setHistoryFor(id);
     setHistoryOpen(false);
-  }, [id]);
+  }
 
   useEffect(() => {
     const previous = document.body.style.overflow;

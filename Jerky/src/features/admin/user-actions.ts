@@ -1,17 +1,11 @@
 "use server";
 
+import { requireAdmin } from "@/features/auth/guards";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db/prisma";
 import { isLocale, type Locale } from "@/lib/i18n/locales";
-import { getSession } from "@/features/auth/session";
 import { hashPassword } from "@/features/auth/password";
 import { randomBytes } from "node:crypto";
-
-async function requireAdmin() {
-  const session = await getSession();
-  if (!session || session.role !== "ADMIN") redirect("/pl/login?next=/pl/admin/users");
-  return session;
-}
 
 function localeFrom(formData: FormData): Locale {
   const value = String(formData.get("locale") ?? "pl");
@@ -34,7 +28,7 @@ async function randomPassword(length = 14) {
 }
 
 export async function setUserBan(formData: FormData) {
-  const session = await requireAdmin();
+  const session = await requireAdmin("/pl/admin/users");
   const locale = localeFrom(formData);
   const id = String(formData.get("id") ?? "");
   const banned = String(formData.get("banned") ?? "") === "1";
@@ -57,7 +51,7 @@ export async function setUserBan(formData: FormData) {
 }
 
 export async function generateUserPassword(formData: FormData) {
-  const session = await requireAdmin();
+  const session = await requireAdmin("/pl/admin/users");
   const locale = localeFrom(formData);
   const id = String(formData.get("id") ?? "");
   if (!id || id === session.id) redirect(`/${locale}/admin/users?error=self`);

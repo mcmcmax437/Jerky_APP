@@ -10,6 +10,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: dict.admin.terminal.users };
 }
 
+/** Generated passwords are shown to the admin for 3 minutes after a reset. */
+function freshPasswords(items: { key: string; value: string; updatedAt: Date }[]) {
+  const now = Date.now();
+  return items.reduce<Record<string, string>>((acc, item) => {
+    const id = item.key.slice("password:".length);
+    if (now - item.updatedAt.getTime() < 3 * 60 * 1000) acc[id] = item.value;
+    return acc;
+  }, {});
+}
+
 export default async function AdminUsersPage({
   params,
   searchParams,
@@ -21,11 +31,7 @@ export default async function AdminUsersPage({
   const query = await searchParams;
   const [users, passwords, session] = await Promise.all([listAdminUsers(), listGeneratedPasswords(), getSession()]);
   const copy = dict.admin.terminal.user;
-  const fresh = passwords.reduce<Record<string, string>>((acc, item) => {
-    const id = item.key.slice("password:".length);
-    if (Date.now() - item.updatedAt.getTime() < 3 * 60 * 1000) acc[id] = item.value;
-    return acc;
-  }, {});
+  const fresh = freshPasswords(passwords);
 
   return (
     <AdminPage title={dict.admin.terminal.users} lede={copy.lede}>

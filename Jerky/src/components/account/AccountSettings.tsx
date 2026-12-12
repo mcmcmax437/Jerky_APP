@@ -2,7 +2,7 @@
 
 import { Honeypot } from "@/components/security/Honeypot";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   sendSupportMessage,
   updateAccountEmail,
@@ -48,10 +48,13 @@ export function AccountSettings({
   const [message, setMessage] = useState("");
   const [company, setCompany] = useState("");
 
-  useEffect(() => {
+  // Take the saved values again when the server sends new ones.
+  const [synced, setSynced] = useState({ name, email });
+  if (synced.name !== name || synced.email !== email) {
+    setSynced({ name, email });
     setNameValue(name);
     setEmailValue(email);
-  }, [name, email]);
+  }
 
   const error = (key: AccountField, form: FormId) => (source === form && field === key ? copy.errors[key] : null);
 

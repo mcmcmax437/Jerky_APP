@@ -11,7 +11,6 @@ export function CatalogHero({
     <section className="relative isolate overflow-hidden bg-ink-950 text-text-light">
       <picture>
         <source media="(min-width: 1600px)" srcSet="/home/hero-jerky-21x9.jpg" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/home/hero-jerky-16x9.jpg" alt="" className="hero-frame w-full object-cover object-[72%_center] md:object-center" />
       </picture>
       <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/75 to-transparent" />
