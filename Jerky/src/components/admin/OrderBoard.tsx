@@ -83,6 +83,8 @@ export function OrderBoard({
   const [query, setQuery] = useState("");
   const [draggingId, setDraggingId] = useState<string | null>(null);
   const [over, setOver] = useState<OrderStatusName | null>(null);
+  // Phones: one status at a time instead of seven columns to drag between.
+  const [tab, setTab] = useState<OrderStatusName | "ALL">(() => orders.find((order) => order.status === "NEW")?.status ?? "ALL");
   const dragId = useRef<string | null>(null);
   const gesture = useRef<{ id: string; x: number; y: number; moved: boolean } | null>(null);
   const [, startTransition] = useTransition();
@@ -103,7 +105,10 @@ export function OrderBoard({
     dragId.current = null;
     setDraggingId(null);
     setOver(null);
-    if (!id) return;
+    if (id) moveTo(id, status);
+  }
+
+  function moveTo(id: string, status: OrderStatusName) {
     const current = items.find((order) => order.id === id);
     if (!current || current.status === status) return;
     const previous = current.status;
@@ -174,7 +179,70 @@ export function OrderBoard({
         />
       </label>
       {items.length === 0 ? <p>{emptyLabel}</p> : null}
-      <div className="overflow-x-auto">
+      <div className="grid gap-3 md:hidden">
+        <div role="tablist" aria-label={dict.admin.status} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+          {(["ALL", ...orderStatuses] as const).map((status) => {
+            const count = status === "ALL" ? visible.length : visible.filter((order) => order.status === status).length;
+            const active = tab === status;
+            return (
+              <button
+                key={status}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setTab(status)}
+                className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ${
+                  active ? (status === "ALL" ? "bg-[#e7d3bc] text-[#1a1612]" : orderStatusTone[status]) : "border border-white/15 text-[#b7aa9d]"
+                }`}
+              >
+                {status === "ALL" ? dict.admin.all : labels[status]}
+                <span className="tabular-nums opacity-75">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+        <ul className="grid gap-2">
+          {visible
+            .filter((order) => tab === "ALL" || order.status === tab)
+            .map((order) => (
+              <li key={order.id} className="rounded-xl bg-black/35 p-3 ring-1 ring-white/10">
+                <button type="button" onClick={() => setOpenId(order.id)} className="block w-full text-left">
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="font-semibold text-[#f3efe6]">{order.number}</span>
+                    <span className="font-semibold tabular-nums text-[#e7d3bc]">{formatPrice(order.totalMinor, locale, comingSoon)}</span>
+                  </span>
+                  <span className="mt-1 flex items-baseline justify-between gap-3 text-sm text-[#b7aa9d]">
+                    <span className="min-w-0 truncate">{order.customerName}</span>
+                    <span className="shrink-0 text-xs text-[#9c9186]">{order.dateLabel}</span>
+                  </span>
+                </button>
+                <label className="mt-3 flex items-center gap-3 text-xs text-[#9c9186]">
+                  <span className="sr-only">
+                    {dict.admin.status}: {order.number}
+                  </span>
+                  <select
+                    value={order.status}
+                    onChange={(event) => {
+                      const next = event.target.value;
+                      if (isOrderStatus(next)) moveTo(order.id, next);
+                    }}
+                    className={`w-full rounded-lg border-0 px-3 py-2.5 text-base font-semibold ${orderStatusTone[order.status]}`}
+                  >
+                    {orderStatuses.map((status) => (
+                      <option key={status} value={status}>
+                        {labels[status]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </li>
+            ))}
+          {visible.every((order) => tab !== "ALL" && order.status !== tab) ? (
+            <li className="py-6 text-center text-sm text-[#9c9186]">{emptyLabel}</li>
+          ) : null}
+        </ul>
+      </div>
+      <div className="hidden overflow-x-auto md:block">
         <div className="grid w-max min-w-full grid-flow-col auto-cols-[minmax(220px,1fr)] overflow-hidden rounded-xl border border-white/15">
           {orderStatuses.map((status) => {
             const column = visible.filter((order) => order.status === status);

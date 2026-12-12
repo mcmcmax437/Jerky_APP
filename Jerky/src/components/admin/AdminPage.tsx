@@ -25,13 +25,13 @@ export function AdminPage({
         </Link>
       ) : null}
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="font-display text-4xl leading-none font-medium">{title}</h1>
+        <div className="min-w-0">
+          <h1 className="font-display text-3xl leading-none font-medium break-words sm:text-4xl">{title}</h1>
           {lede ? <p className="mt-2 text-sm text-[#b7aa9d]">{lede}</p> : null}
         </div>
         {action}
       </div>
-      {children ? <div className="mt-6 grid gap-4">{children}</div> : null}
+      {children ? <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4">{children}</div> : null}
     </div>
   );
 }

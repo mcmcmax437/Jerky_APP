@@ -364,3 +364,12 @@ button:not(:disabled):active,
     scroll-behavior: auto !important;
   }
 }
+
+/* Phones: iOS zooms into any field with text under 16px, which shifts the whole page. */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: max(1rem, 1em);
+  }
+}

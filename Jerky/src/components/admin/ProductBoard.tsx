@@ -101,7 +101,7 @@ export function ProductBoard({
   }
 
   return (
-    <div className="grid gap-4">
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-2">
           {(["rows", "cards"] as const).map((item) => (
@@ -122,7 +122,7 @@ export function ProductBoard({
       </div>
 
       {view === "rows" ? (
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-white/10 text-xs tracking-[0.16em] text-[#9c9186] uppercase">

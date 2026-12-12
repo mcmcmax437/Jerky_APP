@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminPage } from "@/components/admin/AdminPage";
 import { IngredientsMenu } from "@/components/admin/IngredientsMenu";
+import { PickCheckbox } from "@/components/admin/PickCheckbox";
 import { rateRecipe, shoppingList } from "@/features/admin/recipe-actions";
 import type { RecipeUnit } from "@/features/admin/recipe";
 import { listAdminIngredients, listAdminRecipes } from "@/features/admin/queries";
@@ -137,7 +138,76 @@ export default async function AdminRecipesPage({
         <input type="hidden" name="locale" value={locale} />
       </form>
       {recipes.length > 0 ? (
-        <div className="overflow-x-auto rounded-xl border border-white/10">
+        // Phones: one card per recipe instead of the wide table.
+        <ul className="rise grid gap-3 md:hidden">
+          {recipes.map((recipe) => {
+            const version = recipe.versions[0];
+            const rating = recipe.rating == null ? null : Number(recipe.rating.toString());
+            const meatKg = version?.rawMeatWeightG == null ? null : version.rawMeatWeightG / 1000;
+            const isRated = ratedId === recipe.id;
+            const facts = [
+              version ? `${copy.version} ${version.versionNumber}` : null,
+              version?.meatType ? copy.meats[version.meatType] : null,
+              version?.marinadeHours == null ? null : `${number.format(Number(version.marinadeHours))} h`,
+              `${copy.ingredients}: ${version ? version.ingredients.length : 0}`,
+            ].filter(Boolean);
+            return (
+              <li key={recipe.id} className={`grid gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4${isRated ? " score-flash" : ""}`}>
+                <div className="flex items-start gap-3">
+                  {version?.assets[0] ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={`/api/private-media/${version.assets[0].id}`} alt="" className="h-16 w-16 shrink-0 rounded-lg object-cover" />
+                  ) : null}
+                  <div className="min-w-0 flex-1">
+                    <Link href={`/${locale}/admin/recipes/${recipe.id}`} className="press block text-lg leading-tight text-[#e7d3bc]">
+                      {recipe.title}
+                    </Link>
+                    <p className="mt-1 text-xs text-[#9c9186]">
+                      {dict.admin.terminal.recipeStatuses[recipe.status]} · {facts.join(" · ")}
+                    </p>
+                  </div>
+                  <label className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/10">
+                    <PickCheckbox
+                      form="shopping"
+                      name="ids"
+                      value={recipe.id}
+                      label={`${copy.shopping}: ${recipe.title}`}
+                      defaultChecked={picked.includes(recipe.id)}
+                      media="(max-width: 767px)"
+                      className="h-5 w-5 accent-[#e7d3bc]"
+                    />
+                  </label>
+                </div>
+                {version?.processPlan ? <p className="line-clamp-2 text-sm text-[#b7aa9d]">{version.processPlan}</p> : null}
+                <form action={rateRecipe} className="flex items-center gap-2">
+                  <input type="hidden" name="locale" value={locale} />
+                  <input type="hidden" name="id" value={recipe.id} />
+                  <label className="text-xs text-[#9c9186]" htmlFor={`meat-${recipe.id}`}>
+                    {copy.meatKg}
+                  </label>
+                  <input
+                    id={`meat-${recipe.id}`}
+                    name="meatKg"
+                    inputMode="decimal"
+                    defaultValue={meatKg == null ? "" : number.format(meatKg)}
+                    className="w-24 rounded-lg border border-white/10 bg-[#100e0c] px-3 py-2"
+                  />
+                  <button className="press h-10 rounded-lg border border-white/10 px-3 text-sm text-[#e7d3bc]" aria-label={copy.meatKg}>
+                    ✓
+                  </button>
+                </form>
+                <form action={rateRecipe} className="overflow-x-auto">
+                  <input type="hidden" name="locale" value={locale} />
+                  <input type="hidden" name="id" value={recipe.id} />
+                  <Stars rating={rating} text={rating == null ? "" : number.format(rating)} animate={isRated} />
+                </form>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+      {recipes.length > 0 ? (
+        <div className="hidden overflow-x-auto rounded-xl border border-white/10 md:block">
           <table className="w-full min-w-[900px] text-left text-sm">
             <thead className="text-[11px] uppercase tracking-[0.16em] text-[#9c9186]">
               <tr>
@@ -185,13 +255,13 @@ export default async function AdminRecipesPage({
                 return (
                   <tr key={recipe.id} className={`border-t border-white/5 align-top${isRated ? " score-flash" : ""}`}>
                     <td className="px-3 py-3">
-                      <input
-                        type="checkbox"
+                      <PickCheckbox
                         form="shopping"
                         name="ids"
                         value={recipe.id}
-                        aria-label={recipe.title}
+                        label={recipe.title}
                         defaultChecked={picked.includes(recipe.id)}
+                        media="(min-width: 768px)"
                         className="h-4 w-4 accent-[#e7d3bc]"
                       />
                     </td>
@@ -259,7 +329,7 @@ export default async function AdminRecipesPage({
       {recipes.length > 0 ? (
         <button
           form="shopping"
-          className="press w-fit rounded-lg bg-[#e7d3bc] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#1a1612]"
+          className="press w-full rounded-lg sm:w-fit bg-[#e7d3bc] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#1a1612]"
         >
           {copy.shopping}
         </button>

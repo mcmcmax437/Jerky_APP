@@ -3,11 +3,9 @@
 import { useState } from "react";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dictionary } from "@/lib/i18n/types";
+import { fieldClass } from "@/components/admin/ui";
 
 type Unit = "G" | "KG" | "ML" | "L" | "PCS";
-
-const fieldClass =
-  "mt-2 w-full rounded-lg border border-white/10 bg-[#100e0c] px-3 py-2 text-sm text-[#f3efe6] outline-none placeholder:normal-case placeholder:tracking-normal placeholder:text-[#8d8278] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper";
 
 export function PurchaseForm({
   locale,

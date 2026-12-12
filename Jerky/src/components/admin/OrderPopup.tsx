@@ -79,13 +79,13 @@ export function OrderPopup({
   }
 
   return (
-    <div className="fixed inset-0 z-[80] grid place-items-center bg-black/70 p-4 animate-[fade-in_180ms_ease-out]" onClick={onClose}>
+    <div className="fixed inset-0 z-[80] grid items-end bg-black/70 animate-[fade-in_180ms_ease-out] sm:place-items-center sm:p-4" onClick={onClose}>
       <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="order-popup-title"
         onClick={(event) => event.stopPropagation()}
-        className="grid max-h-[min(90vh,880px)] w-full max-w-2xl gap-6 overflow-y-auto rounded-xl border border-white/15 bg-[#161412] p-5 text-[#f3efe6] shadow-2xl animate-[cart-pop-in_220ms_cubic-bezier(0.22,1,0.36,1)]"
+        className="grid max-h-[92dvh] w-full max-w-2xl gap-6 overflow-y-auto overscroll-contain rounded-t-2xl border border-white/15 bg-[#161412] p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:max-h-[min(90vh,880px)] sm:rounded-xl sm:p-5 text-[#f3efe6] shadow-2xl animate-[cart-pop-in_220ms_cubic-bezier(0.22,1,0.36,1)]"
       >
         <header className="flex items-start justify-between gap-4">
           <div>
@@ -105,7 +105,7 @@ export function OrderPopup({
                   type="button"
                   disabled={detail.status === status}
                   onClick={() => chooseStatus(status)}
-                  className={`rounded-full px-3 py-1.5 text-xs font-semibold disabled:opacity-100 ${detail.status === status ? orderStatusTone[status] : "border border-white/15 text-[#b7aa9d]"}`}
+                  className={`rounded-full px-4 py-2.5 text-sm font-semibold disabled:opacity-100 sm:px-3 sm:py-1.5 sm:text-xs ${detail.status === status ? orderStatusTone[status] : "border border-white/15 text-[#b7aa9d]"}`}
                 >
                   {copy.statuses[status]}
                 </button>
@@ -120,11 +120,15 @@ export function OrderPopup({
               <p>
                 {detail.customerName}
                 <br />
-                {detail.email}
+                <a href={`mailto:${detail.email}`} className="text-[#e7d3bc] underline-offset-4 hover:underline">
+                  {detail.email}
+                </a>
                 {detail.phone ? (
                   <>
                     <br />
-                    {detail.phone}
+                    <a href={`tel:${detail.phone.replace(/[^+\d]/g, "")}`} className="text-[#e7d3bc] underline-offset-4 hover:underline">
+                      {detail.phone}
+                    </a>
                   </>
                 ) : null}
               </p>

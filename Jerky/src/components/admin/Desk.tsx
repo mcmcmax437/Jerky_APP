@@ -180,8 +180,8 @@ export function Desk({
   ];
 
   return (
-    <div className="grid gap-4">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card>
           <p className="text-sm text-[#b7aa9d]">{dict.admin.orderCount}</p>
           <p className="mt-2 flex items-end gap-3 font-display text-4xl">{pulse.orders}<Delta value={percentChange(pulse.orders, pulse.previousOrders)} /></p>
@@ -205,7 +205,7 @@ export function Desk({
         </Card>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(220px,0.9fr)_minmax(200px,0.75fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(220px,0.9fr)_minmax(200px,0.75fr)]">
         <Card>
           <h2 className="text-lg">{copy.sales}</h2>
           {!hasMoney ? <p className="mt-1 text-xs text-[#9c9186]">{copy.orderSeries}</p> : null}
@@ -234,7 +234,7 @@ export function Desk({
         </Card>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <Card>
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <h2 className="text-base">{copy.recentOrders}</h2>

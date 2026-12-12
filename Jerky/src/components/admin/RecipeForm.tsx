@@ -7,6 +7,7 @@ import { meatTypes, recipeUnits, type MeatTypeName, type RecipeUnit } from "@/fe
 import { formatAmount } from "@/lib/format";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dictionary } from "@/lib/i18n/types";
+import { fieldClass } from "@/components/admin/ui";
 
 type ComponentFields = { ingredientId: string; quantity: string; unit: RecipeUnit; unitPrice: string };
 type ComponentRow = ComponentFields & { id: string };
@@ -21,9 +22,6 @@ function parseAmount(value: string) {
   const number = Number(text);
   return Number.isFinite(number) ? number : null;
 }
-
-const fieldClass =
-  "mt-2 w-full rounded-lg border border-white/10 bg-[#100e0c] px-3 py-2 text-sm text-[#f3efe6] outline-none placeholder:normal-case placeholder:tracking-normal placeholder:text-[#8d8278] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper";
 
 export function RecipeForm({
   locale,
@@ -60,6 +58,8 @@ export function RecipeForm({
     recipe?.components.length ? recipe.components.map((row) => ({ ...row, id: crypto.randomUUID() })) : [blankRow()],
   );
   const [ingredients, setIngredients] = useState(initialIngredients);
+  const [addedId, setAddedId] = useState<string | null>(null);
+  const miniLabel = "block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9c9186] sm:sr-only";
   const cost = recipeCost(
     components
       .filter((row) => row.ingredientId.trim() || row.quantity.trim())
@@ -129,78 +129,118 @@ export function RecipeForm({
           <p className="text-sm normal-case tracking-normal text-[#9c9186]">{copy.costHint}</p>
           <IngredientsMenu items={ingredients} dict={dict} onItemsChange={setIngredients} />
         </div>
-        <div className="rise grid gap-3">
-          {components.map((row) => {
+        {/* Column names once on wide screens; on phones every field carries its own label. */}
+        <div
+          aria-hidden="true"
+          className="hidden gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9c9186] sm:grid sm:grid-cols-[minmax(0,1.4fr)_110px_100px_140px_120px_72px]"
+        >
+          <span>{copy.ingredientName}</span>
+          <span>{copy.quantity}</span>
+          <span>{copy.unit}</span>
+          <span>{copy.unitPrice}</span>
+          <span>{copy.lineCost}</span>
+          <span />
+        </div>
+        <ol className="rise grid gap-3">
+          {components.map((row, index) => {
             const amount = lineCost(parseAmount(row.quantity) ?? Number.NaN, parseAmount(row.unitPrice));
             const update = (patch: Partial<ComponentFields>) =>
               setComponents((current) => current.map((item) => (item.id === row.id ? { ...item, ...patch } : item)));
+            const remove = () => setComponents((current) => (current.length === 1 ? [blankRow()] : current.filter((item) => item.id !== row.id)));
             return (
-              <div key={row.id} className="grid gap-2 sm:grid-cols-[minmax(0,1.4fr)_110px_100px_140px_120px_auto]">
-                <select
-                  name="componentIngredient"
-                  aria-label={copy.ingredientName}
-                  value={row.ingredientId}
-                  onChange={(event) => update({ ingredientId: event.target.value })}
-                  className={fieldClass}
-                >
-                  <option value="">{copy.choose}</option>
-                  {ingredients.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.name}
-                    </option>
-                  ))}
-                </select>
-                <input
-                  name="componentQty"
-                  aria-label={copy.quantity}
-                  inputMode="decimal"
-                  placeholder={copy.example.quantity}
-                  value={row.quantity}
-                  onChange={(event) => update({ quantity: event.target.value })}
-                  className={fieldClass}
-                />
-                <select
-                  name="componentUnit"
-                  aria-label={copy.unit}
-                  value={row.unit}
-                  onChange={(event) => update({ unit: event.target.value as RecipeUnit })}
-                  className={fieldClass}
-                >
-                  {recipeUnits.map((unit) => (
-                    <option key={unit} value={unit}>
-                      {copy.units[unit]}
-                    </option>
-                  ))}
-                </select>
-                <input
-                  name="componentPrice"
-                  aria-label={copy.unitPrice}
-                  inputMode="decimal"
-                  placeholder={copy.example.price}
-                  value={row.unitPrice}
-                  onChange={(event) => update({ unitPrice: event.target.value })}
-                  className={fieldClass}
-                />
-                <span className="self-end px-1 py-2 text-sm text-[#e7d3bc]">
-                  {amount == null ? copy.costMissing : formatAmount(amount, locale)}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setComponents((current) => (current.length === 1 ? [blankRow()] : current.filter((item) => item.id !== row.id)))}
-                  className="self-end px-3 py-2 text-xs text-[#b7aa9d]"
-                >
+              <li
+                key={row.id}
+                className="grid gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:grid-cols-[minmax(0,1.4fr)_110px_100px_140px_120px_72px] sm:items-end sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
+              >
+                <div className="flex items-end gap-2 sm:contents">
+                  <label className="min-w-0 flex-1">
+                    <span className={miniLabel}>
+                      {index + 1}. {copy.ingredientName}
+                    </span>
+                    <select
+                      name="componentIngredient"
+                      value={row.ingredientId}
+                      autoFocus={row.id === addedId}
+                      onChange={(event) => update({ ingredientId: event.target.value })}
+                      className={fieldClass}
+                    >
+                      <option value="">{copy.choose}</option>
+                      {ingredients.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {item.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <button
+                    type="button"
+                    onClick={remove}
+                    aria-label={`${copy.removeLine}: ${index + 1}`}
+                    className="grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-white/10 text-xl leading-none text-[#b7aa9d] sm:hidden"
+                  >
+                    ×
+                  </button>
+                </div>
+                <div className="grid grid-cols-[1fr_0.9fr_1.1fr] items-end gap-2 sm:contents">
+                  <label className="min-w-0">
+                    <span className={miniLabel}>{copy.quantity}</span>
+                    <input
+                      name="componentQty"
+                      inputMode="decimal"
+                      placeholder={copy.example.quantity}
+                      value={row.quantity}
+                      onChange={(event) => update({ quantity: event.target.value })}
+                      className={fieldClass}
+                    />
+                  </label>
+                  <label className="min-w-0">
+                    <span className={miniLabel}>{copy.unit}</span>
+                    <select
+                      name="componentUnit"
+                      value={row.unit}
+                      onChange={(event) => update({ unit: event.target.value as RecipeUnit })}
+                      className={fieldClass}
+                    >
+                      {recipeUnits.map((unit) => (
+                        <option key={unit} value={unit}>
+                          {copy.units[unit]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="min-w-0">
+                    <span className={miniLabel}>{copy.unitPrice}</span>
+                    <input
+                      name="componentPrice"
+                      inputMode="decimal"
+                      placeholder={copy.example.price}
+                      value={row.unitPrice}
+                      onChange={(event) => update({ unitPrice: event.target.value })}
+                      className={fieldClass}
+                    />
+                  </label>
+                </div>
+                <p className="flex items-baseline justify-between gap-2 text-sm text-[#e7d3bc] sm:block sm:self-end sm:px-1 sm:py-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9c9186] sm:sr-only">{copy.lineCost}</span>
+                  <span className="tabular-nums">{amount == null ? copy.costMissing : formatAmount(amount, locale)}</span>
+                </p>
+                <button type="button" onClick={remove} className="hidden self-end px-3 py-2 text-xs text-[#b7aa9d] sm:block">
                   {copy.removeLine}
                 </button>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ol>
         <button
           type="button"
-          onClick={() => setComponents((current) => [...current, blankRow()])}
-          className="w-fit text-sm text-[#e7d3bc]"
+          onClick={() => {
+            const row = blankRow();
+            setAddedId(row.id);
+            setComponents((current) => [...current, row]);
+          }}
+          className="w-full rounded-xl border border-dashed border-white/20 py-3 text-sm text-[#e7d3bc] sm:w-fit sm:border-0 sm:py-0"
         >
-          {copy.addIngredient}
+          + {copy.addIngredient}
         </button>
         <p className="text-sm text-[#f3efe6]">
           {copy.recipeCost}: {formatAmount(cost.total, locale)}
@@ -227,12 +267,17 @@ export function RecipeForm({
         />
       </label>
 
-      <div className="flex flex-wrap gap-3">
-        <button name="mode" value="save" className="rounded-lg bg-[#e7d3bc] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#1a1612]">
+      {/* On phones the save buttons stay at the bottom of the screen with the running cost. */}
+      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-white/10 bg-[#100e0c]/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:flex sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none max-sm:grid max-sm:grid-cols-2 max-sm:gap-2">
+        <p className="col-span-2 text-sm tabular-nums text-[#e7d3bc] sm:hidden">
+          {copy.recipeCost}: {formatAmount(cost.total, locale)}
+          {cost.missing > 0 ? <span className="ml-2 text-[#9c9186]">{copy.costMissing}</span> : null}
+        </p>
+        <button name="mode" value="save" className={`rounded-lg bg-[#e7d3bc] px-3 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#1a1612] sm:px-5 ${recipe ? "" : "max-sm:col-span-2"}`}>
           {dict.admin.save}
         </button>
         {recipe ? (
-          <button name="mode" value="version" className="rounded-lg border border-white/15 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em]">
+          <button name="mode" value="version" className="rounded-lg border border-white/15 px-3 py-3 text-xs sm:px-5 font-semibold uppercase tracking-[0.16em]">
             {copy.saveVersion}
           </button>
         ) : null}

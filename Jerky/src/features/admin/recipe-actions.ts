@@ -20,10 +20,11 @@ async function ingredientNames(ids: string[]) {
   return new Map(rows.map((row) => [row.id, row.name]));
 }
 
-function versionData(data: RecipeDraft, names: Map<string, string>) {
+/** The raw meat weight is set from the recipe list, not this form, so a save keeps it. */
+function versionData(data: RecipeDraft, names: Map<string, string>, rawMeatWeightG: number | null = null) {
   return {
     meatType: data.meatType,
-    rawMeatWeightG: null,
+    rawMeatWeightG,
     cutName: null,
     marinadeHours: data.marinadeHours,
     marinadeNotes: null,
@@ -116,7 +117,7 @@ export async function updateRecipe(formData: FormData) {
   if (!latest || data.mode === "version") {
     versionId = (
       await prisma.recipeVersion.create({
-        data: { recipeId: id, versionNumber: (latest?.versionNumber ?? 0) + 1, ...versionData(data, names) },
+        data: { recipeId: id, versionNumber: (latest?.versionNumber ?? 0) + 1, ...versionData(data, names, latest?.rawMeatWeightG ?? null) },
         select: { id: true }
       })
     ).id;
@@ -124,7 +125,7 @@ export async function updateRecipe(formData: FormData) {
     versionId = latest.id;
     await prisma.recipeIngredient.deleteMany({ where: { recipeVersionId: latest.id } });
     await prisma.recipeStep.deleteMany({ where: { recipeVersionId: latest.id } });
-    await prisma.recipeVersion.update({ where: { id: latest.id }, data: versionData(data, names) });
+    await prisma.recipeVersion.update({ where: { id: latest.id }, data: versionData(data, names, latest.rawMeatWeightG) });
   }
   await attachRecipePhoto(versionId, formData.get("photo"));
   redirect(`/${locale}/admin/recipes/${id}?saved=1`);
@@ -137,6 +138,7 @@ export async function shoppingList(formData: FormData) {
     .getAll("ids")
     .map((value) => String(value))
     .filter((value) => /^[a-z0-9]{20,32}$/.test(value))
+    .filter((value, index, list) => list.indexOf(value) === index)
     .slice(0, 50);
   if (ids.length === 0) redirect(`/${locale}/admin/recipes`);
   redirect(`/${locale}/admin/recipes?shopping=1&ids=${ids.join(",")}`);

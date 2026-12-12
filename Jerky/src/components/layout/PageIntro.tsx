@@ -24,7 +24,7 @@ export function PageIntro({
 export function PageBody({ children }: { children: ReactNode }) {
   return (
     <section className="bg-ivory-100 text-text-dark">
-      <Container className="grid gap-6 py-16 md:py-20">{children}</Container>
+      <Container className="grid grid-cols-[minmax(0,1fr)] gap-6 py-16 md:py-20">{children}</Container>
     </section>
   );
 }

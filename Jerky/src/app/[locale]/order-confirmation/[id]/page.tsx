@@ -49,54 +49,54 @@ export default async function OrderConfirmationPage({
         <p className="max-w-3xl border border-chili/40 bg-ivory-200 px-5 py-4 text-base leading-relaxed">
           {dict.order.banner}
         </p>
-        <dl className="grid max-w-3xl gap-3 text-sm sm:grid-cols-2">
+        <dl className="grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-3 text-sm sm:grid-cols-2">
           <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-            <dt className="uppercase tracking-[0.16em]">{dict.order.number}</dt>
-            <dd className="tabular-nums">{order.number}</dd>
+            <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.order.number}</dt>
+            <dd className="min-w-0 text-right tabular-nums [overflow-wrap:anywhere]">{order.number}</dd>
           </div>
           <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-            <dt className="uppercase tracking-[0.16em]">{dict.order.date}</dt>
-            <dd>{formatDate(order.createdAt, locale)}</dd>
+            <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.order.date}</dt>
+            <dd className="min-w-0 text-right [overflow-wrap:anywhere]">{formatDate(order.createdAt, locale)}</dd>
           </div>
           <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-            <dt className="uppercase tracking-[0.16em]">{dict.admin.status}</dt>
-            <dd>{status}</dd>
+            <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.admin.status}</dt>
+            <dd className="min-w-0 text-right [overflow-wrap:anywhere]">{status}</dd>
           </div>
           {showDetails ? (
             <>
               <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-                <dt className="uppercase tracking-[0.16em]">{dict.checkout.name}</dt>
-                <dd className="text-right">{order.customerName}</dd>
+                <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.checkout.name}</dt>
+                <dd className="min-w-0 text-right [overflow-wrap:anywhere]">{order.customerName}</dd>
               </div>
               <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-                <dt className="uppercase tracking-[0.16em]">{dict.checkout.email}</dt>
-                <dd className="text-right">{order.email}</dd>
+                <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.checkout.email}</dt>
+                <dd className="min-w-0 text-right [overflow-wrap:anywhere]">{order.email}</dd>
               </div>
               {order.phone ? (
                 <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-                  <dt className="uppercase tracking-[0.16em]">{dict.checkout.phone}</dt>
-                  <dd>{order.phone}</dd>
+                  <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.checkout.phone}</dt>
+                  <dd className="min-w-0 text-right [overflow-wrap:anywhere]">{order.phone}</dd>
                 </div>
               ) : null}
               {address ? (
                 <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3 sm:col-span-2">
-                  <dt className="uppercase tracking-[0.16em]">{dict.checkout.address}</dt>
-                  <dd className="text-right">{address}</dd>
+                  <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.checkout.address}</dt>
+                  <dd className="min-w-0 text-right [overflow-wrap:anywhere]">{address}</dd>
                 </div>
               ) : null}
             </>
           ) : null}
         </dl>
-        <ul className="grid max-w-3xl gap-3">
+        <ul className="grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-3">
           {order.items.map((item) => {
             const pack = packFromName(item.name, item.netWeightG);
             return (
               <li key={item.id}>
-                <Link href={`/${locale}/product/${item.slug}`} className="flex items-center gap-4 rounded-2xl border border-ink-800/10 bg-white/70 p-3">
+                <Link href={`/${locale}/product/${item.slug}`} className="flex items-center gap-3 rounded-2xl border border-ink-800/10 bg-white/70 p-3 sm:gap-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={catalogPackshot(item.slug)} alt="" className="h-28 w-24 shrink-0 rounded-xl bg-ink-950 object-cover" />
+                  <img src={catalogPackshot(item.slug)} alt="" className="h-24 w-20 shrink-0 rounded-xl bg-ink-950 object-cover sm:h-28 sm:w-24" />
                   <span className="min-w-0 flex-1">
-                    <span className="block font-display text-[28px] leading-none font-medium md:text-[34px]">{pack.title}</span>
+                    <span className="block font-display text-2xl leading-none font-medium [overflow-wrap:anywhere] sm:text-[28px] md:text-[34px]">{pack.title}</span>
                     <span className="mt-2 block text-sm text-text-dark/70">
                       {dict.product.packSize}: {formatWeight(pack.grams, locale)}
                     </span>

@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 
 /** Shared styles for the plain server-rendered admin forms. */
 export const fieldClass =
-  "mt-2 w-full rounded-lg border border-white/10 bg-[#100e0c] px-3 py-2 text-sm text-[#f3efe6] outline-none placeholder:normal-case placeholder:tracking-normal placeholder:text-[#8d8278] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper";
+  // Phones get 16px text (smaller text makes iOS zoom in on focus) and taller fields for fingers.
+  "mt-2 w-full rounded-lg border border-white/10 bg-[#100e0c] px-3 py-3 text-base font-normal normal-case tracking-normal text-[#f3efe6] outline-none placeholder:text-[#8d8278] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper sm:py-2 sm:text-sm";
 export const labelClass = "text-xs font-semibold uppercase tracking-[0.16em] text-[#b7aa9d]";
 export const buttonClass =
   "w-fit rounded-lg bg-[#e7d3bc] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#1a1612] disabled:opacity-40";

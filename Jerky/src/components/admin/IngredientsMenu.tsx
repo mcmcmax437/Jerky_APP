@@ -6,10 +6,10 @@ import type { IngredientItem } from "@/features/admin/recipe";
 import type { Dictionary } from "@/lib/i18n/types";
 
 const inputClass =
-  "min-w-0 flex-1 rounded-lg border border-white/10 bg-[#100e0c] px-3 py-2 text-sm text-[#f3efe6] outline-none placeholder:normal-case placeholder:tracking-normal placeholder:text-[#8d8278] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper";
+  "min-w-0 flex-1 rounded-lg border border-white/10 bg-[#100e0c] px-3 py-2.5 text-base font-normal normal-case tracking-normal text-[#f3efe6] outline-none sm:py-2 sm:text-sm placeholder:normal-case placeholder:tracking-normal placeholder:text-[#8d8278] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper";
 
 const iconButtonClass =
-  "press shrink-0 cursor-pointer rounded-lg border border-white/10 p-1.5 text-[#b7aa9d] hover:text-[#e7d3bc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper";
+  "press shrink-0 cursor-pointer rounded-lg border border-white/10 p-3 text-[#b7aa9d] sm:p-1.5 hover:text-[#e7d3bc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper";
 
 export function IngredientsMenu({
   items: initialItems,
@@ -67,8 +67,22 @@ export function IngredientsMenu({
       <summary className="press w-fit cursor-pointer list-none rounded-lg border border-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#e7d3bc]">
         {copy.ingredients}
       </summary>
-      <div className="absolute right-0 z-30 mt-2 grid w-[min(22rem,calc(100vw-3rem))] gap-3 rounded-xl border border-white/10 bg-[#171310] p-4 shadow-2xl">
-        <ul className="grid max-h-60 gap-1 overflow-y-auto text-sm">
+      <div className="fixed inset-x-3 bottom-3 z-[70] grid max-h-[75dvh] gap-3 rounded-xl border border-white/10 bg-[#171310] p-4 shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:bottom-auto sm:z-30 sm:mt-2 sm:w-[min(22rem,calc(100vw-3rem))]">
+        <div className="flex items-center justify-between sm:hidden">
+          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b7aa9d]">{copy.ingredients}</span>
+          <button
+            type="button"
+            aria-label={dict.cart.close}
+            onClick={(event) => {
+              const details = event.currentTarget.closest("details");
+              if (details) details.open = false;
+            }}
+            className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-xl leading-none text-[#b7aa9d]"
+          >
+            ×
+          </button>
+        </div>
+        <ul className="grid max-h-[45dvh] gap-1 overflow-y-auto text-base sm:max-h-60 sm:text-sm">
           {items.length === 0 ? <li className="text-[#9c9186]">—</li> : null}
           {items.map((item) => (
             <li
@@ -156,7 +170,7 @@ export function IngredientsMenu({
             aria-label={copy.addIngredient}
             disabled={pending}
             onClick={() => run("add", { name: addRef.current?.value ?? "" })}
-            className="press shrink-0 cursor-pointer rounded-lg bg-[#e7d3bc] px-3 py-2 text-sm font-semibold text-[#1a1612] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+            className="press shrink-0 cursor-pointer rounded-lg bg-[#e7d3bc] px-4 py-2.5 text-sm sm:px-3 sm:py-2 font-semibold text-[#1a1612] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
           >
             +
           </button>

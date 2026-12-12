@@ -45,7 +45,7 @@ export default async function AdminOrderPage({
             name="status"
             value={status}
             disabled={order.status === status}
-            className={`rounded-full px-3 py-1.5 text-xs font-semibold disabled:opacity-100 ${order.status === status ? orderStatusTone[status] : "border border-white/15 text-[#b7aa9d]"}`}
+            className={`rounded-full px-4 py-2.5 text-sm font-semibold disabled:opacity-100 sm:px-3 sm:py-1.5 sm:text-xs ${order.status === status ? orderStatusTone[status] : "border border-white/15 text-[#b7aa9d]"}`}
           >
             {dict.admin.statuses[status]}
           </button>

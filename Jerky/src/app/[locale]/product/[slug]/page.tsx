@@ -101,11 +101,11 @@ export default async function ProductPage({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productJsonLd(product, locale, image) }} />
       <section className="bg-ink-950 text-text-light">
-        <div className="mx-auto grid max-w-[83rem] items-center gap-8 px-5 py-10 md:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-14">
+        <div className="mx-auto grid max-w-[83rem] grid-cols-[minmax(0,1fr)] items-center gap-8 px-5 py-10 md:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-14">
           <ProductGallery images={frames} name={product.name} caption={dict.product.placeholder} zoomLabel={dict.product.zoom} />
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-copper">{dict.product.kind}</p>
-            <h1 className="mt-3 font-display text-[64px] leading-[0.95] font-medium md:text-[76px]">{product.name}</h1>
+            <h1 className="mt-3 font-display text-5xl leading-[0.95] font-medium [overflow-wrap:anywhere] sm:text-[64px] md:text-[76px]">{product.name}</h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-text-light/75">{product.card || product.profile}</p>
             {product.approvedReviewCount > 0 ? (
               <p className="mt-4 text-sm tabular-nums text-text-light/80">
