@@ -53,7 +53,7 @@ export default async function AdminPromoPage({
         </form>
       </Panel>
 
-      {codes.length === 0 ? <p className="text-sm text-[#b7aa9d]">{copy.empty}</p> : null}
+      {codes.length === 0 ? <p className="text-sm text-linen/70">{copy.empty}</p> : null}
       {codes.length > 0 ? (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -70,10 +70,10 @@ export default async function AdminPromoPage({
             </thead>
             <tbody>
               {codes.map((promo) => (
-                <tr key={promo.id} className="border-t border-white/10 align-top">
+                <tr key={promo.id} className="border-t border-linen/10 align-top">
                   <td className="py-3 pr-4">
-                    <span className="font-semibold tracking-wide text-[#f0d3b8]">{promo.code}</span>
-                    {promo.note ? <span className="mt-1 block text-xs text-[#9c9186]">{promo.note}</span> : null}
+                    <span className="font-semibold tracking-wide text-linen">{promo.code}</span>
+                    {promo.note ? <span className="mt-1 block text-xs text-linen/55">{promo.note}</span> : null}
                   </td>
                   <td className="py-3 pr-4 tabular-nums">
                     {promo.percentOff != null ? `${promo.percentOff}%` : formatAmount((promo.amountOffMinor ?? 0) / 100, locale)}

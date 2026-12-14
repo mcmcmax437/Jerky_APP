@@ -121,7 +121,7 @@ export default async function AdminBatchPage({
 
       <Panel title={copy.ingredients} hint={copy.ingredientsHint}>
         {batch.usages.length === 0 ? (
-          <p className="text-sm text-[#b7aa9d]">{copy.noIngredients}</p>
+          <p className="text-sm text-linen/70">{copy.noIngredients}</p>
         ) : (
           <form action={updateBatchUsages} className="grid gap-4">
             {hidden}
@@ -138,9 +138,9 @@ export default async function AdminBatchPage({
                 </thead>
                 <tbody>
                   {batch.usages.map((usage) => (
-                    <tr key={usage.id} className="border-t border-white/10">
+                    <tr key={usage.id} className="border-t border-linen/10">
                       <td className="py-2 pr-4">{usage.name}</td>
-                      <td className="py-2 pr-4 tabular-nums text-[#b7aa9d]">
+                      <td className="py-2 pr-4 tabular-nums text-linen/70">
                         {usage.plannedQty == null ? "—" : `${plain(usage.plannedQty)} ${units[usage.unit]}`}
                       </td>
                       <td className="py-2 pr-4">
@@ -153,7 +153,7 @@ export default async function AdminBatchPage({
                             aria-label={`${usage.name}: ${copy.actual}`}
                             className={`${fieldClass} mt-0 w-28`}
                           />
-                          <span className="text-[#9c9186]">{units[usage.unit]}</span>
+                          <span className="text-linen/55">{units[usage.unit]}</span>
                         </div>
                       </td>
                       <td className="py-2 pr-4">
@@ -180,14 +180,14 @@ export default async function AdminBatchPage({
       </Panel>
 
       <Panel title={copy.costs} hint={copy.costsHint}>
-        {batch.costLines.length === 0 ? <p className="text-sm text-[#b7aa9d]">{copy.noCosts}</p> : null}
+        {batch.costLines.length === 0 ? <p className="text-sm text-linen/70">{copy.noCosts}</p> : null}
         {batch.costLines.length > 0 ? (
           <ul className="grid gap-2 text-sm">
             {batch.costLines.map((line) => (
-              <li key={line.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-2">
+              <li key={line.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-linen/10 pt-2">
                 <span>
-                  <span className="text-[#9c9186]">{copy.categories[line.category]}</span> · {line.label}
-                  {line.direct ? null : <span className="ml-2 text-xs text-[#9c9186]">({copy.extendedCost})</span>}
+                  <span className="text-linen/55">{copy.categories[line.category]}</span> · {line.label}
+                  {line.direct ? null : <span className="ml-2 text-xs text-linen/55">({copy.extendedCost})</span>}
                 </span>
                 <span className="flex items-center gap-4">
                   <span className="tabular-nums">{money(Number(line.amount))}</span>
@@ -311,14 +311,14 @@ export default async function AdminBatchPage({
       </Panel>
 
       <Panel title={copy.photos}>
-        {batch.assets.length === 0 ? <p className="text-sm text-[#b7aa9d]">{copy.noPhotos}</p> : null}
+        {batch.assets.length === 0 ? <p className="text-sm text-linen/70">{copy.noPhotos}</p> : null}
         {batch.assets.length > 0 ? (
           <ul className="grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {batch.assets.map((asset) => (
               <li key={asset.id} className="grid gap-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/api/private-media/${asset.id}`} alt={asset.caption ?? batch.code} className="aspect-square w-full rounded-lg object-cover" />
-                <div className="flex items-start justify-between gap-2 text-xs text-[#b7aa9d]">
+                <div className="flex items-start justify-between gap-2 text-xs text-linen/70">
                   <span>{asset.caption}</span>
                   <form action={removeBatchPhoto}>
                     {hidden}

@@ -817,5 +817,37 @@
       "error": "Sprawdź kod: tylko litery i cyfry oraz procent od 1 do 100 albo kwota.",
       "exists": "Kod o tej nazwie już istnieje."
     }
+  },
+  "adminUi": {
+    "more": "Więcej",
+    "menu": "Wszystkie działy",
+    "close": "Zamknij",
+    "tabs": {
+      "open": "Do zrobienia",
+      "shipped": "Wysłane",
+      "closed": "Zamknięte"
+    },
+    "next": "Dalej: {status}",
+    "finished": "To zamówienie jest zamknięte.",
+    "pick": "Wybierz zamówienie z listy.",
+    "changeStatus": "Zmień status",
+    "call": "Zadzwoń",
+    "write": "Napisz",
+    "backToList": "Zamówienia",
+    "short": {
+      "dashboard": "Dziś",
+      "orders": "Zamówienia",
+      "products": "Produkty",
+      "recipes": "Receptury",
+      "batches": "Partie",
+      "warehouse": "Magazyn",
+      "costs": "Koszty",
+      "reviews": "Opinie",
+      "promo": "Promocje",
+      "users": "Klienci",
+      "support": "Wsparcie",
+      "visitors": "Ruch",
+      "settings": "Opcje"
+    }
   }
 }

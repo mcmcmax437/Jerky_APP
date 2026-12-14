@@ -40,8 +40,8 @@ export default async function AdminCostsPage({
 
   return (
     <AdminPage title={copy.costs} lede={copy.costsLede}>
-      {query.saved ? <p className="text-sm text-emerald-300">{dict.admin.saved}</p> : null}
-      {query.error === "qr" ? <p className="text-sm text-chili">{copy.purchase.unknown}</p> : null}
+      {query.saved ? <p className="text-sm text-linen">{dict.admin.saved}</p> : null}
+      {query.error === "qr" ? <p className="text-sm text-danger">{copy.purchase.unknown}</p> : null}
       <QrScanner locale={locale} dict={dict} action={addPurchaseFromQr} />
       <PurchaseForm
         locale={locale}
@@ -51,11 +51,11 @@ export default async function AdminCostsPage({
         today={today}
         ingredients={ingredients}
       />
-      {rows.length === 0 ? <p className="text-sm text-[#b7aa9d]">{copy.costsEmpty}</p> : null}
+      {rows.length === 0 ? <p className="text-sm text-linen/70">{copy.costsEmpty}</p> : null}
       {rows.length > 0 ? (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="text-xs uppercase tracking-[0.16em] text-[#9c9186]">
+            <thead className="text-sm font-medium text-linen/55">
               <tr>
                 <th className="py-2 pr-4 font-medium">{copy.purchase.name}</th>
                 <th className="py-2 pr-4 font-medium">{copy.purchase.component}</th>
@@ -68,7 +68,7 @@ export default async function AdminCostsPage({
             </thead>
             <tbody className="rise-rows">
               {rows.map(({ purchase, unitPrice, bought, spent }) => (
-                <tr key={purchase.id} className="border-t border-white/10 align-top">
+                <tr key={purchase.id} className="border-t border-linen/10 align-top">
                   <td className="py-3 pr-4">{purchase.name}</td>
                   <td className="py-3 pr-4">{purchase.ingredient?.name ?? purchase.componentName ?? copy.purchase.missing}</td>
                   <td className="py-3 pr-4">
@@ -79,11 +79,11 @@ export default async function AdminCostsPage({
                   <td className="py-3 pr-4">{purchase.purchasedOn.toLocaleDateString(localeTag(locale))}</td>
                   <td className="py-3">
                     <div className="flex items-start justify-between gap-3">
-                      <span className="text-[#b7aa9d]">{purchase.note}</span>
+                      <span className="text-linen/70">{purchase.note}</span>
                       <form action={deletePurchase}>
                         <input type="hidden" name="locale" value={locale} />
                         <input type="hidden" name="id" value={purchase.id} />
-                        <button type="submit" className="text-xs text-[#b7aa9d]">
+                        <button type="submit" className="text-xs text-linen/70">
                           {copy.purchase.remove}
                         </button>
                       </form>
@@ -93,7 +93,7 @@ export default async function AdminCostsPage({
               ))}
             </tbody>
           </table>
-          <p className="mt-4 text-sm text-[#f3efe6]">
+          <p className="mt-4 text-sm text-linen">
             {copy.sum}: {formatAmount(total, locale)}
           </p>
         </div>

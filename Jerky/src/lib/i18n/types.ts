@@ -15,6 +15,7 @@ export type Dictionary = {
   margin: Messages["margin"];
   mail: Messages["mail"];
   promo: Messages["promo"];
+  adminUi: Messages["adminUi"];
   meta: {
     siteName: string;
     description: string;

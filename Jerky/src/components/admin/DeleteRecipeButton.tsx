@@ -22,7 +22,7 @@ export function DeleteRecipeButton({
     >
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="id" value={id} />
-      <button type="submit" className="text-sm text-red-300">
+      <button type="submit" className="text-sm text-danger">
         {label}
       </button>
     </form>

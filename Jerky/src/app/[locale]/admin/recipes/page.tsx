@@ -34,14 +34,14 @@ function Stars({ rating, text, animate }: { rating: number | null; text: string;
           const portion = Math.max(0, Math.min(1, value - index));
           return (
             <span key={step} className="relative inline-flex h-5 w-5">
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 text-[#3a3029]" fill="currentColor">
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 text-linen/15" fill="currentColor">
                 <path d={starPath} />
               </svg>
               <span
                 className={`absolute inset-0 overflow-hidden pointer-events-none${animate ? " score-fill" : ""}`}
                 style={{ animationDelay: animate ? `${index * 45}ms` : undefined, width: `${portion * 100}%` }}
               >
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 text-[#e7d3bc]" fill="currentColor">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 text-linen" fill="currentColor">
                   <path d={starPath} />
                 </svg>
               </span>
@@ -51,7 +51,7 @@ function Stars({ rating, text, animate }: { rating: number | null; text: string;
                 data-tap={String(step - 0.5)}
                 value={String(step - 0.5)}
                 aria-label={String(step - 0.5)}
-                className="absolute inset-y-0 left-0 w-1/2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+                className="absolute inset-y-0 left-0 w-1/2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"
               />
               <button
                 type="submit"
@@ -59,7 +59,7 @@ function Stars({ rating, text, animate }: { rating: number | null; text: string;
                 data-tap={String(step)}
                 value={String(step)}
                 aria-label={String(step)}
-                className="absolute inset-y-0 right-0 w-1/2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+                className="absolute inset-y-0 right-0 w-1/2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"
               />
             </span>
           );
@@ -73,14 +73,14 @@ function Stars({ rating, text, animate }: { rating: number | null; text: string;
               className="stars-preview overflow-hidden"
               style={{ width: `${(tap / 10) * 100}%` }}
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 text-[#a66e4b]" fill="currentColor">
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 text-linen" fill="currentColor">
                 <path d={starPath} />
               </svg>
             </span>
           );
         })}
       </span>
-      <span className="ml-1 text-xs text-[#9c9186]">{text}</span>
+      <span className="ml-1 text-xs text-linen/55">{text}</span>
     </span>
   );
 }
@@ -124,16 +124,16 @@ export default async function AdminRecipesPage({
           <IngredientsMenu items={ingredients} dict={dict} />
           <Link
             href={`/${locale}/admin/recipes/new`}
-            className="press inline-flex rounded-lg bg-[#e7d3bc] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#1a1612]"
+            className="press inline-flex rounded-lg bg-linen px-5 py-3 text-sm font-medium text-graphite"
           >
             {copy.newTitle}
           </Link>
         </div>
       }
     >
-      {query.rated === "bad" ? <p className="text-sm text-chili">{copy.rateBad}</p> : null}
-      {ratedId ? <p className="text-sm text-emerald-300">{copy.rated}</p> : null}
-      {recipes.length === 0 ? <p className="text-sm text-[#b7aa9d]">{copy.empty}</p> : null}
+      {query.rated === "bad" ? <p className="text-sm text-danger">{copy.rateBad}</p> : null}
+      {ratedId ? <p className="text-sm text-linen">{copy.rated}</p> : null}
+      {recipes.length === 0 ? <p className="text-sm text-linen/70">{copy.empty}</p> : null}
       <form id="shopping" action={shoppingList}>
         <input type="hidden" name="locale" value={locale} />
       </form>
@@ -152,21 +152,21 @@ export default async function AdminRecipesPage({
               `${copy.ingredients}: ${version ? version.ingredients.length : 0}`,
             ].filter(Boolean);
             return (
-              <li key={recipe.id} className={`grid gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4${isRated ? " score-flash" : ""}`}>
+              <li key={recipe.id} className={`grid gap-3 rounded-xl border border-linen/10 bg-linen/[0.03] p-4${isRated ? " score-flash" : ""}`}>
                 <div className="flex items-start gap-3">
                   {version?.assets[0] ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={`/api/private-media/${version.assets[0].id}`} alt="" className="h-16 w-16 shrink-0 rounded-lg object-cover" />
                   ) : null}
                   <div className="min-w-0 flex-1">
-                    <Link href={`/${locale}/admin/recipes/${recipe.id}`} className="press block text-lg leading-tight text-[#e7d3bc]">
+                    <Link href={`/${locale}/admin/recipes/${recipe.id}`} className="press block text-lg leading-tight text-linen">
                       {recipe.title}
                     </Link>
-                    <p className="mt-1 text-xs text-[#9c9186]">
+                    <p className="mt-1 text-xs text-linen/55">
                       {dict.admin.terminal.recipeStatuses[recipe.status]} · {facts.join(" · ")}
                     </p>
                   </div>
-                  <label className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/10">
+                  <label className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-linen/10">
                     <PickCheckbox
                       form="shopping"
                       name="ids"
@@ -174,15 +174,15 @@ export default async function AdminRecipesPage({
                       label={`${copy.shopping}: ${recipe.title}`}
                       defaultChecked={picked.includes(recipe.id)}
                       media="(max-width: 767px)"
-                      className="h-5 w-5 accent-[#e7d3bc]"
+                      className="h-5 w-5 accent-linen"
                     />
                   </label>
                 </div>
-                {version?.processPlan ? <p className="line-clamp-2 text-sm text-[#b7aa9d]">{version.processPlan}</p> : null}
+                {version?.processPlan ? <p className="line-clamp-2 text-sm text-linen/70">{version.processPlan}</p> : null}
                 <form action={rateRecipe} className="flex items-center gap-2">
                   <input type="hidden" name="locale" value={locale} />
                   <input type="hidden" name="id" value={recipe.id} />
-                  <label className="text-xs text-[#9c9186]" htmlFor={`meat-${recipe.id}`}>
+                  <label className="text-xs text-linen/55" htmlFor={`meat-${recipe.id}`}>
                     {copy.meatKg}
                   </label>
                   <input
@@ -190,9 +190,9 @@ export default async function AdminRecipesPage({
                     name="meatKg"
                     inputMode="decimal"
                     defaultValue={meatKg == null ? "" : number.format(meatKg)}
-                    className="w-24 rounded-lg border border-white/10 bg-[#100e0c] px-3 py-2"
+                    className="w-24 rounded-lg border border-linen/10 bg-graphite px-3 py-2"
                   />
-                  <button className="press h-10 rounded-lg border border-white/10 px-3 text-sm text-[#e7d3bc]" aria-label={copy.meatKg}>
+                  <button className="press h-10 rounded-lg border border-linen/10 px-3 text-sm text-linen" aria-label={copy.meatKg}>
                     ✓
                   </button>
                 </form>
@@ -207,9 +207,9 @@ export default async function AdminRecipesPage({
         </ul>
       ) : null}
       {recipes.length > 0 ? (
-        <div className="hidden overflow-x-auto rounded-xl border border-white/10 md:block">
+        <div className="hidden overflow-x-auto rounded-xl border border-linen/10 md:block">
           <table className="w-full min-w-[900px] text-left text-sm">
-            <thead className="text-[11px] uppercase tracking-[0.16em] text-[#9c9186]">
+            <thead className="text-xs font-medium text-linen/55">
               <tr>
                 <th scope="col" className="px-3 py-3">
                   <span className="sr-only">{copy.shopping}</span>
@@ -253,7 +253,7 @@ export default async function AdminRecipesPage({
                 const meatKg = version?.rawMeatWeightG == null ? null : version.rawMeatWeightG / 1000;
                 const isRated = ratedId === recipe.id;
                 return (
-                  <tr key={recipe.id} className={`border-t border-white/5 align-top${isRated ? " score-flash" : ""}`}>
+                  <tr key={recipe.id} className={`border-t border-linen/5 align-top${isRated ? " score-flash" : ""}`}>
                     <td className="px-3 py-3">
                       <PickCheckbox
                         form="shopping"
@@ -262,15 +262,15 @@ export default async function AdminRecipesPage({
                         label={recipe.title}
                         defaultChecked={picked.includes(recipe.id)}
                         media="(min-width: 768px)"
-                        className="h-4 w-4 accent-[#e7d3bc]"
+                        className="h-4 w-4 accent-linen"
                       />
                     </td>
-                    <td className="px-3 py-3 text-[#9c9186]">{index + 1}</td>
+                    <td className="px-3 py-3 text-linen/55">{index + 1}</td>
                     <td className="min-w-44 px-3 py-3">
-                      <Link href={`/${locale}/admin/recipes/${recipe.id}`} className="press text-[#e7d3bc] hover:underline">
+                      <Link href={`/${locale}/admin/recipes/${recipe.id}`} className="press text-linen hover:underline">
                         {recipe.title}
                       </Link>
-                      <span className="mt-1 block text-[11px] text-[#9c9186]">{dict.admin.terminal.recipeStatuses[recipe.status]}</span>
+                      <span className="mt-1 block text-[11px] text-linen/55">{dict.admin.terminal.recipeStatuses[recipe.status]}</span>
                     </td>
                     <td className="px-3 py-3">{version ? `${copy.version} ${version.versionNumber}` : "—"}</td>
                     <td className="px-3 py-3">{version?.meatType ? copy.meats[version.meatType] : "—"}</td>
@@ -283,10 +283,10 @@ export default async function AdminRecipesPage({
                           inputMode="decimal"
                           aria-label={copy.meatKg}
                           defaultValue={meatKg == null ? "" : number.format(meatKg)}
-                          className="w-20 rounded-lg border border-white/10 bg-[#100e0c] px-2 py-1 text-sm"
+                          className="w-20 rounded-lg border border-linen/10 bg-graphite px-2 py-1 text-sm"
                         />
                         <button
-                          className="press cursor-pointer rounded-lg border border-white/10 px-2 py-1 text-xs text-[#e7d3bc]"
+                          className="press cursor-pointer rounded-lg border border-linen/10 px-2 py-1 text-xs text-linen"
                           aria-label={copy.meatKg}
                         >
                           ✓
@@ -299,7 +299,7 @@ export default async function AdminRecipesPage({
                     <td className="px-3 py-3">{version ? version.ingredients.length : 0}</td>
                     <td className="px-3 py-3">
                       {version?.processPlan ? (
-                        <span className="block max-w-64 truncate text-xs text-[#9c9186]">{version.processPlan}</span>
+                        <span className="block max-w-64 truncate text-xs text-linen/55">{version.processPlan}</span>
                       ) : (
                         "—"
                       )}
@@ -329,27 +329,27 @@ export default async function AdminRecipesPage({
       {recipes.length > 0 ? (
         <button
           form="shopping"
-          className="press w-full rounded-lg sm:w-fit bg-[#e7d3bc] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#1a1612]"
+          className="press w-full rounded-lg sm:w-fit bg-linen px-5 py-3 text-sm font-medium text-graphite"
         >
           {copy.shopping}
         </button>
       ) : null}
       {query.shopping === "1" ? (
-        <section className="mt-4 grid gap-3 rounded-xl border border-white/10 px-4 py-4">
+        <section className="mt-4 grid gap-3 rounded-xl border border-linen/10 px-4 py-4">
           <div>
             <h2 className="font-display text-2xl leading-none">{copy.shoppingTitle}</h2>
-            <p className="mt-1 text-sm text-[#9c9186]">{copy.shoppingLede}</p>
+            <p className="mt-1 text-sm text-linen/55">{copy.shoppingLede}</p>
           </div>
           {shopping.length === 0 ? (
-            <p className="text-sm text-[#b7aa9d]">{copy.shoppingEmpty}</p>
+            <p className="text-sm text-linen/70">{copy.shoppingEmpty}</p>
           ) : (
             <ul className="grid gap-2">
               {shopping.map((line) => (
-                <li key={`${line.name}|${line.unit}`} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-white/5 pt-2 text-sm">
+                <li key={`${line.name}|${line.unit}`} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-linen/5 pt-2 text-sm">
                   <span>
                     {line.name} — {number.format(line.quantity)} {copy.units[line.unit]}
                   </span>
-                  <span className="text-xs text-[#9c9186]">
+                  <span className="text-xs text-linen/55">
                     {copy.shoppingFrom}: {line.recipes.join(", ")}
                   </span>
                 </li>

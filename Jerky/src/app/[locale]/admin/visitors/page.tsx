@@ -41,21 +41,21 @@ export default async function AdminVisitorsPage({
         label={copy.ranges["30"]}
         options={ranges.map((item) => ({ value: String(item), label: copy.ranges[String(item) as "7" | "30" | "90"] }))}
       />
-      <p className="mt-4 text-sm text-[#f3efe6]">
+      <p className="mt-4 text-sm text-linen">
         {copy.visits}: {total}
       </p>
-      <div className="mt-2 flex flex-wrap gap-x-3 text-xs uppercase tracking-[0.14em] text-[#9c9186]">
+      <div className="mt-2 flex flex-wrap gap-x-3 text-sm font-medium text-linen/55">
         {byLocale.map((item) => (
           <span key={item.locale}>
             {item.locale.toUpperCase()} {item.hits}
           </span>
         ))}
       </div>
-      {paths.length === 0 ? <p className="mt-4 text-sm text-[#b7aa9d]">{copy.visitorsEmpty}</p> : null}
+      {paths.length === 0 ? <p className="mt-4 text-sm text-linen/70">{copy.visitorsEmpty}</p> : null}
       {paths.length === 0 ? null : (
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="text-xs uppercase tracking-[0.16em] text-[#9c9186]">
+            <thead className="text-sm font-medium text-linen/55">
               <tr>
                 <th className="py-2 pr-4 font-medium">{copy.paths}</th>
                 <th className="py-2 font-medium">{copy.visits}</th>
@@ -63,7 +63,7 @@ export default async function AdminVisitorsPage({
             </thead>
             <tbody className="rise-rows">
               {paths.map(([path, hits]) => (
-                <tr key={path} className="border-t border-white/10 align-top">
+                <tr key={path} className="border-t border-linen/10 align-top">
                   <td className="py-3 pr-4">{path}</td>
                   <td className="py-3 text-right">{hits}</td>
                 </tr>

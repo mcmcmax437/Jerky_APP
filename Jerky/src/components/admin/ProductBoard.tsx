@@ -20,7 +20,7 @@ export type AdminProductRow = {
 
 function SlotMark({ slot }: { slot: number | null }) {
   return (
-    <span className="inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-md bg-[#3c2e24] px-1.5 text-xs font-semibold tabular-nums text-[#efd3b6]">
+    <span className="inline-flex h-7 min-w-7 shrink-0 items-center justify-center rounded-md bg-linen/10 px-1.5 text-xs font-semibold tabular-nums text-linen">
       {slot ?? "—"}
     </span>
   );
@@ -110,22 +110,22 @@ export function ProductBoard({
               type="button"
               aria-pressed={view === item}
               onClick={() => setView(item)}
-              className={`press rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] ${
-                view === item ? "bg-[#e7d3bc] text-[#1a1612]" : "border border-white/15 text-[#e7d3bc]"
+              className={`press rounded-lg px-4 py-2 text-sm font-medium ${
+                view === item ? "bg-linen text-graphite" : "border border-linen/15 text-linen"
               }`}
             >
               {item === "rows" ? dict.admin.viewRows : dict.admin.viewCards}
             </button>
           ))}
         </div>
-        {view === "cards" ? <p className="text-sm text-[#b7aa9d]">{dict.admin.dragHint}</p> : null}
+        {view === "cards" ? <p className="text-sm text-linen/70">{dict.admin.dragHint}</p> : null}
       </div>
 
       {view === "rows" ? (
         <div className="relative overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs tracking-[0.16em] text-[#9c9186] uppercase">
+              <tr className="border-b border-linen/10 text-sm text-linen/55">
                 <th className="w-px py-3 pr-4 font-semibold whitespace-nowrap lg:pr-5">{dict.admin.sort}</th>
                 <th className="w-px py-3 pr-4 font-semibold whitespace-nowrap lg:pr-6">{dict.auth.name}</th>
                 <th className="w-px py-3 pr-4 font-semibold whitespace-nowrap lg:pr-6">{dict.admin.slug}</th>
@@ -138,12 +138,12 @@ export function ProductBoard({
             </thead>
             <tbody className="rise-rows">
               {rows.map((product) => (
-                <tr key={product.id} className="border-b border-white/10">
+                <tr key={product.id} className="border-b border-linen/10">
                   <td className="w-px py-3 pr-4 whitespace-nowrap lg:pr-5">
                     <SlotMark slot={slotOf(product.id)} />
                   </td>
                   <td className="w-px py-3 pr-4 whitespace-nowrap lg:pr-6">
-                    <Link href={`/${locale}/admin/products/${product.id}`} className="flex items-center gap-3 font-semibold text-[#e7d3bc]">
+                    <Link href={`/${locale}/admin/products/${product.id}`} className="flex items-center gap-3 font-semibold text-linen">
                       {product.photo ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={product.photo} alt="" className="h-16 w-12 shrink-0 object-cover" />
@@ -159,7 +159,7 @@ export function ProductBoard({
                   <td className="py-3 text-right">
                     <Link
                       href={`/${locale}/admin/products/${product.id}`}
-                      className="press inline-flex rounded-lg bg-[#e7d3bc] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#1a1612]"
+                      className="press inline-flex rounded-lg bg-linen px-4 py-2 text-sm font-medium text-graphite"
                     >
                       {dict.admin.editAction}
                     </Link>
@@ -208,9 +208,9 @@ export function ProductBoard({
                 event.preventDefault();
               }}
               onDragEnd={finishDrag}
-              className={`cursor-grab text-[#f3efe6] transition-opacity duration-200 active:cursor-grabbing ${
+              className={`cursor-grab text-linen transition-opacity duration-200 active:cursor-grabbing ${
                 dragId === product.id ? "opacity-50" : ""
-              } ${overId === product.id ? "outline outline-1 outline-[#e7d3bc]" : ""}`}
+              } ${overId === product.id ? "outline outline-1 outline-linen" : ""}`}
             >
               <div className="aspect-[3/4] overflow-hidden bg-black">
                 {product.photo ? (
@@ -224,7 +224,7 @@ export function ProductBoard({
               </div>
               <div className="flex items-center justify-between gap-2 pt-3 text-sm">
                 <Price amountMinor={product.priceMinor} locale={locale} comingSoon={dict.price.comingSoon} />
-                <Link href={`/${locale}/admin/products/${product.id}`} className="press inline-block text-[13px] font-semibold uppercase tracking-[1.5px] text-[#e7d3bc]">
+                <Link href={`/${locale}/admin/products/${product.id}`} className="press inline-block text-sm font-medium text-linen underline-offset-4 hover:underline">
                   {dict.admin.editAction}
                 </Link>
               </div>
@@ -236,8 +236,8 @@ export function ProductBoard({
       {view === "cards" && rest.length > 0 ? (
         <ul className="rise grid gap-2">
           {rest.map((product) => (
-            <li key={product.id} className="text-sm text-[#b7aa9d]">
-              <Link href={`/${locale}/admin/products/${product.id}`} className="text-[#e7d3bc]">
+            <li key={product.id} className="text-sm text-linen/70">
+              <Link href={`/${locale}/admin/products/${product.id}`} className="text-linen">
                 {product.name}
               </Link>{" "}
               · {dict.admin.notInShop}

@@ -16,6 +16,24 @@
   --color-teriyaki: #9a704c;
   --color-bone: #e6e0d6;
   --color-muted: #85817a;
+  /* Admin panel: two base colours and one accent kept to about 5% of a screen. */
+  --color-graphite: #18181b;
+  --color-linen: #ece7df;
+  --color-amber: #f0a23b;
+  --color-danger: #f08a80;
+}
+
+/* The admin panel uses Onest for every face, headings included. */
+.admin-ui {
+  --font-playfair: var(--font-onest);
+  --font-inter: var(--font-onest);
+  font-family: var(--font-onest), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-ui ::selection {
+  background: #ece7df;
+  color: #18181b;
 }
 
 html {

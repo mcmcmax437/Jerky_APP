@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Onest, Playfair_Display } from "next/font/google";
 import { headers } from "next/headers";
 import Script from "next/script";
 import "./globals.css";
@@ -16,6 +16,14 @@ const sans = Inter({
   subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+// Admin panel face (see .admin-ui in globals.css).
+const admin = Onest({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-onest",
   display: "swap",
 });
 
@@ -43,7 +51,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = headerList.get("x-locale") ?? "pl";
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable}`}>
+    <html lang={locale} data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable} ${admin.variable}`}>
       <head>
         <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css" />
       </head>

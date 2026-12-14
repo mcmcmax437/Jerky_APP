@@ -69,7 +69,7 @@ export default async function AdminBatchesPage({
         ) : null}
       </Panel>
 
-      {batches.length === 0 ? <p className="text-sm text-[#b7aa9d]">{copy.empty}</p> : null}
+      {batches.length === 0 ? <p className="text-sm text-linen/70">{copy.empty}</p> : null}
       {batches.length > 0 ? (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -87,9 +87,9 @@ export default async function AdminBatchesPage({
             </thead>
             <tbody className="rise-rows">
               {batches.map((batch) => (
-                <tr key={batch.id} className="border-t border-white/10">
+                <tr key={batch.id} className="border-t border-linen/10">
                   <td className="py-3 pr-4">
-                    <Link href={`/${locale}/admin/batches/${batch.id}`} className="text-[#e7d3bc] underline-offset-4 hover:underline">
+                    <Link href={`/${locale}/admin/batches/${batch.id}`} className="text-linen underline-offset-4 hover:underline">
                       {batch.code}
                     </Link>
                   </td>

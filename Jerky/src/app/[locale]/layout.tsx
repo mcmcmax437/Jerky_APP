@@ -69,7 +69,7 @@ export default async function LocaleLayout({
   if (isAdmin) {
     return (
       <CartProvider>
-        <div className="flex min-h-screen flex-col bg-[#100e0c]">
+        <div className="flex min-h-screen flex-col bg-graphite">
           <Header locale={locale} dict={dict} role={session?.role ?? null} />
           <main id="content" className="flex flex-1 flex-col">
             {children}

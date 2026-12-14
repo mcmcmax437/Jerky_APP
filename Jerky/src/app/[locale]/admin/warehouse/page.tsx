@@ -31,7 +31,7 @@ export default async function AdminWarehousePage({
     <AdminPage title={dict.admin.terminal.warehouse} lede={copy.lede}>
       {query.saved ? <Notice tone="ok">{dict.admin.saved}</Notice> : null}
       {query.error ? <Notice tone="error">{copy.error}</Notice> : null}
-      {rows.length === 0 ? <p className="text-sm text-[#b7aa9d]">{copy.empty}</p> : null}
+      {rows.length === 0 ? <p className="text-sm text-linen/70">{copy.empty}</p> : null}
       {rows.length > 0 ? (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
@@ -48,18 +48,18 @@ export default async function AdminWarehousePage({
             </thead>
             <tbody className="rise-rows">
               {rows.map((row) => (
-                <tr key={row.id} className="border-t border-white/10 align-top">
+                <tr key={row.id} className="border-t border-linen/10 align-top">
                   <td className="py-3 pr-4">
                     {row.name}
-                    {row.low ? <span className="ml-2 rounded bg-chili/20 px-1.5 py-0.5 text-xs text-chili">{copy.low}</span> : null}
+                    {row.low ? <span className="ml-2 rounded bg-danger/20 px-1.5 py-0.5 text-xs text-danger">{copy.low}</span> : null}
                   </td>
                   {row.levels.length === 0 ? (
-                    <td colSpan={3} className="py-3 pr-4 text-[#9c9186]">
+                    <td colSpan={3} className="py-3 pr-4 text-linen/55">
                       {copy.none}
                     </td>
                   ) : (
                     (["bought", "used", "left"] as const).map((key) => (
-                      <td key={key} className={`py-3 pr-4 tabular-nums ${key === "left" && row.low ? "text-chili" : ""}`}>
+                      <td key={key} className={`py-3 pr-4 tabular-nums ${key === "left" && row.low ? "text-danger" : ""}`}>
                         {row.levels.map((level) => (
                           <div key={level.family}>{show(level, key)}</div>
                         ))}
@@ -87,7 +87,7 @@ export default async function AdminWarehousePage({
               ))}
             </tbody>
           </table>
-          <p className="mt-3 text-xs text-[#9c9186]">{copy.minimumHint}</p>
+          <p className="mt-3 text-xs text-linen/55">{copy.minimumHint}</p>
         </div>
       ) : null}
     </AdminPage>

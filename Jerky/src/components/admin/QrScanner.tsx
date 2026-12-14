@@ -126,14 +126,14 @@ export function QrScanner({
             setMessage(null);
             setOpen((value) => !value);
           }}
-          className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em]"
+          className="inline-flex items-center gap-2 rounded-lg border border-linen/15 px-4 py-3 text-sm font-medium"
         >
           <Icon name="qr-code" />
           {open ? copy.stop : copy.scan}
         </button>
-        <p className="text-sm text-[#9c9186]">{copy.scanHint}</p>
+        <p className="text-sm text-linen/55">{copy.scanHint}</p>
       </div>
-      {message ? <p className="text-sm text-chili">{message}</p> : null}
+      {message ? <p className="text-sm text-danger">{message}</p> : null}
       {open ? <video ref={videoRef} muted playsInline className="aspect-video w-full max-w-md rounded-xl bg-black object-cover" /> : null}
       <form ref={formRef} action={action}>
         <input type="hidden" name="locale" value={locale} />

@@ -18,7 +18,7 @@ export function ModuleNote({
       lede={lede}
       action={
         actionHref && actionLabel ? (
-          <Link href={actionHref} className="rounded-lg border border-white/10 px-4 py-2 text-sm text-[#e7d3bc]">
+          <Link href={actionHref} className="rounded-lg border border-linen/10 px-4 py-2 text-sm text-linen">
             {actionLabel}
           </Link>
         ) : null

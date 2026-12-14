@@ -59,7 +59,7 @@ export function RecipeForm({
   );
   const [ingredients, setIngredients] = useState(initialIngredients);
   const [addedId, setAddedId] = useState<string | null>(null);
-  const miniLabel = "block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9c9186] sm:sr-only";
+  const miniLabel = "block text-[11px] font-semibold text-linen/55 sm:sr-only";
   const cost = recipeCost(
     components
       .filter((row) => row.ingredientId.trim() || row.quantity.trim())
@@ -75,14 +75,14 @@ export function RecipeForm({
     <form action={action} className="grid max-w-3xl gap-6">
       <input type="hidden" name="locale" value={locale} />
       {recipe ? <input type="hidden" name="id" value={recipe.id} /> : null}
-      {message ? <p className="text-sm text-chili">{message}</p> : null}
-      {saved ? <p className="text-sm text-emerald-300">{dict.admin.saved}</p> : null}
-      <label className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b7aa9d]">
+      {message ? <p className="text-sm text-danger">{message}</p> : null}
+      {saved ? <p className="text-sm text-linen">{dict.admin.saved}</p> : null}
+      <label className="text-sm font-medium text-linen/70">
         {copy.title}
         <input name="title" required maxLength={160} defaultValue={recipe?.title ?? ""} placeholder={copy.example.title} className={fieldClass} />
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b7aa9d]">
+        <label className="text-sm font-medium text-linen/70">
           {copy.product}
           <select name="productId" defaultValue={recipe?.productId ?? ""} className={fieldClass}>
             <option value="">{copy.none}</option>
@@ -93,7 +93,7 @@ export function RecipeForm({
             ))}
           </select>
         </label>
-        <label className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b7aa9d]">
+        <label className="text-sm font-medium text-linen/70">
           {dict.admin.status}
           <select name="status" defaultValue={recipe?.status ?? "DRAFT"} className={fieldClass}>
             {(["DRAFT", "TESTING", "APPROVED", "ARCHIVED"] as const).map((status) => (
@@ -104,9 +104,9 @@ export function RecipeForm({
           </select>
         </label>
       </div>
-      {recipe ? <p className="text-sm text-[#9c9186]">{copy.version} {recipe.versionNumber}</p> : null}
+      {recipe ? <p className="text-sm text-linen/55">{copy.version} {recipe.versionNumber}</p> : null}
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b7aa9d]">
+        <label className="text-sm font-medium text-linen/70">
           {copy.meat}
           <select name="meatType" required defaultValue={recipe?.meatType ?? ""} className={fieldClass}>
             <option value="">{copy.choose}</option>
@@ -117,22 +117,22 @@ export function RecipeForm({
             ))}
           </select>
         </label>
-        <label className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b7aa9d]">
+        <label className="text-sm font-medium text-linen/70">
           {copy.hours}
           <input name="marinadeHours" inputMode="decimal" defaultValue={recipe?.marinadeHours ?? ""} placeholder={copy.example.hours} className={fieldClass} />
         </label>
       </div>
 
       <fieldset className="grid gap-3">
-        <legend className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b7aa9d]">{copy.marinade}</legend>
+        <legend className="text-sm font-medium text-linen/70">{copy.marinade}</legend>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm normal-case tracking-normal text-[#9c9186]">{copy.costHint}</p>
+          <p className="text-sm normal-case tracking-normal text-linen/55">{copy.costHint}</p>
           <IngredientsMenu items={ingredients} dict={dict} onItemsChange={setIngredients} />
         </div>
         {/* Column names once on wide screens; on phones every field carries its own label. */}
         <div
           aria-hidden="true"
-          className="hidden gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9c9186] sm:grid sm:grid-cols-[minmax(0,1.4fr)_110px_100px_140px_120px_72px]"
+          className="hidden gap-2 text-[11px] font-semibold text-linen/55 sm:grid sm:grid-cols-[minmax(0,1.4fr)_110px_100px_140px_120px_72px]"
         >
           <span>{copy.ingredientName}</span>
           <span>{copy.quantity}</span>
@@ -150,7 +150,7 @@ export function RecipeForm({
             return (
               <li
                 key={row.id}
-                className="grid gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:grid-cols-[minmax(0,1.4fr)_110px_100px_140px_120px_72px] sm:items-end sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
+                className="grid gap-3 rounded-xl border border-linen/10 bg-linen/[0.03] p-3 sm:grid-cols-[minmax(0,1.4fr)_110px_100px_140px_120px_72px] sm:items-end sm:gap-2 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
               >
                 <div className="flex items-end gap-2 sm:contents">
                   <label className="min-w-0 flex-1">
@@ -176,7 +176,7 @@ export function RecipeForm({
                     type="button"
                     onClick={remove}
                     aria-label={`${copy.removeLine}: ${index + 1}`}
-                    className="grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-white/10 text-xl leading-none text-[#b7aa9d] sm:hidden"
+                    className="grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-linen/10 text-xl leading-none text-linen/70 sm:hidden"
                   >
                     ×
                   </button>
@@ -220,11 +220,11 @@ export function RecipeForm({
                     />
                   </label>
                 </div>
-                <p className="flex items-baseline justify-between gap-2 text-sm text-[#e7d3bc] sm:block sm:self-end sm:px-1 sm:py-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#9c9186] sm:sr-only">{copy.lineCost}</span>
+                <p className="flex items-baseline justify-between gap-2 text-sm text-linen sm:block sm:self-end sm:px-1 sm:py-2">
+                  <span className="text-[11px] font-semibold text-linen/55 sm:sr-only">{copy.lineCost}</span>
                   <span className="tabular-nums">{amount == null ? copy.costMissing : formatAmount(amount, locale)}</span>
                 </p>
-                <button type="button" onClick={remove} className="hidden self-end px-3 py-2 text-xs text-[#b7aa9d] sm:block">
+                <button type="button" onClick={remove} className="hidden self-end px-3 py-2 text-xs text-linen/70 sm:block">
                   {copy.removeLine}
                 </button>
               </li>
@@ -238,22 +238,22 @@ export function RecipeForm({
             setAddedId(row.id);
             setComponents((current) => [...current, row]);
           }}
-          className="w-full rounded-xl border border-dashed border-white/20 py-3 text-sm text-[#e7d3bc] sm:w-fit sm:border-0 sm:py-0"
+          className="w-full rounded-xl border border-dashed border-linen/20 py-3 text-sm text-linen sm:w-fit sm:border-0 sm:py-0"
         >
           + {copy.addIngredient}
         </button>
-        <p className="text-sm text-[#f3efe6]">
+        <p className="text-sm text-linen">
           {copy.recipeCost}: {formatAmount(cost.total, locale)}
-          {cost.missing > 0 ? <span className="ml-3 text-[#9c9186]">{copy.costMissing}</span> : null}
+          {cost.missing > 0 ? <span className="ml-3 text-linen/55">{copy.costMissing}</span> : null}
         </p>
       </fieldset>
 
-      <label className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b7aa9d]">
+      <label className="text-sm font-medium text-linen/70">
         {copy.notes}
         <textarea name="processPlan" rows={4} defaultValue={recipe?.processPlan ?? ""} placeholder={copy.example.process} className={fieldClass} />
       </label>
 
-      <label className="text-xs font-semibold uppercase tracking-[0.16em] text-[#b7aa9d]">
+      <label className="text-sm font-medium text-linen/70">
         {dict.admin.photo}
         {recipe?.photoId ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -263,21 +263,21 @@ export function RecipeForm({
           name="photo"
           type="file"
           accept="image/jpeg,image/png,image/webp"
-          className={`${fieldClass} file:mr-3 file:border-0 file:bg-transparent file:text-xs file:uppercase file:tracking-[0.14em] file:text-[#e7d3bc]`}
+          className={`${fieldClass} file:mr-3 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-linen`}
         />
       </label>
 
       {/* On phones the save buttons stay at the bottom of the screen with the running cost. */}
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-white/10 bg-[#100e0c]/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:flex sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none max-sm:grid max-sm:grid-cols-2 max-sm:gap-2">
-        <p className="col-span-2 text-sm tabular-nums text-[#e7d3bc] sm:hidden">
+      <div className="sticky bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-linen/10 bg-graphite/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:flex sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none max-sm:grid max-sm:grid-cols-2 max-sm:gap-2">
+        <p className="col-span-2 text-sm tabular-nums text-linen sm:hidden">
           {copy.recipeCost}: {formatAmount(cost.total, locale)}
-          {cost.missing > 0 ? <span className="ml-2 text-[#9c9186]">{copy.costMissing}</span> : null}
+          {cost.missing > 0 ? <span className="ml-2 text-linen/55">{copy.costMissing}</span> : null}
         </p>
-        <button name="mode" value="save" className={`rounded-lg bg-[#e7d3bc] px-3 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#1a1612] sm:px-5 ${recipe ? "" : "max-sm:col-span-2"}`}>
+        <button name="mode" value="save" className={`rounded-lg bg-linen px-3 py-3 text-sm font-medium text-graphite sm:px-5 ${recipe ? "" : "max-sm:col-span-2"}`}>
           {dict.admin.save}
         </button>
         {recipe ? (
-          <button name="mode" value="version" className="rounded-lg border border-white/15 px-3 py-3 text-xs sm:px-5 font-semibold uppercase tracking-[0.16em]">
+          <button name="mode" value="version" className="rounded-lg border border-linen/15 px-3 py-3 text-xs sm:px-5 font-semibold">
             {copy.saveVersion}
           </button>
         ) : null}

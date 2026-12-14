@@ -24,8 +24,8 @@ export default async function AdminSettingsPage({
 
   return (
     <AdminPage title={copy.settings} lede={copy.settingsLede}>
-      {query.saved ? <p className="text-sm text-emerald-300">{dict.admin.saved}</p> : null}
-      <p className="mt-4 text-sm text-[#b7aa9d]">
+      {query.saved ? <p className="text-sm text-linen">{dict.admin.saved}</p> : null}
+      <p className="mt-4 text-sm text-linen/70">
         {copy.language}: {saved ?? locale}
       </p>
       <div className="mt-6 flex flex-wrap gap-x-3 gap-y-3">
@@ -34,8 +34,8 @@ export default async function AdminSettingsPage({
             <input type="hidden" name="locale" value={item} />
             <button
               type="submit"
-              className={`rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] ${
-                item === locale ? "bg-[#e7d3bc] text-[#1a1612]" : "border border-white/15 text-[#b7aa9d]"
+              className={`rounded-lg px-3 py-2 text-sm font-medium ${
+                item === locale ? "bg-linen text-graphite" : "border border-linen/15 text-linen/70"
               }`}
             >
               {item.toUpperCase()}
@@ -43,13 +43,13 @@ export default async function AdminSettingsPage({
           </form>
         ))}
       </div>
-      <section className="mt-10 max-w-xl border-t border-white/10 pt-8">
+      <section className="mt-10 max-w-xl border-t border-linen/10 pt-8">
         <h2 className="text-lg">{closed ? copy.siteClosed : copy.siteOpen}</h2>
-        <p className="mt-2 text-sm text-[#b7aa9d]">{copy.siteClosedBody}</p>
+        <p className="mt-2 text-sm text-linen/70">{copy.siteClosedBody}</p>
         <form action={setSiteClosed} className="mt-5">
           <input type="hidden" name="current" value={locale} />
           <input type="hidden" name="closed" value={closed ? "0" : "1"} />
-          <button type="submit" className="rounded-lg bg-[#e7d3bc] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#1a1612]">
+          <button type="submit" className="rounded-lg bg-linen px-4 py-2 text-sm font-medium text-graphite">
             {closed ? copy.openSite : copy.closeSite}
           </button>
         </form>

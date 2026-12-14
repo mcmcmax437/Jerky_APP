@@ -35,7 +35,7 @@ export default async function AdminHomePage({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="font-display text-4xl leading-none font-medium">{dict.admin.overviewTitle}</h1>
-          <p className="mt-2 text-sm text-[#b7aa9d]">{dict.admin.overviewLede}</p>
+          <p className="mt-2 text-sm text-linen/70">{dict.admin.overviewLede}</p>
         </div>
         <RangeSelect
           value={String(days)}
@@ -44,12 +44,12 @@ export default async function AdminHomePage({
         />
       </div>
       {lowStock.length > 0 ? (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-chili/40 bg-chili/10 px-4 py-3 text-sm">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-linen/20 bg-linen/5 px-4 py-3 text-sm">
           <span>
             <strong className="font-semibold">{dict.stock.lowTitle}.</strong> {dict.stock.lowBody}{" "}
             {lowStock.map((row) => row.name).join(", ")}
           </span>
-          <Link href={`/${locale}/admin/warehouse`} className="text-[#e7d3bc] underline-offset-4 hover:underline">
+          <Link href={`/${locale}/admin/warehouse`} className="text-linen underline-offset-4 hover:underline">
             {dict.stock.open} →
           </Link>
         </div>

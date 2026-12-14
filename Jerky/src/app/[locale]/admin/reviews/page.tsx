@@ -13,10 +13,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const statusTone = {
-  PENDING: "text-[#e7d3bc]",
-  APPROVED: "text-emerald-300",
-  REJECTED: "text-chili",
-  HIDDEN: "text-[#9c9186]",
+  PENDING: "text-linen",
+  APPROVED: "text-linen",
+  REJECTED: "text-danger",
+  HIDDEN: "text-linen/55",
 } as const;
 
 export default async function AdminReviewsPage({
@@ -34,27 +34,27 @@ export default async function AdminReviewsPage({
   return (
     <AdminPage title={dict.admin.terminal.reviews} lede={copy.lede}>
       {query.saved ? <Notice tone="ok">{dict.admin.saved}</Notice> : null}
-      {reviews.length === 0 ? <p className="text-sm text-[#b7aa9d]">{copy.empty}</p> : null}
+      {reviews.length === 0 ? <p className="text-sm text-linen/70">{copy.empty}</p> : null}
       {reviews.length > 0 ? (
         <ul className="grid gap-3">
           {reviews.map((review) => {
             const name = review.product.translations.find((item) => item.locale === locale)?.name ?? review.product.slug;
             const actions = (["APPROVED", "REJECTED", "HIDDEN"] as const).filter((status) => status !== review.status);
             return (
-              <li key={review.id} className="grid gap-2 rounded-xl border border-white/10 px-4 py-3 text-sm">
+              <li key={review.id} className="grid gap-2 rounded-xl border border-linen/10 px-4 py-3 text-sm">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="text-[#e7d3bc]">{name}</span>
-                  <span className="tabular-nums text-[#f3efe6]">{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</span>
+                  <span className="text-linen">{name}</span>
+                  <span className="tabular-nums text-linen">{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</span>
                   <span>{review.displayName}</span>
-                  <span className="text-[#9c9186]">{formatDate(review.createdAt, locale)}</span>
+                  <span className="text-linen/55">{formatDate(review.createdAt, locale)}</span>
                   <span className={statusTone[review.status]}>{copy.statuses[review.status]}</span>
                   {review.order ? (
-                    <Link href={`/${locale}/admin/orders/${review.order.id}`} className="text-[#9c9186] underline-offset-4 hover:underline">
+                    <Link href={`/${locale}/admin/orders/${review.order.id}`} className="text-linen/55 underline-offset-4 hover:underline">
                       {copy.order} {review.order.number}
                     </Link>
                   ) : null}
                 </div>
-                <p className="whitespace-pre-line text-[#f3efe6]/90">{review.body}</p>
+                <p className="whitespace-pre-line text-linen/90">{review.body}</p>
                 <div className="flex gap-4">
                   {actions.map((status) => (
                     <form key={status} action={setReviewStatus}>

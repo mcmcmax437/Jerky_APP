@@ -7,11 +7,12 @@ export function isOrderStatus(value: string): value is OrderStatusName {
 }
 
 export const orderStatusTone: Record<OrderStatusName, string> = {
-  NEW: "bg-[#3a342c] text-[#f3efe6]",
-  IN_PROCESS: "bg-[#6b4a2e] text-[#f6e2cc]",
-  CANCELLED: "bg-[#5c2422] text-[#f6d2ce]",
-  READY: "bg-[#8a6234] text-[#fff1dc]",
-  PACKING: "bg-[#4a3b28] text-[#f3e6d0]",
-  SHIPPED: "bg-[#2d4a62] text-[#d7ebf8]",
-  DELIVERED: "bg-[#1f4a38] text-[#d7f3e4]",
+  // Two colours only: new work is solid, work in hand is tinted, finished work is outlined.
+  NEW: "bg-linen text-graphite",
+  IN_PROCESS: "bg-linen/20 text-linen",
+  READY: "bg-linen/20 text-linen",
+  PACKING: "bg-linen/20 text-linen",
+  SHIPPED: "bg-linen/10 text-linen",
+  DELIVERED: "text-linen/70 ring-1 ring-inset ring-linen/25",
+  CANCELLED: "text-linen/50 line-through ring-1 ring-inset ring-linen/15",
 };

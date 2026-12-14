@@ -37,9 +37,9 @@ export function MarginPanel({
       {error ? <Notice tone="error">{copy.error}</Notice> : null}
       {batch ? (
         <>
-          <p className="text-sm text-[#b7aa9d]">
+          <p className="text-sm text-linen/70">
             {copy.batch}:{" "}
-            <Link href={`/${locale}/admin/batches/${batch.id}`} className="text-[#e7d3bc] underline-offset-4 hover:underline">
+            <Link href={`/${locale}/admin/batches/${batch.id}`} className="text-linen underline-offset-4 hover:underline">
               {batch.code}
             </Link>{" "}
             · {formatDate(batch.madeOn, locale)}

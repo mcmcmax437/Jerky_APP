@@ -817,5 +817,37 @@
       "error": "Check the code: letters and digits only, and either a percent from 1 to 100 or an amount.",
       "exists": "A code with this name already exists."
     }
+  },
+  "adminUi": {
+    "more": "More",
+    "menu": "All sections",
+    "close": "Close",
+    "tabs": {
+      "open": "To do",
+      "shipped": "Shipped",
+      "closed": "Closed"
+    },
+    "next": "Next: {status}",
+    "finished": "This order is closed.",
+    "pick": "Choose an order from the list.",
+    "changeStatus": "Change status",
+    "call": "Call",
+    "write": "Email",
+    "backToList": "Orders",
+    "short": {
+      "dashboard": "Today",
+      "orders": "Orders",
+      "products": "Products",
+      "recipes": "Recipes",
+      "batches": "Batches",
+      "warehouse": "Stock",
+      "costs": "Costs",
+      "reviews": "Reviews",
+      "promo": "Promo",
+      "users": "Clients",
+      "support": "Support",
+      "visitors": "Visits",
+      "settings": "Settings"
+    }
   }
 }

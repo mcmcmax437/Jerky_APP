@@ -20,7 +20,7 @@ export function OrderLines({ lines, dict }: { lines: OrderLine[]; dict: Dictiona
             <img src={line.image} alt="" className="h-14 w-12 shrink-0 rounded-lg bg-black/40 object-cover" />
             <div className="min-w-0">
               <p className="font-medium">{line.name}</p>
-              <p className="text-[#9c9186]">{detail.join(" · ")}</p>
+              <p className="text-linen/55">{detail.join(" · ")}</p>
             </div>
           </li>
         );

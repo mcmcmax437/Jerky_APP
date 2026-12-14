@@ -26,7 +26,7 @@ export default async function AdminSupportPage({
   return (
     <AdminPage title={copy.chat} lede={threads.length === 0 ? copy.chatEmpty : copy.chatLede}>
       {query.error ? (
-        <p className="text-sm text-chili">
+        <p className="text-sm text-danger">
           {query.error === "message" ? dict.account.errors.message : dict.auth.errors.failed}
         </p>
       ) : null}
@@ -34,18 +34,18 @@ export default async function AdminSupportPage({
       {threads.length === 0 ? null : (
         <ul className="grid gap-4">
           {threads.map((thread) => (
-            <li key={thread.id} className="rounded-xl border border-white/10 p-4 text-sm">
-              <p className="text-[#e7d3bc]">
+            <li key={thread.id} className="rounded-xl border border-linen/10 p-4 text-sm">
+              <p className="text-linen">
                 {thread.user?.name ?? copy.chatGuest} · {formatDateTime(thread.createdAt, locale)}
               </p>
               <ul className="mt-2 grid gap-2">
                 {thread.messages.map((message) => (
                   <li key={message.id} className="grid gap-1">
-                    <p className="text-xs uppercase tracking-[0.14em] text-[#9c9186]">
+                    <p className="text-sm font-medium text-linen/55">
                       {message.admin ? copy.chatReply : message.author?.name ?? copy.chatGuest} ·{" "}
                       {formatDateTime(message.createdAt, locale)}
                     </p>
-                    <p className={`whitespace-pre-wrap ${message.admin ? "text-[#9c9186]" : "text-[#e7d3bc]"}`}>
+                    <p className={`whitespace-pre-wrap ${message.admin ? "text-linen/55" : "text-linen"}`}>
                       {message.body}
                     </p>
                   </li>
@@ -59,11 +59,11 @@ export default async function AdminSupportPage({
                   rows={3}
                   maxLength={1000}
                   placeholder={copy.chatReply}
-                  className="w-full rounded-lg border border-white/10 bg-[#100e0c] px-3 py-2 text-sm placeholder:text-[#8d8278] text-[#d9cfc4]"
+                  className="w-full rounded-lg border border-linen/10 bg-graphite px-3 py-2 text-sm placeholder:text-linen/55 text-linen"
                 />
                 <button
                   type="submit"
-                  className="rounded-lg bg-[#e7d3bc] px-3 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#1a1612]"
+                  className="rounded-lg bg-linen px-3 py-2 text-sm font-medium text-graphite"
                 >
                   {copy.chatReply}
                 </button>
@@ -73,16 +73,16 @@ export default async function AdminSupportPage({
         </ul>
       )}
 
-      <h2 className="mt-8 text-sm uppercase tracking-[0.16em] text-[#9c9186]">{copy.support}</h2>
-      {messages.length === 0 ? <p className="mt-2 text-sm text-[#b7aa9d]">{copy.supportEmpty}</p> : null}
+      <h2 className="mt-8 text-sm text-linen/55">{copy.support}</h2>
+      {messages.length === 0 ? <p className="mt-2 text-sm text-linen/70">{copy.supportEmpty}</p> : null}
       {messages.length === 0 ? null : (
         <ul className="mt-2 grid gap-3">
           {messages.map((item) => (
-            <li key={item.id} className="rounded-xl border border-white/10 px-4 py-3 text-sm">
-              <p className="text-[#e7d3bc]">
+            <li key={item.id} className="rounded-xl border border-linen/10 px-4 py-3 text-sm">
+              <p className="text-linen">
                 {item.name} · {item.email}
               </p>
-              <p className="mt-1 text-xs text-[#9c9186]">{formatDateTime(item.createdAt, locale)}</p>
+              <p className="mt-1 text-xs text-linen/55">{formatDateTime(item.createdAt, locale)}</p>
               <p className="mt-2 whitespace-pre-wrap">{item.body}</p>
             </li>
           ))}
