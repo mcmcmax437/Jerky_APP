@@ -10,8 +10,9 @@ mkdir -p "$backups"
 umask 077
 
 set -a
-# shellcheck disable=SC1091
-. ./.env
+# A .env edited on Windows has CRLF line ends, and bash would keep the CR inside every value.
+# shellcheck disable=SC1090
+. <(tr -d '\r' < ./.env)
 set +a
 
 if ! command -v mysqldump >/dev/null 2>&1; then
