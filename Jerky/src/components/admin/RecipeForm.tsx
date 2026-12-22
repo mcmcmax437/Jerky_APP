@@ -59,6 +59,10 @@ export function RecipeForm({
   );
   const [ingredients, setIngredients] = useState(initialIngredients);
   const [addedId, setAddedId] = useState<string | null>(null);
+  const [meatType, setMeatType] = useState<MeatTypeName | "">(recipe?.meatType ?? "");
+  // A saved recipe is mostly opened to read it, so on phones the save bar covers the screen only after an edit.
+  const [edited, setEdited] = useState(!recipe);
+  const summary = components.filter((row) => row.ingredientId || row.quantity.trim());
   const miniLabel = "block text-[11px] font-semibold text-linen/55 sm:sr-only";
   const cost = recipeCost(
     components
@@ -72,11 +76,30 @@ export function RecipeForm({
     error === "recipe" ? dict.admin.errors.recipe : error === "used" ? copy.used : error === "photo" ? dict.admin.errors.photo : null;
 
   return (
-    <form action={action} className="grid max-w-3xl gap-6">
+    <form action={action} onChange={() => setEdited(true)} className="grid max-w-3xl gap-6">
       <input type="hidden" name="locale" value={locale} />
       {recipe ? <input type="hidden" name="id" value={recipe.id} /> : null}
       {message ? <p className="text-sm text-danger">{message}</p> : null}
       {saved ? <p className="text-sm text-linen">{dict.admin.saved}</p> : null}
+      {/* Phones see everything the recipe needs first; the fields to edit it come below. */}
+      {recipe && (meatType || summary.length > 0) ? (
+        <section data-recipe-summary className="rounded-xl border border-linen/10 bg-linen/[0.03] px-3 py-2 sm:hidden">
+          <h2 className="flex items-baseline justify-between gap-3 py-1 text-sm font-semibold text-linen">
+            {copy.ingredients}
+            {meatType ? <span className="font-normal text-linen/70">{copy.meats[meatType]}</span> : null}
+          </h2>
+          <ul className="divide-y divide-linen/10">
+            {summary.map((row) => (
+              <li key={row.id} className="flex items-baseline justify-between gap-3 py-1 text-[15px] leading-5 text-linen">
+                <span className="min-w-0 break-words">{ingredients.find((item) => item.id === row.ingredientId)?.name ?? "—"}</span>
+                <span className="shrink-0 font-medium tabular-nums">
+                  {row.quantity.trim() || "—"} {copy.units[row.unit]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <label className="text-sm font-medium text-linen/70">
         {copy.title}
         <input name="title" required maxLength={160} defaultValue={recipe?.title ?? ""} placeholder={copy.example.title} className={fieldClass} />
@@ -108,7 +131,7 @@ export function RecipeForm({
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="text-sm font-medium text-linen/70">
           {copy.meat}
-          <select name="meatType" required defaultValue={recipe?.meatType ?? ""} className={fieldClass}>
+          <select name="meatType" required value={meatType} onChange={(event) => setMeatType(event.target.value as MeatTypeName | "")} className={fieldClass}>
             <option value="">{copy.choose}</option>
             {meatTypes.map((meat) => (
               <option key={meat} value={meat}>
@@ -146,7 +169,10 @@ export function RecipeForm({
             const amount = lineCost(parseAmount(row.quantity) ?? Number.NaN, parseAmount(row.unitPrice));
             const update = (patch: Partial<ComponentFields>) =>
               setComponents((current) => current.map((item) => (item.id === row.id ? { ...item, ...patch } : item)));
-            const remove = () => setComponents((current) => (current.length === 1 ? [blankRow()] : current.filter((item) => item.id !== row.id)));
+            const remove = () => {
+              setEdited(true);
+              setComponents((current) => (current.length === 1 ? [blankRow()] : current.filter((item) => item.id !== row.id)));
+            };
             return (
               <li
                 key={row.id}
@@ -235,6 +261,7 @@ export function RecipeForm({
           type="button"
           onClick={() => {
             const row = blankRow();
+            setEdited(true);
             setAddedId(row.id);
             setComponents((current) => [...current, row]);
           }}
@@ -267,8 +294,8 @@ export function RecipeForm({
         />
       </label>
 
-      {/* On phones the save buttons stay at the bottom of the screen with the running cost. */}
-      <div className="sticky bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-linen/10 bg-graphite/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:flex sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none max-sm:grid max-sm:grid-cols-2 max-sm:gap-2">
+      {/* On phones the save buttons stay at the bottom of the screen with the running cost while the recipe is being edited. */}
+      <div className={`${edited ? "sticky" : "static"} bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-linen/10 bg-graphite/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:flex sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none max-sm:grid max-sm:grid-cols-2 max-sm:gap-2`}>
         <p className="col-span-2 text-sm tabular-nums text-linen sm:hidden">
           {copy.recipeCost}: {formatAmount(cost.total, locale)}
           {cost.missing > 0 ? <span className="ml-2 text-linen/55">{copy.costMissing}</span> : null}

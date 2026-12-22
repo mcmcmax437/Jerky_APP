@@ -33,14 +33,17 @@ export default async function EditRecipePage({
   const version = recipe.versions[0];
   const copy = dict.admin.terminal.recipe;
 
+  const remove = (
+    <DeleteRecipeButton action={deleteRecipe} id={recipe.id} locale={locale} label={copy.remove} confirmLabel={copy.removeConfirm} />
+  );
+
   return (
     <AdminPage
       title={recipe.title}
       lede={copy.private}
       back={{ href: `/${locale}/admin/recipes`, label: dict.admin.formBack }}
-      action={
-        <DeleteRecipeButton action={deleteRecipe} id={recipe.id} locale={locale} label={copy.remove} confirmLabel={copy.removeConfirm} />
-      }
+      action={remove}
+      phoneTitleOnly
     >
       <RecipeForm
         locale={locale}
@@ -72,6 +75,7 @@ export default async function EditRecipePage({
             })) ?? [],
         }}
       />
+      <div className="pt-2 sm:hidden">{remove}</div>
     </AdminPage>
   );
 }

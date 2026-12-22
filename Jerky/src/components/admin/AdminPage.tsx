@@ -6,12 +6,15 @@ export function AdminPage({
   lede,
   action,
   back,
+  phoneTitleOnly = false,
   children,
 }: {
   title: string;
   lede?: string;
   action?: ReactNode;
   back?: { href: string; label: string };
+  /** On phones, leave out the lede and the action so the content starts higher. */
+  phoneTitleOnly?: boolean;
   children?: ReactNode;
 }) {
   return (
@@ -27,11 +30,11 @@ export function AdminPage({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <h1 className="text-3xl leading-tight font-semibold tracking-tight break-words sm:text-[34px]">{title}</h1>
-          {lede ? <p className="mt-2 text-sm text-linen/70">{lede}</p> : null}
+          {lede ? <p className={`mt-2 text-sm text-linen/70 ${phoneTitleOnly ? "max-sm:hidden" : ""}`}>{lede}</p> : null}
         </div>
-        {action}
+        {phoneTitleOnly && action ? <div className="max-sm:hidden">{action}</div> : action}
       </div>
-      {children ? <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4">{children}</div> : null}
+      {children ? <div className={`${phoneTitleOnly ? "mt-4 sm:mt-6" : "mt-6"} grid grid-cols-[minmax(0,1fr)] gap-4`}>{children}</div> : null}
     </div>
   );
 }
