@@ -32,7 +32,7 @@ export function ProductGallery({
   return (
     <figure className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:gap-4">
       <div className="relative -mx-5 sm:mx-0">
-        <PackPhoto src={current.src} alt={`${caption} ${name}.`} className="aspect-[5/4] w-full sm:aspect-square" />
+        <PackPhoto src={current.src} alt={`${caption} ${name}.`} className="mx-auto aspect-square w-[86%] sm:w-full" />
         <button
           type="button"
           aria-label={zoomLabel}
