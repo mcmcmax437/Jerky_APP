@@ -20,7 +20,7 @@ export function formatAmount(amount: number, locale: Locale): string {
 }
 
 export function formatWeight(grams: number, locale: Locale): string {
-  return `${new Intl.NumberFormat(localeTag(locale)).format(grams)}\u00a0g`;
+  return `${new Intl.NumberFormat(localeTag(locale)).format(grams)}\u00a0${locale === "uk" ? "г" : "g"}`;
 }
 
 export function formatDate(value: Date, locale: Locale): string {

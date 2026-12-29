@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Icon } from "@/components/brand/Icon";
+import Link from "next/link";
 import { PackSizePicker } from "@/components/product/PackSize";
+import { buttonClass } from "@/components/ui/Button";
 import { useCart } from "@/features/cart/cart-context";
 import { MAX_QUANTITY, pricedPackGrams, type PackSize } from "@/features/cart/quote";
 import { formatPrice, formatWeight } from "@/lib/format";
@@ -34,24 +35,24 @@ export function ProductBuy({
   return (
     <div className="mt-6">
       <div className="flex items-end justify-between gap-4">
-        <p className="font-sans text-[32px] leading-none font-semibold tabular-nums text-text-light">
+        <p className="font-sans text-[28px] leading-none font-medium tabular-nums text-bone">
           {formatPrice(amount, locale, dict.price.comingSoon)}
         </p>
-        <p className="pb-1 text-sm text-text-light/60">
+        <p className="pb-1 text-sm text-ash">
           {dict.product.weight}: {formatWeight(grams, locale)}
         </p>
       </div>
-      <p className="mt-6 text-[13px] font-semibold uppercase tracking-[1.5px] text-text-light/70">{dict.product.packSize}</p>
+      <p className="mt-6 text-sm font-medium text-ash">{dict.product.packSize}</p>
       <div className="mt-3">
         <PackSizePicker value={size} onChange={setSize} label={dict.product.packSize} locale={locale} />
       </div>
-      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-        <div className="flex h-12 items-center justify-between rounded-xl border border-white/15 px-2 sm:w-36">
+      <div className="mt-5 flex gap-3">
+        <div className="flex h-12 items-center justify-between rounded-md border border-bone/12 w-32 shrink-0 sm:w-36">
           <button
             type="button"
             aria-label={`${dict.cart.quantity} −`}
             onClick={() => setQuantity((current) => Math.max(1, current - 1))}
-            className="grid h-9 w-9 place-items-center text-lg"
+            className="grid h-11 w-11 place-items-center text-lg"
           >
             −
           </button>
@@ -60,7 +61,7 @@ export function ProductBuy({
             type="button"
             aria-label={`${dict.cart.quantity} +`}
             onClick={() => setQuantity((current) => Math.min(MAX_QUANTITY, current + 1))}
-            className="grid h-9 w-9 place-items-center text-lg"
+            className="grid h-11 w-11 place-items-center text-lg"
           >
             +
           </button>
@@ -71,17 +72,19 @@ export function ProductBuy({
             add(slug, quantity, { name, image, priceMinor: amount }, size);
             setAdded((current) => current + 1);
           }}
-          className="press flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#c4a574] text-[13px] font-semibold uppercase tracking-[1.5px] text-[#1b1714] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+          className={buttonClass("solid", "min-w-0 flex-1 !px-3")}
         >
-          <Icon name="shopping-bag-01" size={16} />
           <span key={added} className={added > 0 ? "cart-bag-pop inline-flex" : "inline-flex"}>
             {added > 0 ? dict.product.added : dict.product.add}
           </span>
         </button>
       </div>
-      <p className="mt-4 text-sm leading-relaxed text-text-light/60" role="status">
+      <p className="mt-4 text-sm leading-relaxed text-ash" role="status">
         {added > 0 ? dict.product.added : dict.product.addNote}
       </p>
+      <Link href={`/${locale}/chat`} className="mt-1 inline-flex h-11 items-center text-sm text-bone underline decoration-copper underline-offset-4">
+        {dict.chat.open}
+      </Link>
     </div>
   );
 }

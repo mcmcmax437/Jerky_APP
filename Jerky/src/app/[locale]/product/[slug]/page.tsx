@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
+import { FlavorBar } from "@/components/product/FlavorBar";
 import { ProductBuy } from "@/components/product/ProductBuy";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductTabs } from "@/components/product/ProductTabs";
 import { ReviewSection } from "@/components/product/ReviewSection";
 import { ShopCard } from "@/components/shop/ShopCard";
-import { ChatFab } from "@/components/site/ChatFab";
 import { getProductBySlug, listProducts } from "@/features/catalog/queries";
 import { catalogPackshot } from "@/features/catalog/packshots";
 import { getSession } from "@/features/auth/session";
@@ -100,15 +100,15 @@ export default async function ProductPage({
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productJsonLd(product, locale, image) }} />
-      <section className="bg-ink-950 text-text-light">
-        <div className="mx-auto grid max-w-[83rem] grid-cols-[minmax(0,1fr)] items-center gap-8 px-5 py-10 md:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-14">
+      <section className="bg-coal text-bone">
+        <div className="mx-auto grid max-w-[80rem] grid-cols-[minmax(0,1fr)] items-center gap-6 px-5 pt-4 pb-14 md:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-16">
           <ProductGallery images={frames} name={product.name} caption={dict.product.placeholder} zoomLabel={dict.product.zoom} />
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-copper">{dict.product.kind}</p>
-            <h1 className="mt-3 font-display text-5xl leading-[0.95] font-medium [overflow-wrap:anywhere] sm:text-[64px] md:text-[76px]">{product.name}</h1>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-text-light/75">{product.card || product.profile}</p>
+            <h1 className="font-display text-[44px] leading-none font-normal tracking-[0.02em] [overflow-wrap:anywhere] md:text-[72px]">{product.name}</h1>
+            <FlavorBar accent={product.accent} className="mt-5" />
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-ash">{product.card || product.profile}</p>
             {product.approvedReviewCount > 0 ? (
-              <p className="mt-4 text-sm tabular-nums text-text-light/80">
+              <p className="mt-4 text-sm tabular-nums text-ash">
                 {product.averageRating?.toFixed(1)} / 5 · {product.approvedReviewCount}
               </p>
             ) : null}
@@ -124,12 +124,11 @@ export default async function ProductPage({
         </div>
       </section>
 
-      <section id="reviews" className="bg-ivory-100 text-text-dark">
+      <section id="reviews" className="border-t border-bone/12 bg-coal text-bone">
         <Container className="py-12 md:py-16">
           <ProductTabs
             dict={dict}
             profile={product.profile}
-            image={image}
             name={product.name}
             reviewCount={product.approvedReviewCount}
             averageRating={product.averageRating}
@@ -150,19 +149,17 @@ export default async function ProductPage({
       </section>
 
       {others.length > 0 ? (
-        <section className="bg-[#f3efe8] text-text-dark">
-          <div className="mx-auto max-w-[83rem] px-5 py-16 md:px-8">
-            <h2 className="font-display text-[42px] leading-[1.05] font-medium text-text-dark md:text-[48px]">{dict.product.related}</h2>
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {others.map((item) => (
-                <ShopCard key={item.slug} product={item} locale={locale} dict={dict} view="grid" />
+        <section className="border-t border-bone/12 bg-coal text-bone">
+          <div className="mx-auto max-w-[80rem] px-5 py-16 md:px-8">
+            <h2 className="font-display text-[36px] leading-tight font-normal md:text-[52px]">{dict.product.related}</h2>
+            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6 md:gap-y-16">
+              {others.slice(0, 4).map((item) => (
+                <ShopCard key={item.slug} product={item} locale={locale} dict={dict} />
               ))}
             </div>
           </div>
         </section>
       ) : null}
-
-      <ChatFab href={`/${locale}/chat`} label={dict.chat.open} />
     </>
   );
 }

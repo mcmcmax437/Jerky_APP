@@ -39,22 +39,22 @@ export function AccountHome({
   const copy = dict.account;
 
   return (
-    <div className="page-enter bg-[#f3efe8] text-text-dark">
-      <section className="relative isolate overflow-hidden bg-ink-950 text-text-light">
+    <div className="page-enter bg-coal text-bone">
+      <section className="relative isolate overflow-hidden bg-coal text-bone">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/home/hero-jerky-16x9.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-[72%_center]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/75 to-ink-950/15" />
-        <div className="relative mx-auto flex min-h-56 max-w-[83rem] items-center gap-5 px-5 py-8 md:px-8">
-          <div className="grid h-20 w-20 shrink-0 place-items-center rounded-full border border-copper bg-ink-950/70 font-display text-[28px] font-medium">
+        <div className="absolute inset-0 bg-gradient-to-r from-coal via-coal/75 to-coal/15" />
+        <div className="relative mx-auto flex min-h-56 max-w-[80rem] items-center gap-5 px-5 py-8 md:px-8">
+          <div className="grid h-20 w-20 shrink-0 place-items-center rounded-full border border-copper bg-coal font-display text-[28px] font-medium">
             {initials(name)}
           </div>
           <div>
-            <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-copper">{copy.eyebrow}</p>
+            <p className="text-sm font-medium text-copper">{copy.eyebrow}</p>
             <h1 className="mt-2 font-display text-[34px] leading-[1.05] font-medium md:text-[42px]">
               {copy.welcome}
               <span className="block">{name}</span>
             </h1>
-            <p className="mt-2 text-base text-text-light/75">{email}</p>
+            <p className="mt-2 text-base text-ash">{email}</p>
           </div>
         </div>
       </section>

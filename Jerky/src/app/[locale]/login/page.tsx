@@ -30,7 +30,7 @@ export default async function LoginPage({
 
   return (
     <>
-      <PageIntro eyebrow={dict.auth.loginEyebrow} title={dict.auth.loginTitle} lede={dict.auth.loginLede} />
+      <PageIntro title={dict.auth.loginTitle} lede={dict.auth.loginLede} />
       <PageBody>
         <AuthForm mode="login" locale={locale} dict={dict} next={query.next} />
       </PageBody>

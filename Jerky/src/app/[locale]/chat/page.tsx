@@ -42,7 +42,7 @@ export default async function ChatPage({
 
   return (
     <>
-      <PageIntro eyebrow={copy.open} title={copy.title} lede={copy.lede} />
+      <PageIntro title={copy.title} lede={copy.lede} />
       <PageBody>
         <ChatPanel id={id} locale={locale} copy={copy} notice={notice} />
       </PageBody>

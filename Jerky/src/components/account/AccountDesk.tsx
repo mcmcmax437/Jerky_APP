@@ -34,10 +34,10 @@ type DeskOrder = {
 
 const statusDot: Record<OrderStatusName, string> = {
   NEW: "bg-copper",
-  IN_PROCESS: "bg-[#c4a574]",
-  READY: "bg-[#c4a574]",
-  PACKING: "bg-[#c4a574]",
-  SHIPPED: "bg-[#c4a574]",
+  IN_PROCESS: "bg-copper",
+  READY: "bg-copper",
+  PACKING: "bg-copper",
+  SHIPPED: "bg-copper",
   DELIVERED: "bg-emerald-600",
   CANCELLED: "bg-[#8d8278]",
 };
@@ -106,8 +106,8 @@ export function AccountDesk({
   }
 
   return (
-    <div className="mx-auto grid max-w-[83rem] gap-8 px-5 py-8 md:px-8 lg:grid-cols-[240px_minmax(0,1fr)]">
-      <aside className="h-fit rounded-2xl border border-ink-800/10 bg-white/50 p-3">
+    <div className="mx-auto grid max-w-[80rem] gap-8 px-5 py-8 md:px-8 lg:grid-cols-[240px_minmax(0,1fr)]">
+      <aside className="h-fit rounded-lg border border-bone/12 bg-soot p-3">
         <nav aria-label={copy.title} className="grid gap-1">
           {sections.map((item) => {
             const active = item.id === section;
@@ -117,8 +117,8 @@ export function AccountDesk({
                 type="button"
                 aria-current={active ? "page" : undefined}
                 onClick={() => choose(item.id)}
-                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[14px] font-medium ${
-                  active ? "bg-[#2a241f] text-[#f6f1ea]" : "text-text-dark hover:bg-ink-800/5"
+                className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-left text-[14px] font-medium ${
+                  active ? "bg-bone/10 text-bone" : "text-bone hover:bg-bone/5"
                 }`}
               >
                 <Icon name={item.icon} size={18} />
@@ -127,9 +127,9 @@ export function AccountDesk({
             );
           })}
         </nav>
-        <form action={logoutAccount} className="mt-2 border-t border-ink-800/10 pt-2">
+        <form action={logoutAccount} className="mt-2 border-t border-bone/12 pt-2">
           <input type="hidden" name="locale" value={locale} />
-          <button type="submit" className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[14px] font-medium text-text-dark hover:bg-ink-800/5">
+          <button type="submit" className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-[14px] font-medium text-bone hover:bg-bone/5">
             <Icon name="logout-01" size={18} />
             {logoutLabel}
           </button>
@@ -140,15 +140,15 @@ export function AccountDesk({
         {section === "overview" ? (
           <section>
             <h2 className="font-display text-[42px] leading-[1.05] font-medium">{copy.overview}</h2>
-            <p className="mt-2 max-w-xl text-base leading-relaxed text-text-dark/75">{copy.lede}</p>
-            <div className="mt-6 rounded-2xl bg-ink-950 px-5 py-4 text-text-light">
+            <p className="mt-2 max-w-xl text-base leading-relaxed text-ash">{copy.lede}</p>
+            <div className="mt-6 rounded-lg bg-soot px-5 py-4 text-bone">
               <p className="font-display text-[28px] leading-none font-medium">{copy.loyalty}</p>
-              <p className="mt-2 max-w-md text-base text-text-light/75">{copy.loyaltyBody}</p>
+              <p className="mt-2 max-w-md text-base text-ash">{copy.loyaltyBody}</p>
             </div>
             <div className="mt-8">
               <div className="flex items-end justify-between gap-4">
                 <h3 className="font-display text-[28px] leading-none font-medium md:text-[34px]">{copy.orders}</h3>
-                <button type="button" onClick={() => choose("orders")} className="text-[13px] font-semibold tracking-[1.5px] text-text-dark/70">
+                <button type="button" onClick={() => choose("orders")} className="min-h-11 text-sm font-medium text-ash hover:text-bone">
                   {copy.allOrders}
                 </button>
               </div>
@@ -192,45 +192,45 @@ function OrderList({
   testLabel: string;
   dict: Dictionary;
 }) {
-  if (orders.length === 0) return <p className="mt-4 text-base text-text-dark/75">{empty}</p>;
+  if (orders.length === 0) return <p className="mt-4 text-base text-ash">{empty}</p>;
   return (
     <ul className="mt-4 grid gap-4">
       {orders.map((order) => (
         <li key={order.id}>
-          <Link href={`/${locale}/order-confirmation/${order.id}`} className="group flex flex-col rounded-2xl border border-ink-800/10 bg-white/70 p-4 transition hover:shadow-lg">
+          <Link href={`/${locale}/order-confirmation/${order.id}`} className="group flex flex-col rounded-lg border border-bone/12 bg-soot p-4 transition hover:border-bone/30">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex items-center gap-3">
                 <span className={`h-3 w-3 shrink-0 rounded-full ${statusDot[order.status]}`} />
                 <div>
                   <span className="font-display text-[28px] font-medium">{order.number}</span>
-                  <span className="ml-3 text-sm text-text-dark/60">{order.dateLabel}</span>
+                  <span className="ml-3 text-sm text-ash">{order.dateLabel}</span>
                 </div>
               </div>
               <div className="flex items-center gap-3 sm:flex-col sm:items-end sm:justify-end">
                 <Price amountMinor={order.totalMinor} locale={locale} comingSoon={comingSoon} />
                 <div className="hidden items-center gap-2 text-sm sm:flex">
-                  {order.isTest ? <span className="text-text-dark/45">{testLabel}</span> : null}
+                  {order.isTest ? <span className="text-ash">{testLabel}</span> : null}
                 </div>
               </div>
             </div>
-            <div className="mt-4 border-t border-ink-800/10 pt-4">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-text-dark/60">{dict.account.ordersItem}</p>
+            <div className="mt-4 border-t border-bone/12 pt-4">
+              <p className="mb-3 text-sm font-medium text-ash">{dict.account.ordersItem}</p>
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                <li className="flex items-center gap-3 rounded-xl bg-white/50 p-2">
+                <li className="flex items-center gap-3 rounded-md bg-soot p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={order.slug ? catalogPackshot(order.slug) : "/catalog/unknown.jpg"} alt="" className="h-16 w-14 shrink-0 rounded-lg bg-ink-950 object-cover" />
+                  <img src={order.slug ? catalogPackshot(order.slug) : "/catalog/unknown.jpg"} alt="" className="h-16 w-14 shrink-0 rounded-lg bg-coal object-cover" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-text-dark">{order.slug ? order.slug.replace(/-/g, " ") : "Product"}</p>
-                    <p className="text-sm text-text-dark/70">
+                    <p className="truncate font-medium text-bone">{order.slug ? order.slug.replace(/-/g, " ") : "Product"}</p>
+                    <p className="text-sm text-ash">
                       {dict.cart.quantity}: 1
                     </p>
                   </div>
                 </li>
               </ul>
             </div>
-            <div className="mt-4 flex items-center justify-between border-t border-ink-800/10 pt-4">
-              <span className="text-sm font-semibold uppercase tracking-[1.5px] text-text-dark/60">{order.statusLabel}</span>
-              <span aria-hidden="true" className="text-text-dark/40">›</span>
+            <div className="mt-4 flex items-center justify-between border-t border-bone/12 pt-4">
+              <span className="min-h-11 text-sm font-medium text-ash hover:text-bone">{order.statusLabel}</span>
+              <span aria-hidden="true" className="text-ash">›</span>
             </div>
           </Link>
         </li>
@@ -241,12 +241,12 @@ function OrderList({
 
 function QuietCard({ title, body, icon }: { title: string; body: string; icon: string }) {
   return (
-    <section className="rounded-2xl border border-ink-800/10 bg-white/70 p-5">
+    <section className="rounded-lg border border-bone/12 bg-soot p-5">
       <h2 className="flex items-center gap-3 font-display text-[28px] leading-none font-medium">
         <Icon name={icon} size={18} />
         {title}
       </h2>
-      <p className="mt-3 text-base text-text-dark/75">{body}</p>
+      <p className="mt-3 text-base text-ash">{body}</p>
     </section>
   );
 }

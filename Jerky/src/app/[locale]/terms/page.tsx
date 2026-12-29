@@ -20,7 +20,7 @@ export default async function TermsPage({
 
   return (
     <>
-      <PageIntro eyebrow={dict.legal.draft} title={dict.legal.termsTitle} />
+      <PageIntro note={dict.legal.draft} title={dict.legal.termsTitle} />
       <PageBody>
         {dict.legal.termsBody.map((paragraph) => (
           <p key={paragraph} className="max-w-2xl leading-relaxed">

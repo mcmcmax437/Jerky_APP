@@ -76,7 +76,7 @@ export function CheckoutForm({
       <div>
         <p className="text-lg">{dict.cart.empty}</p>
         <div className="mt-8">
-          <Button href={`/${locale}/shop`} tone="light">
+          <Button href={`/${locale}/shop`}>
             {dict.cart.toShop}
           </Button>
         </div>
@@ -86,7 +86,7 @@ export function CheckoutForm({
 
   return (
     <form
-      className="relative grid max-w-xl gap-5"
+      className="relative grid max-w-xl grid-cols-[minmax(0,1fr)] gap-5"
       onSubmit={(event) => {
         event.preventDefault();
         setPending(true);
@@ -116,9 +116,9 @@ export function CheckoutForm({
         const error = field === key ? dict.checkout.errors[key] : null;
         return (
           <div key={key}>
-            <label htmlFor={id} className="text-xs font-semibold uppercase tracking-[0.16em]">
+            <label htmlFor={id} className="text-sm font-medium">
               {dict.checkout[labelKey]}
-              {required ? null : <span className="ml-2 normal-case tracking-normal text-text-dark/60">{dict.checkout.optional}</span>}
+              {required ? null : <span className="ml-2 text-ash">{dict.checkout.optional}</span>}
             </label>
             <input
               id={id}
@@ -131,7 +131,7 @@ export function CheckoutForm({
               aria-describedby={error ? `${id}-error` : undefined}
               onChange={(event) => setValues((current) => ({ ...current, [key]: event.target.value }))}
               placeholder={dict.checkout.example[key === "customerName" ? "name" : key === "addressLine" ? "address" : key]}
-              className="mt-2 w-full border border-ink-800/15 bg-ivory-100 px-3 py-3 text-base outline-none placeholder:text-text-dark/40 focus-visible:border-ink-800"
+              className="mt-2 w-full rounded-md border border-bone/12 bg-soot px-3 py-3 text-base outline-none placeholder:text-ash focus-visible:border-bone/60"
             />
             {error ? (
               <p id={`${id}-error`} className="mt-2 text-sm text-chili">
@@ -143,9 +143,9 @@ export function CheckoutForm({
       })}
       <Honeypot id="checkout-company" value={values.company} onChange={(company) => setValues((current) => ({ ...current, company }))} />
       <div>
-        <label htmlFor="checkout-promo" className="text-xs font-semibold uppercase tracking-[0.16em]">
+        <label htmlFor="checkout-promo" className="text-sm font-medium">
           {dict.promo.label}
-          <span className="ml-2 normal-case tracking-normal text-text-dark/60">{dict.checkout.optional}</span>
+          <span className="ml-2 text-ash">{dict.checkout.optional}</span>
         </label>
         <div className="mt-2 flex gap-2">
           <input
@@ -166,7 +166,7 @@ export function CheckoutForm({
                 applyCode();
               }
             }}
-            className="min-w-0 flex-1 border border-ink-800/15 bg-ivory-100 px-3 py-3 text-base uppercase outline-none placeholder:normal-case placeholder:text-text-dark/40 focus-visible:border-ink-800"
+            className="min-w-0 flex-1 rounded-md border border-bone/12 bg-soot px-3 py-3 text-base uppercase outline-none placeholder:normal-case placeholder:text-ash focus-visible:border-bone/60"
           />
           {promo ? (
             <button
@@ -175,12 +175,12 @@ export function CheckoutForm({
                 setPromo(null);
                 setPromoInput("");
               }}
-              className="border border-ink-800/20 px-4 text-sm font-semibold"
+              className="rounded-md border border-bone/12 px-4 text-sm font-semibold"
             >
               {dict.promo.remove}
             </button>
           ) : (
-            <button type="button" onClick={applyCode} disabled={promoPending} className="border border-ink-800/20 px-4 text-sm font-semibold disabled:opacity-50">
+            <button type="button" onClick={applyCode} disabled={promoPending} className="rounded-md border border-bone/12 px-4 text-sm font-semibold disabled:opacity-50">
               {dict.promo.apply}
             </button>
           )}
@@ -202,8 +202,8 @@ export function CheckoutForm({
         </div>
       </div>
       {field === "items" || field === "limited" ? <p className="text-sm text-chili">{dict.checkout.errors[field]}</p> : null}
-      <p className="text-sm leading-relaxed text-text-dark/80">{dict.cart.note}</p>
-      <Button type="submit" tone="light" disabled={pending}>
+      <p className="text-sm leading-relaxed text-ash">{dict.cart.note}</p>
+      <Button type="submit" disabled={pending}>
         {pending ? dict.checkout.pending : dict.checkout.submit}
       </Button>
     </form>

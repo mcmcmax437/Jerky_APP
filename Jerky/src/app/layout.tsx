@@ -1,26 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Onest, Playfair_Display } from "next/font/google";
+import { EB_Garamond, Onest } from "next/font/google";
 import { headers } from "next/headers";
 import Script from "next/script";
 import "./globals.css";
 import { siteIndexable, siteOrigin } from "@/lib/site";
 
-const display = Playfair_Display({
+// Flavor names on the pack are set in the same kind of old-style serif.
+const display = EB_Garamond({
   subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["500", "600", "700"],
-  variable: "--font-playfair",
+  weight: ["400", "500"],
+  variable: "--font-garamond",
   display: "swap",
 });
 
-const sans = Inter({
-  subsets: ["latin", "latin-ext", "cyrillic"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-// Admin panel face (see .admin-ui in globals.css).
-const admin = Onest({
+const sans = Onest({
   subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-onest",
@@ -43,7 +36,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   minimumScale: 1,
-  themeColor: "#101010",
+  themeColor: "#110f0e",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -51,11 +44,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = headerList.get("x-locale") ?? "pl";
 
   return (
-    <html lang={locale} data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable} ${admin.variable}`}>
-      <head>
-        <link rel="stylesheet" href="https://use.hugeicons.com/font/icons.css" />
-      </head>
-      <body className="min-h-screen bg-ivory-100 font-sans text-text-dark antialiased">
+    <html lang={locale} data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable}`}>
+      <body className="min-h-screen bg-coal font-sans text-bone antialiased">
         <Script id="lock-page-pinch" strategy="beforeInteractive">
           {`document.addEventListener("gesturestart",function(event){event.preventDefault()},{passive:false});document.addEventListener("gesturechange",function(event){event.preventDefault()},{passive:false});`}
         </Script>

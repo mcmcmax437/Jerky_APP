@@ -20,7 +20,7 @@ export default async function StoryPage({
 
   return (
     <>
-      <PageIntro eyebrow={dict.story.eyebrow} title={dict.story.title} />
+      <PageIntro title={dict.story.title} />
       <PageBody>
         {dict.story.paragraphs.map((paragraph) => (
           <p key={paragraph} className="max-w-2xl text-lg leading-relaxed">

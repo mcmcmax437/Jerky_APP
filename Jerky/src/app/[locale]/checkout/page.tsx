@@ -23,7 +23,7 @@ export default async function CheckoutPage({
 
   return (
     <>
-      <PageIntro eyebrow={dict.checkout.eyebrow} title={dict.checkout.title} lede={dict.checkout.lede} />
+      <PageIntro title={dict.checkout.title} lede={dict.checkout.lede} />
       <PageBody>
         <CheckoutForm
           locale={locale}

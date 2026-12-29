@@ -23,7 +23,7 @@ export function LanguageSwitcher({
   const rest = pathname.replace(/^\/(pl|uk|en)(?=\/|$)/, "") || "";
 
   return (
-    <nav aria-label={label} className="flex items-center gap-1 text-[13px] tracking-[1.5px]">
+    <nav aria-label={label} className="flex items-center gap-1 text-sm">
       {order.map((item) => {
         const active = item === locale;
         return (
@@ -32,10 +32,10 @@ export function LanguageSwitcher({
             href={`/${item}${rest}`}
             hrefLang={item === "uk" ? "uk" : item}
             aria-current={active ? "page" : undefined}
-            className={`press inline-block px-1.5 py-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${
+            className={`press inline-grid min-h-11 min-w-9 place-items-center px-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${
               active
-                ? "text-text-light underline decoration-copper underline-offset-4"
-                : "text-text-light/45 hover:text-text-light"
+                ? "text-bone underline decoration-copper underline-offset-4"
+                : "text-ash hover:text-bone"
             }`}
           >
             {labels[item]}

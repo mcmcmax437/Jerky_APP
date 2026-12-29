@@ -29,7 +29,7 @@ export function AuthForm({
 
   return (
     <form
-      className="relative grid max-w-xl gap-5"
+      className="relative grid max-w-xl grid-cols-[minmax(0,1fr)] gap-5"
       onSubmit={(event) => {
         event.preventDefault();
         setPending(true);
@@ -99,7 +99,7 @@ export function AuthForm({
       {field === "credentials" || field === "failed" || field === "banned" || field === "locked" ? (
         <p className="text-sm text-chili">{dict.auth.errors[field]}</p>
       ) : null}
-      <Button type="submit" tone="light" disabled={pending}>
+      <Button type="submit" disabled={pending}>
         {pending ? dict.auth.pending : mode === "login" ? dict.auth.submitLogin : dict.auth.submitRegister}
       </Button>
       <p className="text-sm">
@@ -138,7 +138,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="text-xs font-semibold uppercase tracking-[0.16em]">
+      <label htmlFor={id} className="text-sm font-medium">
         {label}
       </label>
       <input
@@ -152,7 +152,7 @@ function Field({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-2 w-full border border-ink-800/15 bg-ivory-100 px-3 py-3 text-base outline-none placeholder:text-text-dark/40 focus-visible:border-ink-800"
+        className="mt-2 w-full rounded-md border border-bone/12 bg-soot px-3 py-3 text-base outline-none placeholder:text-ash focus-visible:border-bone/60"
       />
       {error ? (
         <p id={`${id}-error`} className="mt-2 text-sm text-chili">

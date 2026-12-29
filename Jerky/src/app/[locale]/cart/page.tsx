@@ -21,7 +21,7 @@ export default async function CartPage({
 
   return (
     <>
-      <PageIntro eyebrow={dict.cart.eyebrow} title={dict.cart.title} lede={dict.cart.note} />
+      <PageIntro title={dict.cart.title} lede={dict.cart.note} />
       <PageBody>
         <CartView locale={locale} dict={dict} />
       </PageBody>

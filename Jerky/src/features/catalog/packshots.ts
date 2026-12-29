@@ -2,10 +2,18 @@ const packshots: Record<string, string> = {
   original: "/catalog/original.jpg",
   teriyaki: "/catalog/teriyaki.jpg",
   "hot-chili": "/catalog/hot-chili.jpg",
+  "black-pepper": "/catalog/black-pepper.jpg",
+  honey: "/catalog/honey.jpg",
+  smoked: "/catalog/smoked.jpg",
 };
 
 export const catalogPackshotFallback = "/catalog/unknown.jpg";
 
+/** The render made for this exact flavor, if there is one. */
+export function ownPackshot(slug: string): string | undefined {
+  return packshots[slug];
+}
+
 export function catalogPackshot(slug: string) {
-  return packshots[slug] ?? catalogPackshotFallback;
+  return ownPackshot(slug) ?? catalogPackshotFallback;
 }

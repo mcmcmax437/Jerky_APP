@@ -2,20 +2,21 @@ import type { ReactNode } from "react";
 import { Container } from "./Container";
 
 export function PageIntro({
-  eyebrow,
+  note,
   title,
   lede,
 }: {
-  eyebrow: string;
+  /** Status line the reader must not miss, such as "draft" on a legal page. */
+  note?: string;
   title: string;
   lede?: string;
 }) {
   return (
-    <section className="bg-ink-950 text-text-light">
-      <Container className="rise py-16 md:py-24">
-        <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-copper">{eyebrow}</p>
-        <h1 className="mt-4 max-w-3xl font-display text-[64px] leading-[0.95] font-medium md:text-[76px]">{title}</h1>
-        {lede ? <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-light/75">{lede}</p> : null}
+    <section className="bg-coal text-bone">
+      <Container className="pt-12 pb-8 md:pt-20 md:pb-10">
+        <h1 className="max-w-4xl font-display text-[44px] leading-[1.02] font-normal text-balance md:text-[72px]">{title}</h1>
+        {lede ? <p className="mt-5 max-w-xl text-lg leading-relaxed text-ash">{lede}</p> : null}
+        {note ? <p className="mt-5 text-sm text-copper">{note}</p> : null}
       </Container>
     </section>
   );
@@ -23,8 +24,8 @@ export function PageIntro({
 
 export function PageBody({ children }: { children: ReactNode }) {
   return (
-    <section className="bg-ivory-100 text-text-dark">
-      <Container className="grid grid-cols-[minmax(0,1fr)] gap-6 py-16 md:py-20">{children}</Container>
+    <section className="bg-coal text-bone">
+      <Container className="grid grid-cols-[minmax(0,1fr)] gap-6 pb-20 md:pb-28">{children}</Container>
     </section>
   );
 }

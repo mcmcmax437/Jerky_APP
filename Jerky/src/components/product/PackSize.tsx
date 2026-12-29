@@ -14,7 +14,7 @@ export function PackSizePicker({
   locale: Locale;
 }) {
   return (
-    <div role="group" aria-label={label} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+    <div role="group" aria-label={label} className="grid grid-cols-4 gap-2">
       {packSizes.map((size) => {
         const pressed = value === size;
         return (
@@ -23,8 +23,8 @@ export function PackSizePicker({
             type="button"
             aria-pressed={pressed}
             onClick={() => onChange(size)}
-            className={`press h-12 rounded-xl border text-sm font-semibold tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${
-              pressed ? "border-[#c4a574] bg-[#c4a574]/15 text-[#f3e2cc]" : "border-white/15 text-text-light/80 hover:border-white/40"
+            className={`press h-12 rounded-md border text-[15px] tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${
+              pressed ? "border-bone text-bone" : "border-bone/12 text-ash hover:border-bone/40"
             }`}
           >
             {formatWeight(Number(size), locale)}

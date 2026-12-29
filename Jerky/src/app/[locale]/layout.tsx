@@ -86,11 +86,11 @@ export default async function LocaleLayout({
       {analytics ? <Script src={analytics.src} data-website-id={analytics.websiteId} strategy="afterInteractive" /> : null}
       <a
         href="#content"
-        className="absolute left-4 top-4 -translate-y-24 bg-ivory-100 px-3 py-2 text-sm text-text-dark focus:translate-y-0"
+        className="absolute left-4 top-4 -translate-y-24 bg-soot px-3 py-2 text-sm text-bone focus:translate-y-0"
       >
         {dict.nav.skip}
       </a>
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col [color-scheme:dark]">
         <CartProvider>
           <Header locale={locale} dict={dict} role={session?.role ?? null} />
           <main id="content" className="flex-1">

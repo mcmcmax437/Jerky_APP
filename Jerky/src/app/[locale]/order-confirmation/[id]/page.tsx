@@ -44,43 +44,43 @@ export default async function OrderConfirmationPage({
 
   return (
     <>
-      <PageIntro eyebrow={dict.order.eyebrow} title={dict.order.title} />
+      <PageIntro title={dict.order.title} />
       <PageBody>
-        <p className="max-w-3xl border border-chili/40 bg-ivory-200 px-5 py-4 text-base leading-relaxed">
+        <p className="max-w-3xl rounded-lg border border-bone/12 bg-soot px-5 py-4 text-base leading-relaxed">
           {dict.order.banner}
         </p>
-        <dl className="grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-3 text-sm sm:grid-cols-2">
-          <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-            <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.order.number}</dt>
+        <dl className="grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
+          <div className="flex justify-between gap-4 border-b border-bone/12 pb-3">
+            <dt className="min-w-0 text-ash">{dict.order.number}</dt>
             <dd className="min-w-0 text-right tabular-nums [overflow-wrap:anywhere]">{order.number}</dd>
           </div>
-          <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-            <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.order.date}</dt>
+          <div className="flex justify-between gap-4 border-b border-bone/12 pb-3">
+            <dt className="min-w-0 text-ash">{dict.order.date}</dt>
             <dd className="min-w-0 text-right [overflow-wrap:anywhere]">{formatDate(order.createdAt, locale)}</dd>
           </div>
-          <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-            <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.admin.status}</dt>
+          <div className="flex justify-between gap-4 border-b border-bone/12 pb-3">
+            <dt className="min-w-0 text-ash">{dict.admin.status}</dt>
             <dd className="min-w-0 text-right [overflow-wrap:anywhere]">{status}</dd>
           </div>
           {showDetails ? (
             <>
-              <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-                <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.checkout.name}</dt>
+              <div className="flex justify-between gap-4 border-b border-bone/12 pb-3">
+                <dt className="min-w-0 text-ash">{dict.checkout.name}</dt>
                 <dd className="min-w-0 text-right [overflow-wrap:anywhere]">{order.customerName}</dd>
               </div>
-              <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-                <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.checkout.email}</dt>
+              <div className="flex justify-between gap-4 border-b border-bone/12 pb-3">
+                <dt className="min-w-0 text-ash">{dict.checkout.email}</dt>
                 <dd className="min-w-0 text-right [overflow-wrap:anywhere]">{order.email}</dd>
               </div>
               {order.phone ? (
-                <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3">
-                  <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.checkout.phone}</dt>
+                <div className="flex justify-between gap-4 border-b border-bone/12 pb-3">
+                  <dt className="min-w-0 text-ash">{dict.checkout.phone}</dt>
                   <dd className="min-w-0 text-right [overflow-wrap:anywhere]">{order.phone}</dd>
                 </div>
               ) : null}
               {address ? (
-                <div className="flex justify-between gap-4 border-b border-ink-800/10 pb-3 sm:col-span-2">
-                  <dt className="min-w-0 uppercase tracking-[0.16em]">{dict.checkout.address}</dt>
+                <div className="flex justify-between gap-4 border-b border-bone/12 pb-3 sm:col-span-2">
+                  <dt className="min-w-0 text-ash">{dict.checkout.address}</dt>
                   <dd className="min-w-0 text-right [overflow-wrap:anywhere]">{address}</dd>
                 </div>
               ) : null}
@@ -92,18 +92,18 @@ export default async function OrderConfirmationPage({
             const pack = packFromName(item.name, item.netWeightG);
             return (
               <li key={item.id}>
-                <Link href={`/${locale}/product/${item.slug}`} className="flex items-center gap-3 rounded-2xl border border-ink-800/10 bg-white/70 p-3 sm:gap-4">
+                <Link href={`/${locale}/product/${item.slug}`} className="flex items-center gap-3 rounded-lg border border-bone/12 bg-soot p-3 sm:gap-4">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={catalogPackshot(item.slug)} alt="" className="h-24 w-20 shrink-0 rounded-xl bg-ink-950 object-cover sm:h-28 sm:w-24" />
+                  <img src={catalogPackshot(item.slug)} alt="" className="h-24 w-20 shrink-0 rounded-md bg-coal object-cover sm:h-28 sm:w-24" />
                   <span className="min-w-0 flex-1">
                     <span className="block font-display text-2xl leading-none font-medium [overflow-wrap:anywhere] sm:text-[28px] md:text-[34px]">{pack.title}</span>
-                    <span className="mt-2 block text-sm text-text-dark/70">
+                    <span className="mt-2 block text-sm text-ash">
                       {dict.product.packSize}: {formatWeight(pack.grams, locale)}
                     </span>
-                    <span className="mt-1 block text-sm text-text-dark/70">
+                    <span className="mt-1 block text-sm text-ash">
                       {dict.cart.quantity}: {item.quantity}
                     </span>
-                    <span className="mt-1 block text-sm tabular-nums text-text-dark/70">
+                    <span className="mt-1 block text-sm tabular-nums text-ash">
                       {formatPrice(item.unitPriceMinor, locale, dict.price.comingSoon)}
                     </span>
                   </span>
@@ -114,19 +114,19 @@ export default async function OrderConfirmationPage({
           })}
         </ul>
         {order.discountMinor ? (
-          <div className="flex max-w-3xl items-center justify-between text-text-dark/80">
-            <span className="text-[13px] font-semibold uppercase tracking-[1.5px]">
+          <div className="flex max-w-3xl items-center justify-between text-ash">
+            <span className="text-sm font-medium">
               {dict.promo.discount} ({order.promoCode})
             </span>
             <span className="tabular-nums">−{formatPrice(order.discountMinor, locale, dict.price.comingSoon)}</span>
           </div>
         ) : null}
         <div className="flex max-w-3xl items-center justify-between">
-          <span className="text-[13px] font-semibold uppercase tracking-[1.5px]">{dict.cart.total}</span>
+          <span className="text-sm font-medium">{dict.cart.total}</span>
           <Price amountMinor={order.totalMinor} locale={locale} comingSoon={dict.price.comingSoon} />
         </div>
         <div>
-          <Button href={`/${locale}/shop`} tone="light">
+          <Button href={`/${locale}/shop`}>
             {dict.order.back}
           </Button>
         </div>

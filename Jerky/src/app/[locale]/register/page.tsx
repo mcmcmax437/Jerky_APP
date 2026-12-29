@@ -28,7 +28,7 @@ export default async function RegisterPage({
 
   return (
     <>
-      <PageIntro eyebrow={dict.auth.registerEyebrow} title={dict.auth.registerTitle} lede={dict.auth.registerLede} />
+      <PageIntro title={dict.auth.registerTitle} lede={dict.auth.registerLede} />
       <PageBody>
         <AuthForm mode="register" locale={locale} dict={dict} next={query.next} />
       </PageBody>
