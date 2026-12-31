@@ -30,15 +30,25 @@ export default async function HomePage({
     <>
       <CatalogHero title={dict.home.title} lede={dict.home.lede} action={{ href: "#flavors", label: dict.home.action }} />
       <ShopCatalog locale={locale} dict={dict} products={products} title={dict.home.flavorsTitle} />
-      <section className="border-t border-bone/12 bg-coal text-bone">
-        <Container className="grid gap-6 py-16 md:grid-cols-2 md:gap-16 md:py-28">
-          <h2 className="font-display text-[36px] leading-[1.05] font-normal text-balance md:text-[52px]">{dict.story.title}</h2>
-          <div>
-            <p className="max-w-xl text-lg leading-relaxed text-ash">{dict.story.paragraphs[0]}</p>
-            <Button href={`/${locale}/our-story`} variant="outline" className="mt-7">
-              {dict.nav.story}
-            </Button>
-          </div>
+      <section className="relative isolate flex min-h-[38rem] overflow-hidden bg-coal text-bone md:min-h-[40rem] md:items-center">
+        <picture>
+          <source media="(min-width: 768px)" srcSet="/home/hero-jerky-16x9.jpg" width={2560} height={1440} />
+          <img
+            src="/home/hero-jerky-phone.jpg"
+            alt=""
+            width={1100}
+            height={1280}
+            loading="lazy"
+            className="absolute inset-0 -z-10 h-full w-full object-cover object-bottom md:object-[60%_70%]"
+          />
+        </picture>
+        <div className="meat-shade absolute inset-0 -z-10" />
+        <Container className="pt-14 md:py-28">
+          <h2 className="pack-type max-w-xl font-display text-[30px] leading-[1.1] font-normal text-balance md:text-[48px]">{dict.story.title}</h2>
+          <p className="mt-5 max-w-md text-lg leading-relaxed">{dict.story.paragraphs[0]}</p>
+          <Button href={`/${locale}/our-story`} variant="outline" className="mt-7">
+            {dict.nav.story}
+          </Button>
         </Container>
       </section>
     </>

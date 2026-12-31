@@ -17,7 +17,7 @@ type FormId = "name" | "email" | "password" | "support";
 type Message = { id: string; body: string; dateLabel: string };
 
 const fieldClass =
-  "mt-2 w-full rounded-md border border-bone/12 bg-soot px-3 py-3 text-base text-bone outline-none focus-visible:border-bone/60";
+  "mt-2 w-full rounded-xs border border-bone/12 bg-soot px-3 py-3 text-base text-bone outline-none focus-visible:border-bone/60";
 
 export function AccountSettings({
   name,
@@ -89,7 +89,7 @@ export function AccountSettings({
 
       <div className="mt-6 grid max-w-xl gap-4">
         <form
-          className="grid gap-4 rounded-lg border border-bone/12 bg-soot p-5"
+          className="grid gap-4 rounded-xs border border-bone/12 bg-soot p-5"
           onSubmit={(event) => {
             event.preventDefault();
             run("name", updateAccountName({ name: nameValue }));
@@ -101,7 +101,7 @@ export function AccountSettings({
         </form>
 
         <form
-          className="grid gap-4 rounded-lg border border-bone/12 bg-soot p-5"
+          className="grid gap-4 rounded-xs border border-bone/12 bg-soot p-5"
           onSubmit={(event) => {
             event.preventDefault();
             run("email", updateAccountEmail({ email: emailValue, current: emailCurrent }), () => setEmailCurrent(""));
@@ -114,7 +114,7 @@ export function AccountSettings({
         </form>
 
         <form
-          className="grid gap-4 rounded-lg border border-bone/12 bg-soot p-5"
+          className="grid gap-4 rounded-xs border border-bone/12 bg-soot p-5"
           onSubmit={(event) => {
             event.preventDefault();
             run("password", updateAccountPassword({ current, password, confirm }), () => {
@@ -133,7 +133,7 @@ export function AccountSettings({
         </form>
 
         <form
-          className="relative grid gap-4 rounded-lg border border-bone/12 bg-soot p-5"
+          className="relative grid gap-4 rounded-xs border border-bone/12 bg-soot p-5"
           onSubmit={(event) => {
             event.preventDefault();
             run("support", sendSupportMessage({ message, company }), () => {
@@ -157,7 +157,7 @@ export function AccountSettings({
               <h4 className="font-display text-[22px] leading-none font-medium">{copy.yourMessages}</h4>
               <ul className="mt-3 grid gap-2">
                 {messages.map((item) => (
-                  <li key={item.id} className="rounded-md border border-bone/12 px-3 py-3">
+                  <li key={item.id} className="rounded-xs border border-bone/12 px-3 py-3">
                     <p className="text-sm text-ash">{item.dateLabel}</p>
                     <p className="mt-1 whitespace-pre-wrap text-base">{item.body}</p>
                   </li>
@@ -202,7 +202,7 @@ function Save({ pending, label, pendingLabel }: { pending: boolean; label: strin
     <button
       type="submit"
       disabled={pending}
-      className="press min-h-11 w-fit rounded-md bg-bone px-6 py-3 text-sm font-medium text-coal disabled:opacity-45"
+      className="press min-h-11 w-fit rounded-xs bg-bone px-6 py-3 text-sm font-medium text-coal disabled:opacity-45"
     >
       {pending ? pendingLabel : label}
     </button>

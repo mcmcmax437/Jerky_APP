@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { PackPhoto } from "@/components/product/PackPhoto";
 import { Price } from "@/components/product/Price";
 import { Button } from "@/components/ui/Button";
 import { useCart } from "@/features/cart/cart-context";
@@ -50,13 +51,12 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dictionary })
           return (
             <li key={`${line.slug}-${line.size ?? "plain"}`} className="grid gap-4 py-6 sm:grid-cols-[96px_minmax(0,1fr)_auto] sm:items-center">
               {priced?.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={priced.image} alt="" className="h-24 w-24 bg-coal object-cover" />
+                <PackPhoto src={priced.image} className="h-28 w-20" />
               ) : (
                 <div className="h-24 w-24 bg-soot" />
               )}
               <div>
-                <h2 className="font-display text-[28px] leading-none font-normal tracking-[0.03em] md:text-[34px]">
+                <h2 className="pack-type font-display text-[22px] leading-tight font-normal md:text-[28px]">
                   {priced?.name ?? line.slug}
                 </h2>
                 <p className="mt-1 text-sm text-ash">
@@ -70,7 +70,7 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dictionary })
                     max={20}
                     value={line.quantity}
                     onChange={(event) => setQuantity(line.slug, Number(event.target.value), line.size)}
-                    className="h-11 w-20 rounded-md border border-bone/12 bg-soot px-3 py-2 tabular-nums outline-none focus-visible:border-bone/60"
+                    className="h-11 w-20 rounded-xs border border-bone/12 bg-soot px-3 py-2 tabular-nums outline-none focus-visible:border-bone/60"
                   />
                 </label>
               </div>
@@ -92,7 +92,7 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dictionary })
           );
         })}
       </ul>
-      <aside className="h-fit rounded-lg border border-bone/12 bg-soot p-5">
+      <aside className="h-fit rounded-xs border border-bone/12 bg-soot p-5">
         <div className="flex items-center justify-between gap-4">
           <span className="text-sm font-medium">{dict.cart.total}</span>
           <Price

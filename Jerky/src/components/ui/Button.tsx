@@ -10,7 +10,7 @@ const styles: Record<Variant, string> = {
 
 /** One button shape for the whole shop. Also used on raw <button> elements that need their own markup. */
 export function buttonClass(variant: Variant = "solid", className = "") {
-  return `press inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-[15px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper disabled:cursor-not-allowed disabled:opacity-45 ${styles[variant]} ${className}`;
+  return `press inline-flex min-h-12 items-center justify-center gap-2 rounded-xs px-6 text-[15px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper disabled:cursor-not-allowed disabled:opacity-45 ${styles[variant]} ${className}`;
 }
 
 type Shared = {

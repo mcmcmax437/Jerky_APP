@@ -91,7 +91,7 @@ export function ChatPanel({
             {messages.map((item) => (
               <li
                 key={item.id}
-                className={`rounded-md px-4 py-3 text-sm ${
+                className={`rounded-xs px-4 py-3 text-sm ${
                   item.admin ? "border border-copper/40 bg-copper/10" : "border border-bone/12 bg-soot"
                 }`}
               >
@@ -111,7 +111,7 @@ export function ChatPanel({
       ) : (
         <form
           action={sendChatMessage}
-          className="relative mt-6 grid max-w-2xl gap-4 rounded-lg border border-bone/12 bg-soot p-5"
+          className="relative mt-6 grid max-w-2xl gap-4 rounded-xs border border-bone/12 bg-soot p-5"
         >
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="t" value={id} />
@@ -123,13 +123,13 @@ export function ChatPanel({
               rows={4}
               maxLength={1000}
               placeholder={copy.placeholder}
-              className="mt-2 w-full rounded-md border border-bone/12 bg-soot px-3 py-3 text-base text-bone outline-none placeholder:text-ash focus-visible:border-bone/60"
+              className="mt-2 w-full rounded-xs border border-bone/12 bg-soot px-3 py-3 text-base text-bone outline-none placeholder:text-ash focus-visible:border-bone/60"
             />
           </label>
           <Honeypot id="chat-company" value="" onChange={() => {}} />
           <button
             type="submit"
-            className="press min-h-11 w-fit rounded-md bg-bone px-6 py-3 text-sm font-medium text-coal"
+            className="press min-h-11 w-fit rounded-xs bg-bone px-6 py-3 text-sm font-medium text-coal"
           >
             {copy.send}
           </button>
@@ -139,7 +139,7 @@ export function ChatPanel({
       <button
         type="button"
         onClick={() => setClosed(true)}
-        className="press mt-4 min-h-11 w-fit rounded-md border border-bone/12 px-4 text-sm font-medium text-ash"
+        className="press mt-4 min-h-11 w-fit rounded-xs border border-bone/12 px-4 text-sm font-medium text-ash"
       >
         {copy.close}
       </button>

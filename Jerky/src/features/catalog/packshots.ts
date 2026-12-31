@@ -17,3 +17,9 @@ export function ownPackshot(slug: string): string | undefined {
 export function catalogPackshot(slug: string) {
   return ownPackshot(slug) ?? catalogPackshotFallback;
 }
+
+/** The same render without its background, or undefined for uploaded photos. */
+export function packCutout(src: string): string | undefined {
+  const slug = Object.keys(packshots).find((key) => packshots[key] === src);
+  return slug && `/catalog/cutout/${slug}.webp`;
+}

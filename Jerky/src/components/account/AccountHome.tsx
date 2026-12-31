@@ -44,7 +44,7 @@ export function AccountHome({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/home/hero-jerky-16x9.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-[72%_center]" />
         <div className="absolute inset-0 bg-gradient-to-r from-coal via-coal/75 to-coal/15" />
-        <div className="relative mx-auto flex min-h-56 max-w-[80rem] items-center gap-5 px-5 py-8 md:px-8">
+        <div className="relative mx-auto flex min-h-56 max-w-[90rem] items-center gap-5 px-5 py-8 md:px-8 lg:px-16">
           <div className="grid h-20 w-20 shrink-0 place-items-center rounded-full border border-copper bg-coal font-display text-[28px] font-medium">
             {initials(name)}
           </div>

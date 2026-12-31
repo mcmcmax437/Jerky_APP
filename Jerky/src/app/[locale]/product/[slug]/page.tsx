@@ -101,10 +101,10 @@ export default async function ProductPage({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productJsonLd(product, locale, image) }} />
       <section className="bg-coal text-bone">
-        <div className="mx-auto grid max-w-[80rem] grid-cols-[minmax(0,1fr)] items-center gap-6 px-5 pt-4 pb-14 md:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-16">
+        <div className="mx-auto grid max-w-[90rem] grid-cols-[minmax(0,1fr)] items-center gap-6 px-5 pt-4 pb-14 md:px-8 lg:px-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 lg:py-16">
           <ProductGallery images={frames} name={product.name} caption={dict.product.placeholder} zoomLabel={dict.product.zoom} />
           <div>
-            <h1 className="font-display text-[44px] leading-none font-normal tracking-[0.02em] [overflow-wrap:anywhere] md:text-[72px]">{product.name}</h1>
+            <h1 className="pack-type font-display text-[36px] leading-[1.05] font-normal [overflow-wrap:anywhere] md:text-[60px]">{product.name}</h1>
             <FlavorBar accent={product.accent} className="mt-5" />
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ash">{product.card || product.profile}</p>
             {product.approvedReviewCount > 0 ? (
@@ -149,12 +149,12 @@ export default async function ProductPage({
       </section>
 
       {others.length > 0 ? (
-        <section className="border-t border-bone/12 bg-coal text-bone">
-          <div className="mx-auto max-w-[80rem] px-5 py-16 md:px-8">
-            <h2 className="font-display text-[36px] leading-tight font-normal md:text-[52px]">{dict.product.related}</h2>
-            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6 md:gap-y-16">
+        <section className="isolate overflow-x-clip border-t border-bone/12 bg-coal text-bone">
+          <div className="mx-auto max-w-[90rem] px-5 pt-16 pb-8 md:px-8 lg:px-16">
+            <h2 className="pack-type font-display text-center text-[28px] leading-tight font-normal md:text-[44px]">{dict.product.related}</h2>
+            <div className="pack-rows pack-rows-4 mt-4 grid grid-cols-2 gap-x-4 md:grid-cols-4 md:gap-x-6">
               {others.slice(0, 4).map((item) => (
-                <ShopCard key={item.slug} product={item} locale={locale} dict={dict} />
+                <ShopCard key={item.slug} product={item} locale={locale} dict={dict} compact />
               ))}
             </div>
           </div>

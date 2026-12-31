@@ -31,8 +31,8 @@ export function ProductGallery({
 
   return (
     <figure className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:gap-4">
-      <div className="relative -mx-5 sm:mx-0">
-        <PackPhoto src={current.src} alt={`${caption} ${name}.`} className="mx-auto aspect-square w-[86%] sm:w-full" />
+      <div className="pack-glow relative -mx-5 sm:mx-0">
+        <PackPhoto src={current.src} alt={`${caption} ${name}.`} className="mx-auto aspect-[9/13] h-[min(74svh,40rem)] max-sm:h-[23rem]" />
         <button
           type="button"
           aria-label={zoomLabel}
@@ -54,7 +54,7 @@ export function ProductGallery({
                 aria-selected={selected}
                 aria-label={`${index + 1}. ${caption}`}
                 onClick={() => setActive(index)}
-                className={`h-16 w-16 overflow-hidden rounded-md border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${
+                className={`h-16 w-16 overflow-hidden rounded-xs border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${
                   selected ? "border-copper" : "border-bone/12"
                 }`}
               >

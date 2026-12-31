@@ -15,7 +15,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
     <footer className="border-t border-bone/12 bg-coal text-bone">
       <Container className="flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col items-start gap-4">
           <LogoLockup />
           <p className="text-sm text-ash">{dict.footer.tagline}</p>
         </div>
