@@ -131,7 +131,7 @@ export function CheckoutForm({
               aria-describedby={error ? `${id}-error` : undefined}
               onChange={(event) => setValues((current) => ({ ...current, [key]: event.target.value }))}
               placeholder={dict.checkout.example[key === "customerName" ? "name" : key === "addressLine" ? "address" : key]}
-              className="mt-2 w-full rounded-md border border-bone/12 bg-soot px-3 py-3 text-base outline-none placeholder:text-ash focus-visible:border-bone/60"
+              className="mt-2 w-full rounded-xs border border-bone/12 bg-soot px-3 py-3 text-base outline-none placeholder:text-ash focus-visible:border-bone/60"
             />
             {error ? (
               <p id={`${id}-error`} className="mt-2 text-sm text-chili">
@@ -166,7 +166,7 @@ export function CheckoutForm({
                 applyCode();
               }
             }}
-            className="min-w-0 flex-1 rounded-md border border-bone/12 bg-soot px-3 py-3 text-base uppercase outline-none placeholder:normal-case placeholder:text-ash focus-visible:border-bone/60"
+            className="min-w-0 flex-1 rounded-xs border border-bone/12 bg-soot px-3 py-3 text-base uppercase outline-none placeholder:normal-case placeholder:text-ash focus-visible:border-bone/60"
           />
           {promo ? (
             <button
@@ -175,12 +175,12 @@ export function CheckoutForm({
                 setPromo(null);
                 setPromoInput("");
               }}
-              className="rounded-md border border-bone/12 px-4 text-sm font-semibold"
+              className="rounded-xs border border-bone/12 px-4 text-sm font-semibold"
             >
               {dict.promo.remove}
             </button>
           ) : (
-            <button type="button" onClick={applyCode} disabled={promoPending} className="rounded-md border border-bone/12 px-4 text-sm font-semibold disabled:opacity-50">
+            <button type="button" onClick={applyCode} disabled={promoPending} className="rounded-xs border border-bone/12 px-4 text-sm font-semibold disabled:opacity-50">
               {dict.promo.apply}
             </button>
           )}

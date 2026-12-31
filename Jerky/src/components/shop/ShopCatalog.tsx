@@ -79,11 +79,11 @@ export function ShopCatalog({
   }, [filterOpen]);
 
   return (
-    <section id="flavors" className="scroll-mt-20 bg-coal text-bone">
-      <div className={`mx-auto max-w-[80rem] px-5 pb-20 md:px-8 md:pb-28 ${title ? "pt-16 md:pt-24" : ""}`}>
-        {title ? <h2 className="mb-6 font-display text-[36px] leading-tight font-normal md:text-[52px]">{title}</h2> : null}
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div role="group" aria-label={dict.home.filtersLabel} className="-mx-3 flex flex-wrap">
+    <section id="flavors" className="isolate scroll-mt-20 overflow-x-clip bg-coal text-bone">
+      <div className={`mx-auto max-w-[90rem] px-5 pb-12 md:px-8 lg:px-16 md:pb-16 ${title ? "pt-16 md:pt-24" : ""}`}>
+        {title ? <h2 className="mb-5 pack-type font-display text-center text-[32px] leading-tight font-normal md:text-[48px]">{title}</h2> : null}
+        <div className={`flex flex-col gap-4 lg:flex-row lg:items-center ${criteria ? "relative z-10 lg:justify-between" : "items-center justify-center"}`}>
+          <div role="group" aria-label={dict.home.filtersLabel} className={`-mx-3 flex flex-wrap ${criteria ? "" : "justify-center"}`}>
             {filters.map((item) => {
               const active = item.id === "all" ? flavors.length === 0 : flavors.length === 1 && flavors[0] === item.id;
               return (
@@ -116,7 +116,7 @@ export function ShopCatalog({
                   aria-expanded={filterOpen}
                   aria-controls="shop-filter"
                   onClick={() => setFilterOpen((current) => !current)}
-                  className={`press inline-flex h-11 items-center gap-2 rounded-md px-4 text-[15px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${
+                  className={`press inline-flex h-11 items-center gap-2 rounded-xs px-4 text-[15px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${
                     filtersActive > 0 || filterOpen ? "bg-bone/10 text-bone" : "border border-bone/12 text-bone hover:border-bone/30"
                   }`}
                 >
@@ -124,14 +124,14 @@ export function ShopCatalog({
                   {filtersActive > 0 ? <span className="text-sm tabular-nums text-copper">{filtersActive}</span> : null}
                 </button>
                 {filterOpen ? (
-                  <div id="shop-filter" className="absolute left-0 z-30 mt-2 max-h-[min(32rem,calc(100vh-8rem))] w-[min(20rem,calc(100vw-2.5rem))] overflow-y-auto rounded-lg border border-bone/12 bg-soot p-4 text-bone shadow-2xl shadow-black/60 lg:left-auto lg:right-0">
+                  <div id="shop-filter" className="absolute left-0 z-30 mt-2 max-h-[min(32rem,calc(100vh-8rem))] w-[min(20rem,calc(100vw-2.5rem))] overflow-y-auto rounded-xs border border-bone/12 bg-soot p-4 text-bone shadow-2xl shadow-black/60 lg:left-auto lg:right-0">
                     <label className="block text-sm font-medium">
                       {dict.shop.search}
                       <input
                         value={query}
                         onChange={(event) => setQuery(event.target.value)}
                         placeholder={dict.shop.searchPlaceholder}
-                        className="mt-2 w-full rounded-md border border-bone/12 bg-coal px-3 py-2 text-base font-normal outline-none focus-visible:border-bone/60"
+                        className="mt-2 w-full rounded-xs border border-bone/12 bg-coal px-3 py-2 text-base font-normal outline-none focus-visible:border-bone/60"
                       />
                     </label>
                     <fieldset className="mt-4">
@@ -212,7 +212,7 @@ export function ShopCatalog({
                   </div>
                 ) : null}
               </div>
-            <label className="inline-flex min-w-0 max-w-full items-center gap-2 h-11 rounded-md border border-bone/12 px-3 text-[15px] text-ash">
+            <label className="inline-flex min-w-0 max-w-full items-center gap-2 h-11 rounded-xs border border-bone/12 px-3 text-[15px] text-ash">
               <span className="sr-only sm:not-sr-only sm:shrink-0">{dict.home.sortLabel}:</span>
               <select
                 value={sort}
@@ -223,7 +223,7 @@ export function ShopCatalog({
                 <option className="bg-soot" value="name">{dict.home.sortName}</option>
               </select>
             </label>
-            <div className="hidden h-11 shrink-0 overflow-hidden sm:inline-flex rounded-md border border-bone/12">
+            <div className="hidden h-11 shrink-0 overflow-hidden sm:inline-flex rounded-xs border border-bone/12">
               <button
                 type="button"
                 aria-label={dict.shop.viewGrid}
@@ -247,7 +247,7 @@ export function ShopCatalog({
           ) : null}
         </div>
         {visible.length === 0 ? <p className="mt-8 text-base text-ash">{dict.shop.empty}</p> : null}
-        <div key={`${flavors.join()}-${meats.join()}-${priced}-${sort}-${view}`} className={view === "grid" ? "rise mt-6 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-8 md:grid-cols-3 md:gap-x-8 md:gap-y-16" : "rise mt-8 grid gap-6"}>
+        <div key={`${flavors.join()}-${meats.join()}-${priced}-${sort}-${view}`} className={view === "grid" ? "rise pack-rows mt-4 grid grid-cols-2 gap-x-4 md:grid-cols-3 md:gap-x-8" : "rise mt-8 grid gap-6"}>
           {visible.map((product) => (
             <ShopCard key={product.slug} product={product} locale={locale} dict={dict} view={view} />
           ))}

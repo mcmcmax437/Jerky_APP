@@ -14,7 +14,7 @@ export function PageIntro({
   return (
     <section className="bg-coal text-bone">
       <Container className="pt-12 pb-8 md:pt-20 md:pb-10">
-        <h1 className="max-w-4xl font-display text-[44px] leading-[1.02] font-normal text-balance md:text-[72px]">{title}</h1>
+        <h1 className="max-w-4xl pack-type font-display text-[32px] leading-[1.1] font-normal text-balance [overflow-wrap:anywhere] md:text-[56px]">{title}</h1>
         {lede ? <p className="mt-5 max-w-xl text-lg leading-relaxed text-ash">{lede}</p> : null}
         {note ? <p className="mt-5 text-sm text-copper">{note}</p> : null}
       </Container>

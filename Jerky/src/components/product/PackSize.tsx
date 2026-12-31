@@ -23,7 +23,7 @@ export function PackSizePicker({
             type="button"
             aria-pressed={pressed}
             onClick={() => onChange(size)}
-            className={`press h-12 rounded-md border text-[15px] tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${
+            className={`press h-12 rounded-xs border text-[15px] tabular-nums focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${
               pressed ? "border-bone text-bone" : "border-bone/12 text-ash hover:border-bone/40"
             }`}
           >

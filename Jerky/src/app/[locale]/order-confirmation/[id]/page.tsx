@@ -5,6 +5,7 @@ import { PageBody, PageIntro } from "@/components/layout/PageIntro";
 import { Price } from "@/components/product/Price";
 import { Button } from "@/components/ui/Button";
 import { isOrderStatus } from "@/features/admin/order-status";
+import { PackPhoto } from "@/components/product/PackPhoto";
 import { catalogPackshot } from "@/features/catalog/packshots";
 import { getSession } from "@/features/auth/session";
 import { mayViewOrderDetails, rememberedGuestOrders } from "@/features/orders/access";
@@ -46,7 +47,7 @@ export default async function OrderConfirmationPage({
     <>
       <PageIntro title={dict.order.title} />
       <PageBody>
-        <p className="max-w-3xl rounded-lg border border-bone/12 bg-soot px-5 py-4 text-base leading-relaxed">
+        <p className="max-w-3xl rounded-xs border border-bone/12 bg-soot px-5 py-4 text-base leading-relaxed">
           {dict.order.banner}
         </p>
         <dl className="grid max-w-3xl grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
@@ -92,9 +93,8 @@ export default async function OrderConfirmationPage({
             const pack = packFromName(item.name, item.netWeightG);
             return (
               <li key={item.id}>
-                <Link href={`/${locale}/product/${item.slug}`} className="flex items-center gap-3 rounded-lg border border-bone/12 bg-soot p-3 sm:gap-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={catalogPackshot(item.slug)} alt="" className="h-24 w-20 shrink-0 rounded-md bg-coal object-cover sm:h-28 sm:w-24" />
+                <Link href={`/${locale}/product/${item.slug}`} className="flex items-center gap-3 rounded-xs border border-bone/12 bg-soot p-3 sm:gap-4">
+                  <PackPhoto src={catalogPackshot(item.slug)} className="h-28 w-20 shrink-0 sm:h-32 sm:w-24" />
                   <span className="min-w-0 flex-1">
                     <span className="block font-display text-2xl leading-none font-medium [overflow-wrap:anywhere] sm:text-[28px] md:text-[34px]">{pack.title}</span>
                     <span className="mt-2 block text-sm text-ash">

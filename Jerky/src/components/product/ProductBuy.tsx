@@ -47,7 +47,7 @@ export function ProductBuy({
         <PackSizePicker value={size} onChange={setSize} label={dict.product.packSize} locale={locale} />
       </div>
       <div className="mt-5 flex gap-3">
-        <div className="flex h-12 items-center justify-between rounded-md border border-bone/12 w-32 shrink-0 sm:w-36">
+        <div className="flex h-12 items-center justify-between rounded-xs border border-bone/12 w-32 shrink-0 sm:w-36">
           <button
             type="button"
             aria-label={`${dict.cart.quantity} −`}

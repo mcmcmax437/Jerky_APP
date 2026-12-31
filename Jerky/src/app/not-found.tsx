@@ -20,7 +20,7 @@ export default async function NotFound() {
       </div>
       <div className="flex flex-col gap-4 max-w-xl">
         <p className="text-sm font-medium text-copper">404</p>
-        <h1 className="font-display text-[44px] leading-[1.05] font-normal">{line.title}</h1>
+        <h1 className="pack-type font-display text-[32px] leading-[1.05] font-normal">{line.title}</h1>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link href={`/${defaultLocale}`} className="text-sm text-ash underline">
             {line.back}

@@ -16,7 +16,7 @@ export function SiteNav({ locale, dict }: { locale: Locale; dict: Dictionary }) 
   const pathname = usePathname() || `/${locale}`;
 
   return (
-    <nav aria-label={dict.nav.primary} className="hidden items-center gap-8 lg:flex">
+    <nav aria-label={dict.nav.primary} className="hidden items-center gap-6 xl:gap-8 lg:flex">
       {links.map((item) => {
         const home = `/${locale}`;
         const target = `${home}${item.href}`;

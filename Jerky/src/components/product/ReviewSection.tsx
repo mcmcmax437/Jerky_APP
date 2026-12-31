@@ -8,7 +8,7 @@ import type { Dictionary } from "@/lib/i18n/types";
 type Review = { id: string; rating: number; body: string; displayName: string; createdAt: Date };
 
 const fieldClass =
-  "mt-2 w-full rounded-md border border-bone/12 bg-soot px-3 py-3 text-base text-bone outline-none focus-visible:border-bone/60";
+  "mt-2 w-full rounded-xs border border-bone/12 bg-soot px-3 py-3 text-base text-bone outline-none focus-visible:border-bone/60";
 const labelClass = "text-sm font-medium";
 
 function Stars({ value, label }: { value: number; label: string }) {
@@ -59,7 +59,7 @@ export function ReviewSection({
         </ul>
       </div>
 
-      <div id="review-form" className="rounded-lg border border-bone/12 bg-soot p-5">
+      <div id="review-form" className="rounded-xs border border-bone/12 bg-soot p-5">
         <h2 className="font-display text-[28px] leading-none font-medium">{copy.formTitle}</h2>
         <p className="mt-2 text-sm text-ash">{copy.formHint}</p>
         {notice ? <p className="mt-4 text-sm font-semibold">{notice}</p> : null}
@@ -85,7 +85,7 @@ export function ReviewSection({
                     <input type="radio" name="rating" value={value} required className="peer sr-only" />
                     <span
                       aria-hidden="true"
-                      className="grid h-10 w-10 place-items-center rounded-lg border border-bone/12 text-lg peer-checked:border-bone peer-checked:bg-bone peer-checked:text-coal peer-focus-visible:outline peer-focus-visible:outline-2"
+                      className="grid h-10 w-10 place-items-center rounded-xs border border-bone/12 text-lg peer-checked:border-bone peer-checked:bg-bone peer-checked:text-coal peer-focus-visible:outline peer-focus-visible:outline-2"
                     >
                       {value}
                     </span>
@@ -111,7 +111,7 @@ export function ReviewSection({
             </div>
             <button
               type="submit"
-              className="w-fit rounded-md bg-bone px-6 py-3 text-sm font-medium text-coal"
+              className="w-fit rounded-xs bg-bone px-6 py-3 text-sm font-medium text-coal"
             >
               {copy.send}
             </button>

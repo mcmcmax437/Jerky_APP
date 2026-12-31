@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "@/components/brand/Icon";
+import { PackPhoto } from "@/components/product/PackPhoto";
 import { Price } from "@/components/product/Price";
 import { catalogPackshot } from "@/features/catalog/packshots";
 import { MAX_QUANTITY } from "@/features/cart/quote";
@@ -153,7 +154,7 @@ export function CartLink({
             if (!event.animationName.includes("cart-pop-out")) return;
             setPhase((current) => (current === "closing" ? "closed" : current));
           }}
-          className={`${phase === "closing" ? "cart-pop-out" : "cart-pop-in"} fixed inset-x-3 top-[4.5rem] z-50 sm:absolute sm:inset-x-auto sm:top-[calc(100%+0.75rem)] sm:right-0 sm:w-[22rem] rounded-lg border border-bone/12 bg-soot p-4 text-bone shadow-2xl shadow-black/60`}
+          className={`${phase === "closing" ? "cart-pop-out" : "cart-pop-in"} fixed inset-x-3 top-[4.5rem] z-50 sm:absolute sm:inset-x-auto sm:top-[calc(100%+0.75rem)] sm:right-0 sm:w-[22rem] rounded-xs border border-bone/12 bg-soot p-4 text-bone shadow-2xl shadow-black/60`}
         >
           <div className="flex items-start justify-between gap-3">
             <p className="text-sm font-medium text-copper">
@@ -173,7 +174,7 @@ export function CartLink({
               <p className="text-base">{emptyLabel}</p>
               <Link
                 href={`/${locale}/shop`}
-                className="mt-4 flex h-11 items-center justify-center rounded-md bg-bone text-sm font-medium text-coal"
+                className="mt-4 flex h-11 items-center justify-center rounded-xs bg-bone text-sm font-medium text-coal"
               >
                 {toShopLabel}
               </Link>
@@ -192,10 +193,9 @@ export function CartLink({
                       : priced.unitPriceMinor * line.quantity;
                   return (
                     <li key={`${line.slug}-${line.size ?? "plain"}`} className="flex items-center gap-3 py-3">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={image} alt="" className="h-16 w-14 shrink-0 rounded-lg bg-coal object-cover" />
+                      <PackPhoto src={image} className="h-[4.5rem] w-14 shrink-0" />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-display text-[22px] leading-none font-medium">
+                        <p className="truncate pack-type font-display text-lg leading-tight font-normal">
                           {priced?.name ?? line.slug}
                         </p>
                         {line.size ? <p className="mt-1 text-sm font-medium">{formatWeight(Number(line.size), locale)}</p> : null}
@@ -217,7 +217,7 @@ export function CartLink({
                         >
                           ×
                         </button>
-                        <div className="flex h-11 items-center rounded-md border border-bone/12">
+                        <div className="flex h-11 items-center rounded-xs border border-bone/12">
                           <button
                             type="button"
                             aria-label={`${quantityLabel} −`}
@@ -256,7 +256,7 @@ export function CartLink({
               </div>
               <Link
                 href={`/${locale}/checkout`}
-                className="mt-4 flex h-11 items-center justify-center rounded-md bg-bone text-sm font-medium text-coal"
+                className="mt-4 flex h-11 items-center justify-center rounded-xs bg-bone text-sm font-medium text-coal"
               >
                 {viewLabel}
               </Link>

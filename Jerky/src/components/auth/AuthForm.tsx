@@ -152,7 +152,7 @@ function Field({
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-2 w-full rounded-md border border-bone/12 bg-soot px-3 py-3 text-base outline-none placeholder:text-ash focus-visible:border-bone/60"
+        className="mt-2 w-full rounded-xs border border-bone/12 bg-soot px-3 py-3 text-base outline-none placeholder:text-ash focus-visible:border-bone/60"
       />
       {error ? (
         <p id={`${id}-error`} className="mt-2 text-sm text-chili">

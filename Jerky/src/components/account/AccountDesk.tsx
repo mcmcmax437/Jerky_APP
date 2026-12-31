@@ -6,6 +6,7 @@ import { AccountSettings } from "@/components/account/AccountSettings";
 import { logoutAccount } from "@/features/auth/actions";
 import { Icon } from "@/components/brand/Icon";
 import { Price } from "@/components/product/Price";
+import { PackPhoto } from "@/components/product/PackPhoto";
 import { catalogPackshot } from "@/features/catalog/packshots";
 import type { OrderStatusName } from "@/features/admin/order-status";
 import type { Locale } from "@/lib/i18n/locales";
@@ -106,8 +107,8 @@ export function AccountDesk({
   }
 
   return (
-    <div className="mx-auto grid max-w-[80rem] gap-8 px-5 py-8 md:px-8 lg:grid-cols-[240px_minmax(0,1fr)]">
-      <aside className="h-fit rounded-lg border border-bone/12 bg-soot p-3">
+    <div className="mx-auto grid max-w-[90rem] gap-8 px-5 py-8 md:px-8 lg:px-16 lg:grid-cols-[240px_minmax(0,1fr)]">
+      <aside className="h-fit rounded-xs border border-bone/12 bg-soot p-3">
         <nav aria-label={copy.title} className="grid gap-1">
           {sections.map((item) => {
             const active = item.id === section;
@@ -117,7 +118,7 @@ export function AccountDesk({
                 type="button"
                 aria-current={active ? "page" : undefined}
                 onClick={() => choose(item.id)}
-                className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-left text-[14px] font-medium ${
+                className={`flex items-center gap-3 rounded-xs px-3 py-2.5 text-left text-[14px] font-medium ${
                   active ? "bg-bone/10 text-bone" : "text-bone hover:bg-bone/5"
                 }`}
               >
@@ -129,7 +130,7 @@ export function AccountDesk({
         </nav>
         <form action={logoutAccount} className="mt-2 border-t border-bone/12 pt-2">
           <input type="hidden" name="locale" value={locale} />
-          <button type="submit" className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-left text-[14px] font-medium text-bone hover:bg-bone/5">
+          <button type="submit" className="flex w-full items-center gap-3 rounded-xs px-3 py-2.5 text-left text-[14px] font-medium text-bone hover:bg-bone/5">
             <Icon name="logout-01" size={18} />
             {logoutLabel}
           </button>
@@ -141,7 +142,7 @@ export function AccountDesk({
           <section>
             <h2 className="font-display text-[42px] leading-[1.05] font-medium">{copy.overview}</h2>
             <p className="mt-2 max-w-xl text-base leading-relaxed text-ash">{copy.lede}</p>
-            <div className="mt-6 rounded-lg bg-soot px-5 py-4 text-bone">
+            <div className="mt-6 rounded-xs bg-soot px-5 py-4 text-bone">
               <p className="font-display text-[28px] leading-none font-medium">{copy.loyalty}</p>
               <p className="mt-2 max-w-md text-base text-ash">{copy.loyaltyBody}</p>
             </div>
@@ -197,7 +198,7 @@ function OrderList({
     <ul className="mt-4 grid gap-4">
       {orders.map((order) => (
         <li key={order.id}>
-          <Link href={`/${locale}/order-confirmation/${order.id}`} className="group flex flex-col rounded-lg border border-bone/12 bg-soot p-4 transition hover:border-bone/30">
+          <Link href={`/${locale}/order-confirmation/${order.id}`} className="group flex flex-col rounded-xs border border-bone/12 bg-soot p-4 transition hover:border-bone/30">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex items-center gap-3">
                 <span className={`h-3 w-3 shrink-0 rounded-full ${statusDot[order.status]}`} />
@@ -216,9 +217,8 @@ function OrderList({
             <div className="mt-4 border-t border-bone/12 pt-4">
               <p className="mb-3 text-sm font-medium text-ash">{dict.account.ordersItem}</p>
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                <li className="flex items-center gap-3 rounded-md bg-soot p-2">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={order.slug ? catalogPackshot(order.slug) : "/catalog/unknown.jpg"} alt="" className="h-16 w-14 shrink-0 rounded-lg bg-coal object-cover" />
+                <li className="flex items-center gap-3 rounded-xs bg-soot p-2">
+                  <PackPhoto src={order.slug ? catalogPackshot(order.slug) : "/catalog/unknown.jpg"} className="h-[4.5rem] w-14 shrink-0" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium text-bone">{order.slug ? order.slug.replace(/-/g, " ") : "Product"}</p>
                     <p className="text-sm text-ash">
@@ -241,7 +241,7 @@ function OrderList({
 
 function QuietCard({ title, body, icon }: { title: string; body: string; icon: string }) {
   return (
-    <section className="rounded-lg border border-bone/12 bg-soot p-5">
+    <section className="rounded-xs border border-bone/12 bg-soot p-5">
       <h2 className="flex items-center gap-3 font-display text-[28px] leading-none font-medium">
         <Icon name={icon} size={18} />
         {title}

@@ -28,7 +28,7 @@ export function MobileNav({
   const { count } = useCart();
 
   return (
-    <div className="lg:hidden">
+    <div className="-ml-3 lg:hidden">
       <button
         type="button"
         className="inline-flex h-11 w-11 items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
@@ -46,7 +46,7 @@ export function MobileNav({
               <Link
                 key={item.href}
                 href={`/${locale}${item.href}`}
-                className="press border-b border-bone/12 py-4 font-display text-2xl"
+                className="press border-b border-bone/12 py-4 pack-type font-display text-xl"
                 onClick={() => setOpen(false)}
               >
                 {dict.nav[item.key]}
@@ -57,14 +57,14 @@ export function MobileNav({
             </div>
             <Link
               href={role === "ADMIN" ? `/${locale}/admin` : `/${locale}/account`}
-              className="press border-b border-bone/12 py-4 font-display text-2xl"
+              className="press border-b border-bone/12 py-4 pack-type font-display text-xl"
               onClick={() => setOpen(false)}
             >
               {role === "ADMIN" ? dict.nav.admin : dict.nav.account}
             </Link>
             <button
               type="button"
-              className="press py-4 text-left font-display text-2xl"
+              className="press py-4 text-left pack-type font-display text-xl"
               onClick={() => {
                 setOpen(false);
                 window.dispatchEvent(new Event("jerky-cart-open"));
