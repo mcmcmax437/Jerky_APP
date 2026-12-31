@@ -3,6 +3,7 @@ import { Container } from "@/components/layout/Container";
 import { CatalogHero } from "@/components/shop/CatalogHero";
 import { ShopCatalog } from "@/components/shop/ShopCatalog";
 import { Button } from "@/components/ui/Button";
+import { ownPackshot, packCutout } from "@/features/catalog/packshots";
 import { listProducts } from "@/features/catalog/queries";
 import { readLocale } from "@/lib/i18n/request";
 
@@ -26,9 +27,21 @@ export default async function HomePage({
   const { locale, dict } = await readLocale(params);
   const products = await listProducts(locale);
 
+  const packs = products.flatMap(({ slug, name, accent }) => {
+    const src = packCutout(ownPackshot(slug) ?? "");
+    return src ? [{ slug, name, accent, src }] : [];
+  });
+
   return (
     <>
-      <CatalogHero title={dict.home.title} lede={dict.home.lede} action={{ href: "#flavors", label: dict.home.action }} />
+      <CatalogHero
+        title={dict.home.title}
+        lede={dict.home.lede}
+        action={{ href: "#flavors", label: dict.home.action }}
+        packs={packs}
+        packsLabel={dict.home.flavorsTitle}
+        productBase={`/${locale}/product`}
+      />
       <ShopCatalog locale={locale} dict={dict} products={products} title={dict.home.flavorsTitle} />
       <section className="relative isolate flex min-h-[38rem] overflow-hidden bg-coal text-bone md:min-h-[40rem] md:items-center">
         <picture>

@@ -41,7 +41,7 @@ export function ShopCard({
   const list = view === "list";
 
   return (
-    <article className={`relative flex h-full ${list ? "items-center gap-5 md:gap-8" : "flex-col items-center pt-8 pb-10 text-center md:pt-12 md:pb-16"}`}>
+    <article className={`pack-card relative flex h-full ${list ? "items-center gap-5 md:gap-8" : "flex-col items-center pt-8 pb-10 text-center md:pt-12 md:pb-16"}`}>
       <PackPhoto src={src} className={list ? "aspect-[9/13] w-20 shrink-0 md:w-32" : "aspect-[9/13] w-[92%] md:w-[76%]"} />
       <div className={`flex min-w-0 flex-1 flex-col ${list ? "" : "w-full"} ${list ? "md:flex-row md:items-center md:justify-between md:gap-8" : "pt-5 md:pt-8"}`}>
         <div className="min-w-0">

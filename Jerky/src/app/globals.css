@@ -71,18 +71,61 @@ body {
 
 /* Warm studio light on the wall behind the hero pack. It ends in the page color on every side. */
 .studio-light {
-  background: radial-gradient(ellipse 100% 48% at 50% 55%, #76695f 0, #51473f 36%, #2c2622 72%, #171412 100%);
+  background: radial-gradient(ellipse 100% 48% at calc(50% + var(--turn-x, 0) * 7%) 55%, #76695f 0, #51473f 36%, #2c2622 72%, #171412 100%);
 }
 
 @media (min-width: 1024px) {
   .studio-light {
-    background: radial-gradient(ellipse 58% 50% at 50% 48%, #76695f 0, #51473f 36%, #2c2622 70%, #171412 100%);
+    background: radial-gradient(ellipse 58% 50% at calc(50% + var(--turn-x, 0) * 9%) 48%, #76695f 0, #51473f 36%, #2c2622 70%, #171412 100%);
   }
 }
 
 /* The same light behind a single pack. */
 .pack-glow {
   background: radial-gradient(closest-side, #6a5d53 0, #473d36 45%, rgba(23, 20, 18, 0) 100%);
+}
+
+/* The hero pack: --turn-x and --turn-y run from -1 to 1 and follow the cursor. */
+.hero-pack {
+  perspective: 1400px;
+}
+
+.hero-pack-lean {
+  transform: rotateY(calc(var(--turn-x, 0) * var(--max-tilt))) rotateX(calc(var(--turn-y, 0) * -5deg));
+  animation: hero-pack-in 1300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes hero-pack-in {
+  from {
+    transform: rotateY(-38deg);
+  }
+}
+
+/* A sheen that slides over the film. The pack picture itself is the mask, so it never leaves the pack. */
+.hero-pack-gloss {
+  background: radial-gradient(
+    ellipse 34% 60% at calc(50% + var(--turn-x, 0) * 46%) calc(36% + var(--turn-y, 0) * 22%),
+    rgba(255, 236, 216, 0.2),
+    rgba(255, 236, 216, 0) 100%
+  );
+  mask-size: contain;
+  mask-position: bottom;
+  mask-repeat: no-repeat;
+}
+
+.pack-ground {
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.8), transparent);
+  transform: translateX(calc(var(--turn-x, 0) * -22px));
+}
+
+@media (hover: hover) {
+  .pack-card .pack-shadow {
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .pack-card:hover .pack-shadow {
+    transform: translateY(-10px) scale(1.02);
+  }
 }
 
 .pack-shadow {
