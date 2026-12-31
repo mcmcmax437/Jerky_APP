@@ -18,8 +18,13 @@ export function catalogPackshot(slug: string) {
   return ownPackshot(slug) ?? catalogPackshotFallback;
 }
 
+/** The flavor whose render this is, or undefined for uploaded photos. */
+export function packSlug(src: string): string | undefined {
+  return Object.keys(packshots).find((key) => packshots[key] === src);
+}
+
 /** The same render without its background, or undefined for uploaded photos. */
 export function packCutout(src: string): string | undefined {
-  const slug = Object.keys(packshots).find((key) => packshots[key] === src);
+  const slug = packSlug(src);
   return slug && `/catalog/cutout/${slug}.webp`;
 }

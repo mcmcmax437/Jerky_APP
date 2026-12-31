@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { PackPhoto } from "@/components/product/PackPhoto";
+import { PackSpin } from "@/components/product/PackSpin";
+import { packSlug } from "@/features/catalog/packshots";
+
+const frame = "mx-auto aspect-[9/13] h-[min(74svh,40rem)] max-sm:h-[23rem]";
 
 export function ProductGallery({
   images,
@@ -28,11 +32,16 @@ export function ProductGallery({
   }, [zoomed]);
 
   if (!current) return null;
+  const model = packSlug(current.src);
 
   return (
     <figure className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:gap-4">
       <div className="pack-glow relative -mx-5 sm:mx-0">
-        <PackPhoto src={current.src} alt={`${caption} ${name}.`} className="mx-auto aspect-[9/13] h-[min(74svh,40rem)] max-sm:h-[23rem]" />
+        {model ? (
+          <PackSpin key={model} slug={model} src={current.src} alt={`${caption} ${name}.`} className={frame} />
+        ) : (
+          <PackPhoto src={current.src} alt={`${caption} ${name}.`} className={frame} />
+        )}
         <button
           type="button"
           aria-label={zoomLabel}
