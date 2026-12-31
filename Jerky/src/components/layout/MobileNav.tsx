@@ -40,13 +40,13 @@ export function MobileNav({
         <span className="sr-only">{open ? dict.nav.closeMenu : dict.nav.openMenu}</span>
       </button>
       {open ? (
-        <div id="mobile-menu" className="absolute inset-x-0 top-full border-b border-white/10 bg-ink-950">
+        <div id="mobile-menu" className="fixed inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-bone/12 bg-coal">
           <nav aria-label={dict.nav.primary} className="rise flex flex-col px-5 py-4">
             {links.map((item) => (
               <Link
                 key={item.href}
                 href={`/${locale}${item.href}`}
-                className="press border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[1.5px]"
+                className="press border-b border-bone/12 py-4 font-display text-2xl"
                 onClick={() => setOpen(false)}
               >
                 {dict.nav[item.key]}
@@ -57,14 +57,14 @@ export function MobileNav({
             </div>
             <Link
               href={role === "ADMIN" ? `/${locale}/admin` : `/${locale}/account`}
-              className="press border-b border-white/10 py-4 text-sm font-semibold uppercase tracking-[1.5px]"
+              className="press border-b border-bone/12 py-4 font-display text-2xl"
               onClick={() => setOpen(false)}
             >
               {role === "ADMIN" ? dict.nav.admin : dict.nav.account}
             </Link>
             <button
               type="button"
-              className="press py-4 text-left text-sm font-semibold uppercase tracking-[1.5px]"
+              className="press py-4 text-left font-display text-2xl"
               onClick={() => {
                 setOpen(false);
                 window.dispatchEvent(new Event("jerky-cart-open"));

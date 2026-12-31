@@ -20,7 +20,7 @@ export default async function PrivacyPage({
 
   return (
     <>
-      <PageIntro eyebrow={dict.legal.draft} title={dict.legal.privacyTitle} />
+      <PageIntro note={dict.legal.draft} title={dict.legal.privacyTitle} />
       <PageBody>
         {dict.legal.privacyBody.map((paragraph) => (
           <p key={paragraph} className="max-w-2xl leading-relaxed">

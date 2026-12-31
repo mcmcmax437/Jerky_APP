@@ -1,6 +1,7 @@
 import { meatTypes } from "@/features/admin/recipe";
 import { prisma } from "@/lib/db/prisma";
 import type { Locale } from "@/lib/i18n/locales";
+import { ownPackshot } from "./packshots";
 import type { CatalogProduct } from "./types";
 
 const accents = new Set(["bone", "teriyaki", "chili"]);
@@ -54,7 +55,8 @@ export function toCatalogProduct(product: ProductRecord, locale: Locale): Catalo
     images: [...product.media]
       .sort((a, b) => a.sortOrder - b.sortOrder)
       .map((item) => ({
-        src: item.publicPath,
+        // Older rows point at another flavor's render, so a placeholder takes its own pack when there is one.
+        src: item.isPlaceholder ? (ownPackshot(product.slug) ?? item.publicPath) : item.publicPath,
         kind: item.kind,
         placeholder: item.isPlaceholder,
       })),

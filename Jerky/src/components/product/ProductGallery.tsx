@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PackPhoto } from "@/components/product/PackPhoto";
 
 export function ProductGallery({
   images,
@@ -29,41 +30,42 @@ export function ProductGallery({
   if (!current) return null;
 
   return (
-    <figure className="grid grid-cols-[4.25rem_minmax(0,1fr)] gap-3 sm:gap-4">
-      <div className="flex flex-col gap-3" role="tablist" aria-label={name}>
-        {images.map((image, index) => {
-          const selected = index === active;
-          return (
-            <button
-              key={`${image.src}-${image.kind}`}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              aria-label={`${index + 1}. ${caption}`}
-              onClick={() => setActive(index)}
-              className={`aspect-square overflow-hidden rounded-xl border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${
-                selected ? "border-[#c4a574]" : "border-white/15"
-              }`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={image.src} alt="" className="h-full w-full object-cover" />
-            </button>
-          );
-        })}
-      </div>
-      <div className="relative overflow-hidden rounded-2xl bg-ink-950">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={current.src} alt={`${caption} ${name}.`} className="aspect-[4/5] w-full object-cover sm:aspect-square" />
+    <figure className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:gap-4">
+      <div className="relative -mx-5 sm:mx-0">
+        <PackPhoto src={current.src} alt={`${caption} ${name}.`} className="mx-auto aspect-square w-[86%] sm:w-full" />
         <button
           type="button"
           aria-label={zoomLabel}
           onClick={() => setZoomed(true)}
-          className="absolute right-3 bottom-3 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-black/45 text-text-light"
+          className="absolute right-3 bottom-3 grid h-11 w-11 place-items-center rounded-full border border-bone/12 bg-black/45 text-bone"
         >
           <ZoomMark />
         </button>
       </div>
-      <figcaption className="col-span-2 text-sm text-text-light/60">{caption}</figcaption>
+      {images.length > 1 ? (
+        <div className="flex flex-wrap gap-3" role="tablist" aria-label={name}>
+          {images.map((image, index) => {
+            const selected = index === active;
+            return (
+              <button
+                key={`${image.src}-${image.kind}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-label={`${index + 1}. ${caption}`}
+                onClick={() => setActive(index)}
+                className={`h-16 w-16 overflow-hidden rounded-md border focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper ${
+                  selected ? "border-copper" : "border-bone/12"
+                }`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={image.src} alt="" className="h-full w-full object-cover" />
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+      <figcaption className="text-center text-xs text-ash">{caption}</figcaption>
       {zoomed ? (
         <button
           type="button"

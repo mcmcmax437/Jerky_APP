@@ -13,14 +13,14 @@ const analyticsOrigin = (() => {
 const analytics = analyticsOrigin ? ` ${analyticsOrigin}` : "";
 
 // Next.js inlines small bootstrap scripts and styles, so 'unsafe-inline' stays for now.
-// Icons come from the Hugeicons CDN (see app/layout.tsx). The QR scanner reads the camera into a blob: URL. Dev mode needs eval for fast refresh.
+// The QR scanner reads the camera into a blob: URL. Dev mode needs eval for fast refresh.
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${analytics}`,
-  "style-src 'self' 'unsafe-inline' https://use.hugeicons.com",
+  "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "media-src 'self' blob:",
-  "font-src 'self' data: https://*.hugeicons.com",
+  "font-src 'self' data:",
   `connect-src 'self'${isDev ? " ws:" : ""}${analytics}`,
   "object-src 'none'",
   "base-uri 'self'",

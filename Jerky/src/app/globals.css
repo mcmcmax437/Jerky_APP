@@ -1,21 +1,16 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), "Inter", sans-serif;
-  --font-display: var(--font-playfair), "Playfair Display", serif;
-  --color-ink-950: #101010;
-  --color-ink-900: #171717;
-  --color-ink-800: #242321;
-  --color-ivory-100: #f2eee7;
-  --color-ivory-200: #e6e0d6;
-  --color-paper-300: #c9c1b5;
-  --color-text-light: #f5f1ea;
-  --color-text-dark: #242321;
-  --color-copper: #a66e4b;
-  --color-chili: #8e3834;
-  --color-teriyaki: #9a704c;
-  --color-bone: #e6e0d6;
-  --color-muted: #85817a;
+  --font-sans: var(--font-onest), sans-serif;
+  --font-display: var(--font-garamond), "EB Garamond", serif;
+  /* Shop: the dark scene the pouches are photographed in. Copper and chili are the bars printed on the pack. */
+  --color-coal: #110f0e;
+  --color-soot: #1b1816;
+  --color-bone: #f1ece4;
+  --color-ash: #aca49a;
+  --color-copper: #c08457;
+  --color-chili: #e07a66;
+  --color-chili-bar: #b23e30;
   /* Admin panel: two base colours and one accent kept to about 5% of a screen. */
   --color-graphite: #18181b;
   --color-linen: #ece7df;
@@ -25,8 +20,7 @@
 
 /* The admin panel uses Onest for every face, headings included. */
 .admin-ui {
-  --font-playfair: var(--font-onest);
-  --font-inter: var(--font-onest);
+  --font-garamond: var(--font-onest);
   font-family: var(--font-onest), sans-serif;
   font-variant-numeric: tabular-nums;
 }
@@ -44,17 +38,17 @@ html {
 }
 
 body {
-  background: #f2eee7;
-  color: #242321;
-  font-family: var(--font-sans), "Inter", sans-serif;
+  background: #110f0e;
+  color: #f1ece4;
+  font-family: var(--font-onest), sans-serif;
   font-size: 16px;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: #a66e4b;
-  color: #f5f1ea;
+  background: #c08457;
+  color: #110f0e;
 }
 
 @keyframes rise-in {
@@ -69,21 +63,23 @@ body {
   }
 }
 
-.hero-frame {
-  height: 19rem;
-  aspect-ratio: auto;
+/* Pack renders fade into the page, so a pouch stands in the same dark room as the text. */
+.pack-fade {
+  mask-image:
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+
+.hero-shade {
+  background: linear-gradient(to bottom, rgba(17, 15, 14, 0.7), rgba(17, 15, 14, 0.35) 45%, rgba(17, 15, 14, 0) 60%, #110f0e);
 }
 
 @media (min-width: 768px) {
-  .hero-frame {
-    height: auto;
-    aspect-ratio: 8 / 3;
-  }
-}
-
-@media (min-width: 1600px) {
-  .hero-frame {
-    aspect-ratio: 7 / 2;
+  .hero-shade {
+    background:
+      linear-gradient(to bottom, rgba(17, 15, 14, 0) 80%, #110f0e),
+      linear-gradient(to right, rgba(17, 15, 14, 0.8), rgba(17, 15, 14, 0) 60%);
   }
 }
 

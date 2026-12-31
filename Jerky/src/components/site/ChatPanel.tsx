@@ -85,17 +85,17 @@ export function ChatPanel({
       <div className="grid gap-3">
         {notice ? <p className="text-sm text-chili">{notice}</p> : null}
         {messages.length === 0 ? (
-          <p className="text-sm text-text-dark/60">{copy.empty}</p>
+          <p className="text-sm text-ash">{copy.empty}</p>
         ) : (
           <ul className="grid gap-3">
             {messages.map((item) => (
               <li
                 key={item.id}
-                className={`rounded-xl px-4 py-3 text-sm ${
-                  item.admin ? "border border-copper/40 bg-copper/10" : "border border-ink-800/12 bg-white/70"
+                className={`rounded-md px-4 py-3 text-sm ${
+                  item.admin ? "border border-copper/40 bg-copper/10" : "border border-bone/12 bg-soot"
                 }`}
               >
-                <p className="text-[13px] font-semibold uppercase tracking-[1.5px] text-text-dark/60">
+                <p className="text-sm font-medium text-ash">
                   {item.admin ? <Icon name="shield-01" size={14} /> : null}
                   {labelOf(item)}
                 </p>
@@ -107,29 +107,29 @@ export function ChatPanel({
       </div>
 
       {closed ? (
-        <p className="mt-4 text-sm text-text-dark/60">{copy.live}</p>
+        <p className="mt-4 text-sm text-ash">{copy.live}</p>
       ) : (
         <form
           action={sendChatMessage}
-          className="relative grid gap-4 rounded-2xl border border-ink-800/10 bg-white/70 p-5"
+          className="relative mt-6 grid max-w-2xl gap-4 rounded-lg border border-bone/12 bg-soot p-5"
         >
           <input type="hidden" name="locale" value={locale} />
           <input type="hidden" name="t" value={id} />
           <label className="block" htmlFor="chat-question">
-            <span className="text-[13px] font-semibold uppercase tracking-[1.5px]">{copy.placeholder}</span>
+            <span className="text-sm font-medium">{copy.placeholder}</span>
             <textarea
               id="chat-question"
               name="message"
               rows={4}
               maxLength={1000}
               placeholder={copy.placeholder}
-              className="mt-2 w-full rounded-xl border border-ink-800/15 bg-white px-3 py-3 text-base text-text-dark outline-none placeholder:text-text-dark/40 focus-visible:border-ink-800"
+              className="mt-2 w-full rounded-md border border-bone/12 bg-soot px-3 py-3 text-base text-bone outline-none placeholder:text-ash focus-visible:border-bone/60"
             />
           </label>
           <Honeypot id="chat-company" value="" onChange={() => {}} />
           <button
             type="submit"
-            className="press w-fit bg-[#c4a574] px-6 py-3 text-[13px] font-semibold uppercase tracking-[1.5px] text-[#2a241f]"
+            className="press min-h-11 w-fit rounded-md bg-bone px-6 py-3 text-sm font-medium text-coal"
           >
             {copy.send}
           </button>
@@ -139,7 +139,7 @@ export function ChatPanel({
       <button
         type="button"
         onClick={() => setClosed(true)}
-        className="press w-fit rounded-full border border-ink-800/20 px-4 py-2 text-xs font-semibold uppercase tracking-[1.5px] text-text-dark/70"
+        className="press mt-4 min-h-11 w-fit rounded-md border border-bone/12 px-4 text-sm font-medium text-ash"
       >
         {copy.close}
       </button>

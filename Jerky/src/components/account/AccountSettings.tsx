@@ -17,7 +17,7 @@ type FormId = "name" | "email" | "password" | "support";
 type Message = { id: string; body: string; dateLabel: string };
 
 const fieldClass =
-  "mt-2 w-full rounded-xl border border-ink-800/15 bg-white px-3 py-3 text-base text-text-dark outline-none focus-visible:border-ink-800";
+  "mt-2 w-full rounded-md border border-bone/12 bg-soot px-3 py-3 text-base text-bone outline-none focus-visible:border-bone/60";
 
 export function AccountSettings({
   name,
@@ -85,11 +85,11 @@ export function AccountSettings({
   return (
     <section>
       <h2 className="font-display text-[42px] leading-[1.05] font-medium">{copy.settings}</h2>
-      <p className="mt-2 max-w-xl text-base text-text-dark/75">{copy.settingsBody}</p>
+      <p className="mt-2 max-w-xl text-base text-ash">{copy.settingsBody}</p>
 
       <div className="mt-6 grid max-w-xl gap-4">
         <form
-          className="grid gap-4 rounded-2xl border border-ink-800/10 bg-white/70 p-5"
+          className="grid gap-4 rounded-lg border border-bone/12 bg-soot p-5"
           onSubmit={(event) => {
             event.preventDefault();
             run("name", updateAccountName({ name: nameValue }));
@@ -101,7 +101,7 @@ export function AccountSettings({
         </form>
 
         <form
-          className="grid gap-4 rounded-2xl border border-ink-800/10 bg-white/70 p-5"
+          className="grid gap-4 rounded-lg border border-bone/12 bg-soot p-5"
           onSubmit={(event) => {
             event.preventDefault();
             run("email", updateAccountEmail({ email: emailValue, current: emailCurrent }), () => setEmailCurrent(""));
@@ -114,7 +114,7 @@ export function AccountSettings({
         </form>
 
         <form
-          className="grid gap-4 rounded-2xl border border-ink-800/10 bg-white/70 p-5"
+          className="grid gap-4 rounded-lg border border-bone/12 bg-soot p-5"
           onSubmit={(event) => {
             event.preventDefault();
             run("password", updateAccountPassword({ current, password, confirm }), () => {
@@ -133,7 +133,7 @@ export function AccountSettings({
         </form>
 
         <form
-          className="relative grid gap-4 rounded-2xl border border-ink-800/10 bg-white/70 p-5"
+          className="relative grid gap-4 rounded-lg border border-bone/12 bg-soot p-5"
           onSubmit={(event) => {
             event.preventDefault();
             run("support", sendSupportMessage({ message, company }), () => {
@@ -143,12 +143,12 @@ export function AccountSettings({
           }}
         >
           <h3 className="font-display text-[28px] leading-none font-medium">{copy.support}</h3>
-          <p className="text-base text-text-dark/75">{copy.supportBody}</p>
+          <p className="text-base text-ash">{copy.supportBody}</p>
           <label className="block" htmlFor="account-support">
-            <span className="text-[13px] font-semibold uppercase tracking-[1.5px]">{copy.message}</span>
+            <span className="text-sm font-medium">{copy.message}</span>
             <textarea id="account-support" value={message} rows={5} maxLength={2000} onChange={(event) => setMessage(event.target.value)} className={fieldClass} />
           </label>
-          {error("message", "support") ? <p className="text-sm text-[#8a3b32]">{error("message", "support")}</p> : null}
+          {error("message", "support") ? <p className="text-sm text-chili">{error("message", "support")}</p> : null}
           <Honeypot id="support-company" value={company} onChange={setCompany} />
           <Save pending={busy === "support"} label={copy.send} pendingLabel={pendingLabel} />
           <Status saved={saved === "support"} failed={error("failed", "support") ?? error("locked", "support")} savedLabel={copy.sent} />
@@ -157,8 +157,8 @@ export function AccountSettings({
               <h4 className="font-display text-[22px] leading-none font-medium">{copy.yourMessages}</h4>
               <ul className="mt-3 grid gap-2">
                 {messages.map((item) => (
-                  <li key={item.id} className="rounded-xl border border-ink-800/10 px-3 py-3">
-                    <p className="text-sm text-text-dark/55">{item.dateLabel}</p>
+                  <li key={item.id} className="rounded-md border border-bone/12 px-3 py-3">
+                    <p className="text-sm text-ash">{item.dateLabel}</p>
                     <p className="mt-1 whitespace-pre-wrap text-base">{item.body}</p>
                   </li>
                 ))}
@@ -190,9 +190,9 @@ function Field({
 }) {
   return (
     <label className="block" htmlFor={id}>
-      <span className="text-[13px] font-semibold uppercase tracking-[1.5px]">{label}</span>
+      <span className="text-sm font-medium">{label}</span>
       <input id={id} type={type} value={value} autoComplete={autoComplete} onChange={(event) => onChange(event.target.value)} className={fieldClass} />
-      {error ? <span className="mt-2 block text-sm text-[#8a3b32]">{error}</span> : null}
+      {error ? <span className="mt-2 block text-sm text-chili">{error}</span> : null}
     </label>
   );
 }
@@ -202,7 +202,7 @@ function Save({ pending, label, pendingLabel }: { pending: boolean; label: strin
     <button
       type="submit"
       disabled={pending}
-      className="press w-fit bg-[#c4a574] px-6 py-3 text-[13px] font-semibold uppercase tracking-[1.5px] text-[#2a241f] disabled:opacity-45"
+      className="press min-h-11 w-fit rounded-md bg-bone px-6 py-3 text-sm font-medium text-coal disabled:opacity-45"
     >
       {pending ? pendingLabel : label}
     </button>
@@ -210,7 +210,7 @@ function Save({ pending, label, pendingLabel }: { pending: boolean; label: strin
 }
 
 function Status({ saved, failed, savedLabel }: { saved: boolean; failed: string | null; savedLabel: string }) {
-  if (saved) return <p className="text-sm text-emerald-700">{savedLabel}</p>;
-  if (failed) return <p className="text-sm text-[#8a3b32]">{failed}</p>;
+  if (saved) return <p className="text-sm text-emerald-400">{savedLabel}</p>;
+  if (failed) return <p className="text-sm text-chili">{failed}</p>;
   return null;
 }

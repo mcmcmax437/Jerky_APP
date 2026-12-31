@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "JERKY",
-    "description": "Lokalny prototyp marki beef jerky. Robocza nazwa, paczki po 100 g, bez płatności i bez niepotwierdzonego składu."
+    "description": "Suszona wołowina w paczkach po 100 g: klasyczna, słodko-słona i ostra."
   },
   "nav": {
     "shop": "Sklep",
@@ -23,12 +23,12 @@
     "privacy": "Prywatność",
     "terms": "Warunki",
     "languages": "Języki",
-    "tagline": "Bez kompromisów. Tylko dobry smak."
+    "tagline": "Bez kompromisów. Tylko dobry smak.",
+    "label": "Menu w stopce"
   },
   "home": {
-    "eyebrow": "Rzemieślnicze beef jerky",
-    "title": "Wybierz swój smak",
-    "lede": "100 g w każdej paczce.",
+    "title": "Suszona wołowina",
+    "lede": "Klasyczna, słodko-słona albo ostra. W paczkach po 100 g.",
     "filtersLabel": "Smaki",
     "all": "Wszystkie",
     "classic": "Klasyczne",
@@ -45,12 +45,13 @@
       "original": "Klasyczny, wyrazisty smak wołowiny z czosnkiem i czarnym pieprzem. Sprawdzona receptura.",
       "teriyaki": "Słodko-słony smak z nutą imbiru i sosu sojowego. Idealna równowaga aromatu i delikatnej słodyczy.",
       "hot-chili": "Pikantna receptura z papryką chili i cayenne. Dla tych, którzy lubią mocniejsze wrażenia."
-    }
+    },
+    "action": "Wybierz smak",
+    "flavorsTitle": "Smaki"
   },
   "shop": {
-    "eyebrow": "Katalog",
     "title": "Sklep",
-    "lede": "Paczki po 100 g. Ceny jeszcze nie ustalono.",
+    "lede": "Wybierz smak i rozmiar paczki. Ceny podamy przed otwarciem.",
     "view": "Zobacz",
     "all": "Wszystkie",
     "viewGrid": "Karty",
@@ -73,13 +74,13 @@
     "weight": "Masa netto",
     "add": "Dodaj do koszyka",
     "added": "Dodano do koszyka.",
-    "addNote": "Pozycja zostaje w koszyku tej przeglądarki. Zamówienie testowe nie pobiera płatności i nie jest wysyłane.",
+    "addNote": "Sklep przygotowuje się do otwarcia. Zamówienia są na razie testowe, bez płatności.",
     "ingredientsTitle": "Skład, alergeny, wartość odżywcza",
-    "ingredientsBody": "Te informacje zostaną opublikowane dopiero po potwierdzeniu receptury i obliczeń. Nie podajemy ich z góry.",
+    "ingredientsBody": "Skład i alergeny opublikujemy, gdy tylko zatwierdzimy recepturę.",
     "storageTitle": "Przechowywanie",
-    "storageBody": "Warunki przechowywania i termin przydatności podamy po zatwierdzeniu procesu.",
+    "storageBody": "Warunki przechowywania i termin przydatności podamy przed rozpoczęciem sprzedaży.",
     "reviewsTitle": "Opinie",
-    "reviewsEmpty": "Nie ma jeszcze zatwierdzonych opinii.",
+    "reviewsEmpty": "Nie ma jeszcze opinii.",
     "related": "Pozostałe smaki",
     "size": "Rozmiar",
     "packSize": "Rozmiar opakowania",
@@ -87,71 +88,61 @@
     "tabDescription": "Opis",
     "tabIngredients": "Skład",
     "tabNutrition": "Wartość odżywcza",
-    "nutritionBody": "Wartość odżywcza zostanie opublikowana dopiero po potwierdzeniu obliczeń. Nie podajemy jej z góry.",
+    "nutritionBody": "Wartość odżywczą opublikujemy razem ze składem.",
     "zoom": "Powiększ zdjęcie",
-    "placeholder": "Szkic koncepcyjny. To nie jest zdjęcie produktu ani gotowe opakowanie.",
-    "back": "Wróć do sklepu"
+    "placeholder": "Szkic opakowania",
+    "back": "Wróć do sklepu",
+    "addShort": "Do koszyka",
+    "addedShort": "Dodano"
   },
   "story": {
-    "eyebrow": "Historia",
-    "title": "Marka bez ostatecznej nazwy.",
+    "title": "Najważniejszy jest produkt",
     "paragraphs": [
-      "To lokalna podstawa przyszłej marki beef jerky. Nazwa, znak i opakowanie są robocze i mają dać się później wymienić.",
-      "Na pierwszym miejscu jest sam produkt: smak, tekstura i spokojna fotografia. Bez kowbojskiego sztafażu i bez głośnych obietnic.",
-      "Receptury, próby i koszty partii zostają w prywatnym warsztacie. Na stronie widać tylko to, co można już pokazać uczciwie.",
-      "Pierwszy rynek to Polska. Polski jest językiem domyślnym."
+      "Smak, tekstura i spokojna forma. Bez kowbojskiego sztafażu i bez głośnych obietnic.",
+      "Receptury sprawdzamy we własnym warsztacie. Na stronie pokazujemy tylko to, co można już powiedzieć uczciwie.",
+      "Zaczynamy od Polski. Nazwa i opakowanie mogą się jeszcze zmienić przed otwarciem."
     ]
   },
   "faq": {
-    "eyebrow": "FAQ",
     "title": "Pytania",
-    "lede": "Krótkie odpowiedzi o tej lokalnej wersji. Nie zastępują etykiety ani regulaminu sprzedaży.",
+    "lede": "Krótko o zamówieniach, paczkach i składzie.",
     "items": [
       {
         "q": "Czy można już kupić?",
-        "a": "Można złożyć tylko lokalne zamówienie testowe na tym komputerze. Płatności i wysyłki nie ma."
+        "a": "Jeszcze nie. Sklep przygotowuje się do otwarcia, dlatego zamówienia są na razie testowe: bez płatności i bez wysyłki."
       },
       {
-        "q": "Jaka jest masa paczki?",
-        "a": "Planowany format detaliczny to 100 g na jedną paczkę."
+        "q": "Ile waży paczka?",
+        "a": "Podstawowy format to 100 g. Na stronie smaku można wybrać też inny rozmiar."
       },
       {
         "q": "Jaki jest skład?",
-        "a": "Skład, alergeny i wartość odżywcza nie są publikowane, dopóki receptura nie zostanie potwierdzona."
+        "a": "Skład, alergeny i wartość odżywczą opublikujemy, gdy tylko zatwierdzimy recepturę."
       },
       {
         "q": "Dlaczego nie ma ocen?",
-        "a": "Publiczna średnia liczy się tylko z zatwierdzonych opinii. Takich opinii jeszcze nie ma. Oceny warsztatowe nie są widoczne dla kupujących."
+        "a": "Pokazujemy tylko opinie klientów, którzy otrzymali zamówienie. Na razie ich nie ma."
       },
       {
-        "q": "W jakiej walucie?",
-        "a": "PLN. Kwota będzie formatowana według języka strony, gdy cena zostanie ustalona."
+        "q": "W jakiej walucie są ceny?",
+        "a": "W złotych (PLN)."
       }
     ]
   },
   "contact": {
-    "eyebrow": "Kontakt",
-    "title": "Dane pojawią się przed sprzedażą.",
-    "lede": "Adres, telefon i e-mail firmy nie są jeszcze ustalone. Ta strona ich nie wymyśla.",
-    "name": "Imię",
-    "email": "E-mail",
-    "message": "Wiadomość",
-    "example": {
-      "name": "Anna Kowalska",
-      "email": "anna@example.com",
-      "message": "Chcę wiedzieć, kiedy pojawi się smak Original."
-    },
-    "disabledNote": "Formularz jest wyłączony. Nic nie zostaje zapisane i nic nie jest wysyłane."
+    "title": "Napisz do nas",
+    "lede": "Zadaj pytanie na czacie. Odpowiedź pojawi się w tym samym miejscu. Telefon i adres dodamy przed otwarciem.",
+    "action": "Otwórz czat"
   },
   "chat": {
-    "open": "Need some help?",
-    "title": "Help chat",
-    "lede": "Ask here. An admin answers in the panel.",
-    "placeholder": "Type your question",
-    "send": "Send",
-    "close": "Close chat",
-    "live": "Answers appear here.",
-    "empty": "No questions yet."
+    "open": "Masz pytanie? Napisz do nas",
+    "title": "Czat",
+    "lede": "Napisz pytanie, a odpowiedź pojawi się na tej stronie.",
+    "placeholder": "Twoje pytanie",
+    "send": "Wyślij",
+    "close": "Zamknij czat",
+    "live": "Odpowiedzi pojawiają się tutaj.",
+    "empty": "Nie ma jeszcze wiadomości."
   },
   "legal": {
     "draft": "Szkic. To nie jest zatwierdzony dokument prawny.",
@@ -173,7 +164,6 @@
     "comingSoon": "Wkrótce"
   },
   "cart": {
-    "eyebrow": "Koszyk",
     "title": "Koszyk",
     "empty": "Koszyk jest pusty.",
     "toShop": "Przejdź do sklepu",
@@ -181,16 +171,15 @@
     "remove": "Usuń",
     "subtotal": "Suma",
     "total": "Razem",
-    "pricePending": "Cena sprzedaży nie jest ustalona, więc kwota nie jest liczona. Zapisujemy ilość.",
+    "pricePending": "Cena nie jest jeszcze ustalona, więc nie liczymy kwoty.",
     "checkout": "Złóż zamówienie testowe",
-    "note": "To nie jest sprzedaż. Nic nie jest opłacane ani wysyłane.",
+    "note": "Zamówienia są na razie testowe: bez płatności i bez wysyłki.",
     "view": "Do koszyka",
     "close": "Zamknij"
   },
   "checkout": {
-    "eyebrow": "Zamówienie testowe",
-    "title": "Dane do testu",
-    "lede": "Pola służą tylko do sprawdzenia scenariusza na tym komputerze. Nie wysyłamy ich nigdzie.",
+    "title": "Zamówienie testowe",
+    "lede": "Sklep nie jest jeszcze otwarty. Nie pobieramy płatności i nic nie wysyłamy.",
     "name": "Imię i nazwisko",
     "email": "E-mail",
     "phone": "Telefon",
@@ -221,31 +210,28 @@
     }
   },
   "order": {
-    "eyebrow": "Zamówienie testowe",
-    "title": "Zapisane lokalnie",
-    "banner": "To lokalne zamówienie testowe. Płatność nie jest pobierana, a zamówienie nie trafia do sprzedawcy ani do firmy kurierskiej.",
+    "title": "Zamówienie zapisane",
+    "banner": "To zamówienie testowe. Nie pobieramy płatności, wysyłki jeszcze nie ma.",
     "number": "Numer",
     "status": "TEST",
     "date": "Data",
     "back": "Wróć do sklepu"
   },
   "auth": {
-    "loginEyebrow": "Konto lokalne",
-    "loginTitle": "Wejście",
-    "loginLede": "Konto działa tylko na tym komputerze. Nie wysyłamy e-maila i nie łączymy go z płatnością.",
-    "registerEyebrow": "Konto lokalne",
+    "loginTitle": "Logowanie",
+    "loginLede": "Aby zobaczyć swoje zamówienia i dodawać opinie.",
     "registerTitle": "Rejestracja",
-    "registerLede": "Zapisujemy imię, e-mail i skrót hasła w lokalnej bazie. Hasło nie jest wysyłane.",
+    "registerLede": "Konto pozwala zobaczyć swoje zamówienia i dodawać opinie.",
     "name": "Imię i nazwisko",
     "email": "E-mail",
     "password": "Hasło",
     "confirm": "Powtórz hasło",
-    "submitLogin": "Wejdź",
+    "submitLogin": "Zaloguj się",
     "submitRegister": "Utwórz konto",
     "pending": "Zapisywanie…",
     "haveAccount": "Masz już konto?",
     "needAccount": "Nie masz konta?",
-    "logout": "Wyjdź",
+    "logout": "Wyloguj się",
     "example": {
       "name": "Anna Kowalska",
       "email": "anna@example.com",
@@ -266,7 +252,7 @@
   "account": {
     "eyebrow": "Moje konto",
     "title": "Twoje konto",
-    "lede": "Zamówienia testowe powiązane z tym kontem. To nadal nie jest sprzedaż.",
+    "lede": "Tu są Twoje zamówienia. Na razie są testowe.",
     "welcome": "Witamy,",
     "overview": "Przegląd konta",
     "empty": "Nie ma jeszcze zamówień na tym koncie.",

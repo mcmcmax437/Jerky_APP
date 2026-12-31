@@ -41,9 +41,9 @@ export type Dictionary = {
     terms: string;
     languages: string;
     tagline: string;
+    label: string;
   };
   home: {
-    eyebrow: string;
     title: string;
     lede: string;
     filtersLabel: string;
@@ -63,9 +63,10 @@ export type Dictionary = {
       teriyaki: string;
       "hot-chili": string;
     };
+    action: string;
+    flavorsTitle: string;
   };
   shop: {
-    eyebrow: string;
     title: string;
     lede: string;
     view: string;
@@ -108,27 +109,22 @@ export type Dictionary = {
     zoom: string;
     placeholder: string;
     back: string;
+    addShort: string;
+    addedShort: string;
   };
   story: {
-    eyebrow: string;
     title: string;
     paragraphs: string[];
   };
   faq: {
-    eyebrow: string;
     title: string;
     lede: string;
     items: FaqItem[];
   };
   contact: {
-    eyebrow: string;
     title: string;
     lede: string;
-    name: string;
-    email: string;
-    message: string;
-    example: { name: string; email: string; message: string };
-    disabledNote: string;
+    action: string;
   };
   chat: {
     open: string;
@@ -151,7 +147,6 @@ export type Dictionary = {
     comingSoon: string;
   };
   cart: {
-    eyebrow: string;
     title: string;
     empty: string;
     toShop: string;
@@ -166,7 +161,6 @@ export type Dictionary = {
     close: string;
   };
   checkout: {
-    eyebrow: string;
     title: string;
     lede: string;
     name: string;
@@ -199,7 +193,6 @@ export type Dictionary = {
     };
   };
   order: {
-    eyebrow: string;
     title: string;
     banner: string;
     number: string;
@@ -208,10 +201,8 @@ export type Dictionary = {
     back: string;
   };
   auth: {
-    loginEyebrow: string;
     loginTitle: string;
     loginLede: string;
-    registerEyebrow: string;
     registerTitle: string;
     registerLede: string;
     name: string;

@@ -30,7 +30,7 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dictionary })
       <div className="max-w-xl">
         <p className="text-lg">{dict.cart.empty}</p>
         <div className="mt-8">
-          <Button href={`/${locale}/shop`} tone="light">
+          <Button href={`/${locale}/shop`}>
             {dict.cart.toShop}
           </Button>
         </div>
@@ -39,8 +39,8 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dictionary })
   }
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
-      <ul className="rise divide-y divide-ink-800/10 border-y border-ink-800/10">
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <ul className="rise divide-y divide-bone/12 border-y border-bone/12">
         {lines.map((line) => {
           const priced =
             quote?.lines.find((item) => item.slug === line.slug && item.size === line.size) ??
@@ -51,21 +51,16 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dictionary })
             <li key={`${line.slug}-${line.size ?? "plain"}`} className="grid gap-4 py-6 sm:grid-cols-[96px_minmax(0,1fr)_auto] sm:items-center">
               {priced?.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={priced.image} alt="" className="h-24 w-24 bg-ink-950 object-cover" />
+                <img src={priced.image} alt="" className="h-24 w-24 bg-coal object-cover" />
               ) : (
-                <div className="h-24 w-24 bg-ink-800" />
+                <div className="h-24 w-24 bg-soot" />
               )}
               <div>
-                <h2 className="font-display text-[28px] leading-none font-medium md:text-[34px]">
+                <h2 className="font-display text-[28px] leading-none font-normal tracking-[0.03em] md:text-[34px]">
                   {priced?.name ?? line.slug}
-                  {line.size ? (
-                    <span className="ml-3 align-middle font-sans text-[13px] font-semibold tracking-[1.5px]">
-                      {formatWeight(Number(line.size), locale)}
-                    </span>
-                  ) : null}
                 </h2>
-                <p className="mt-1 text-sm text-text-dark/70">
-                  {formatWeight(priced?.netWeightG ?? 100, locale)}
+                <p className="mt-1 text-sm text-ash">
+                  {formatWeight(line.size ? Number(line.size) : (priced?.netWeightG ?? 100), locale)}
                 </p>
                 <label className="mt-4 flex items-center gap-3 text-sm">
                   <span>{dict.cart.quantity}</span>
@@ -75,7 +70,7 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dictionary })
                     max={20}
                     value={line.quantity}
                     onChange={(event) => setQuantity(line.slug, Number(event.target.value), line.size)}
-                    className="w-20 border border-ink-800/20 bg-ivory-100 px-3 py-2 tabular-nums outline-none focus-visible:border-ink-800"
+                    className="h-11 w-20 rounded-md border border-bone/12 bg-soot px-3 py-2 tabular-nums outline-none focus-visible:border-bone/60"
                   />
                 </label>
               </div>
@@ -88,7 +83,7 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dictionary })
                 <button
                   type="button"
                   onClick={() => remove(line.slug, line.size)}
-                  className="text-[13px] font-semibold uppercase tracking-[1.5px] text-text-dark/70 hover:text-text-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
+                  className="min-h-11 text-sm font-medium text-ash hover:text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
                 >
                   {dict.cart.remove}
                 </button>
@@ -97,9 +92,9 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dictionary })
           );
         })}
       </ul>
-      <aside className="h-fit border border-ink-800/10 bg-ivory-200 p-5">
+      <aside className="h-fit rounded-lg border border-bone/12 bg-soot p-5">
         <div className="flex items-center justify-between gap-4">
-          <span className="text-[13px] font-semibold uppercase tracking-[1.5px]">{dict.cart.total}</span>
+          <span className="text-sm font-medium">{dict.cart.total}</span>
           <Price
             amountMinor={quote?.totalMinor ?? null}
             locale={locale}
@@ -107,15 +102,15 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dictionary })
           />
         </div>
         {quote?.pricePending ? (
-          <p className="mt-4 text-base leading-relaxed text-text-dark/80">{dict.cart.pricePending}</p>
+          <p className="mt-4 text-base leading-relaxed text-ash">{dict.cart.pricePending}</p>
         ) : null}
-        <p className="mt-4 text-base leading-relaxed text-text-dark/80">{dict.cart.note}</p>
+        <p className="mt-4 text-base leading-relaxed text-ash">{dict.cart.note}</p>
         <div className="mt-6">
-          <Button href={`/${locale}/checkout`} tone="light" className="w-full">
+          <Button href={`/${locale}/checkout`} className="w-full">
             {dict.cart.checkout}
           </Button>
         </div>
-        <Link href={`/${locale}/shop`} className="mt-4 inline-block text-[13px] font-semibold uppercase tracking-[1.5px]">
+        <Link href={`/${locale}/shop`} className="mt-2 inline-flex min-h-11 items-center text-sm font-medium">
           {dict.cart.toShop}
         </Link>
       </aside>

@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "JERKY",
-    "description": "A local beef jerky brand prototype. Working name, 100 g packs, no payments and no unconfirmed ingredients."
+    "description": "Beef jerky in 100 g packs: classic, sweet-salty, and hot."
   },
   "nav": {
     "shop": "Shop",
@@ -23,12 +23,12 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "languages": "Languages",
-    "tagline": "No compromise. Only a good flavor."
+    "tagline": "No compromise. Only a good flavor.",
+    "label": "Footer"
   },
   "home": {
-    "eyebrow": "Craft beef jerky",
-    "title": "Choose your flavor",
-    "lede": "100 g in every pack.",
+    "title": "Beef jerky, plain and simple",
+    "lede": "Classic, sweet-salty, or hot. In 100 g packs.",
     "filtersLabel": "Flavors",
     "all": "All",
     "classic": "Classic",
@@ -45,12 +45,13 @@
       "original": "A classic, vivid beef flavor with garlic and black pepper. A checked recipe.",
       "teriyaki": "Sweet-salty, with a note of ginger and soy sauce. A balance of aroma and gentle sweetness.",
       "hot-chili": "A hot recipe with chili and cayenne. For people who want a stronger hit."
-    }
+    },
+    "action": "Choose a flavor",
+    "flavorsTitle": "Flavors"
   },
   "shop": {
-    "eyebrow": "Catalog",
     "title": "Shop",
-    "lede": "100 g packs. The price is not set yet.",
+    "lede": "Pick a flavor and a pack size. Prices will be here before we open.",
     "view": "View",
     "all": "All products",
     "viewGrid": "Cards",
@@ -73,13 +74,13 @@
     "weight": "Net weight",
     "add": "Add to cart",
     "added": "Added to the cart.",
-    "addNote": "The item stays in this browser’s cart. A test order takes no payment and is not sent anywhere.",
+    "addNote": "The shop is getting ready to open. Orders are test orders for now, with no payment.",
     "ingredientsTitle": "Ingredients, allergens, nutrition",
-    "ingredientsBody": "These details will be published only after the recipe and the calculations are confirmed. They are not invented ahead of that.",
+    "ingredientsBody": "We will publish the ingredients and allergens as soon as the recipe is approved.",
     "storageTitle": "Storage",
-    "storageBody": "Storage conditions and shelf life will be published after the process is approved.",
+    "storageBody": "Storage conditions and shelf life will be listed before sales start.",
     "reviewsTitle": "Reviews",
-    "reviewsEmpty": "There are no approved reviews yet.",
+    "reviewsEmpty": "There are no reviews yet.",
     "related": "Other flavors",
     "size": "Size",
     "packSize": "Pack size",
@@ -87,71 +88,61 @@
     "tabDescription": "Description",
     "tabIngredients": "Ingredients",
     "tabNutrition": "Nutrition",
-    "nutritionBody": "Nutrition will be published only after the calculations are confirmed. It is not invented ahead of that.",
+    "nutritionBody": "We will publish nutrition together with the ingredients.",
     "zoom": "Enlarge photo",
-    "placeholder": "Concept sketch. This is not a product photograph or finished packaging.",
-    "back": "Back to the shop"
+    "placeholder": "Packaging sketch",
+    "back": "Back to the shop",
+    "addShort": "Add to cart",
+    "addedShort": "Added"
   },
   "story": {
-    "eyebrow": "Our Story",
-    "title": "A brand without a final name.",
+    "title": "The product comes first",
     "paragraphs": [
-      "This is the local foundation of a future beef jerky brand. The name, mark, and pack are temporary and meant to be replaced.",
-      "The product comes first: flavor, texture, and quiet photography. No cowboy costume and no loud promises.",
-      "Recipes, trials, and batch costs stay in a private workshop. The site shows only what can already be said honestly.",
-      "The first market is Poland. Polish is the default language."
+      "Flavor, texture, and a quiet look. No cowboy costume and no loud promises.",
+      "We test the recipes in our own workshop. The site shows only what can already be said honestly.",
+      "We are starting in Poland. The name and the pack may still change before we open."
     ]
   },
   "faq": {
-    "eyebrow": "FAQ",
     "title": "Questions",
-    "lede": "Short answers about this local version. They do not replace a label or terms of sale.",
+    "lede": "Short answers about orders, packs, and ingredients.",
     "items": [
       {
-        "q": "Can this be bought yet?",
-        "a": "You can save only a local test order on this computer. There is no payment and no shipping."
+        "q": "Can I buy it yet?",
+        "a": "Not yet. The shop is getting ready to open, so orders are test orders for now: no payment and no delivery."
       },
       {
-        "q": "What is the pack weight?",
-        "a": "The planned retail format is 100 g per pack."
+        "q": "How much is in a pack?",
+        "a": "The main format is 100 g. You can pick another size on the flavor page."
       },
       {
         "q": "What is in it?",
-        "a": "Ingredients, allergens, and nutrition stay unpublished until the recipe is confirmed."
+        "a": "We will publish ingredients, allergens, and nutrition as soon as the recipe is approved."
       },
       {
         "q": "Why are there no ratings?",
-        "a": "A public average uses approved reviews only. There are none yet. Workshop scores are not shown to customers."
+        "a": "We show only reviews from customers who received an order. There are none yet."
       },
       {
-        "q": "Which currency?",
-        "a": "PLN. The amount will be formatted for the page language once a price is set."
+        "q": "Which currency are the prices in?",
+        "a": "Polish zloty (PLN)."
       }
     ]
   },
   "contact": {
-    "eyebrow": "Contact",
-    "title": "Details will be published before any sale.",
-    "lede": "The company address, phone, and email are not set. This page does not invent them.",
-    "name": "Name",
-    "email": "Email",
-    "message": "Message",
-    "example": {
-      "name": "Anna Kowalska",
-      "email": "anna@example.com",
-      "message": "I want to know when the Original flavor will be available."
-    },
-    "disabledNote": "The form is switched off. Nothing is stored and nothing is sent."
+    "title": "Write to us",
+    "lede": "Ask a question in the chat and the answer will appear there. We will add a phone number and an address before we open.",
+    "action": "Open the chat"
   },
   "chat": {
-    "open": "Need some help?",
-    "title": "Help chat",
-    "lede": "Ask here. An admin answers in the panel.",
-    "placeholder": "Type your question",
+    "open": "Have a question? Write to us",
+    "title": "Chat",
+    "lede": "Write your question and the answer will appear on this page.",
+    "placeholder": "Your question",
     "send": "Send",
     "close": "Close chat",
     "live": "Answers appear here.",
-    "empty": "No questions yet."
+    "empty": "No messages yet."
   },
   "legal": {
     "draft": "Draft. This is not an approved legal document.",
@@ -173,7 +164,6 @@
     "comingSoon": "Coming soon"
   },
   "cart": {
-    "eyebrow": "Cart",
     "title": "Cart",
     "empty": "The cart is empty.",
     "toShop": "Go to the shop",
@@ -181,16 +171,15 @@
     "remove": "Remove",
     "subtotal": "Subtotal",
     "total": "Total",
-    "pricePending": "The retail price is not set, so no amount is calculated. The quantity is saved.",
+    "pricePending": "The price is not set yet, so there is no total.",
     "checkout": "Place a test order",
-    "note": "This is not a sale. Nothing is paid or shipped.",
+    "note": "Orders are test orders for now: no payment and no delivery.",
     "view": "View cart",
     "close": "Close"
   },
   "checkout": {
-    "eyebrow": "Test order",
-    "title": "Details for the test",
-    "lede": "These fields only exercise the scenario on this computer. They are not sent anywhere.",
+    "title": "Test order",
+    "lede": "The shop is not open yet. We take no payment and ship nothing.",
     "name": "Name",
     "email": "Email",
     "phone": "Phone",
@@ -221,21 +210,18 @@
     }
   },
   "order": {
-    "eyebrow": "Test order",
-    "title": "Saved locally",
-    "banner": "This is a local test order. No payment is taken, and the order is not passed to a seller or a delivery service.",
+    "title": "Order saved",
+    "banner": "This is a test order. We take no payment, and there is no delivery yet.",
     "number": "Number",
     "status": "TEST",
     "date": "Date",
     "back": "Back to the shop"
   },
   "auth": {
-    "loginEyebrow": "Local account",
     "loginTitle": "Sign in",
-    "loginLede": "The account works only on this computer. No email is sent, and it is not connected to a payment.",
-    "registerEyebrow": "Local account",
+    "loginLede": "To see your orders and leave reviews.",
     "registerTitle": "Register",
-    "registerLede": "We store the name, email, and a password hash in the local database. The password is not sent anywhere.",
+    "registerLede": "An account lets you see your orders and leave reviews.",
     "name": "Name",
     "email": "Email",
     "password": "Password",
@@ -266,7 +252,7 @@
   "account": {
     "eyebrow": "My account",
     "title": "Your account",
-    "lede": "Test orders linked to this account. This is still not a sale.",
+    "lede": "Your orders are here. They are test orders for now.",
     "welcome": "Welcome,",
     "overview": "Account overview",
     "empty": "There are no orders on this account yet.",

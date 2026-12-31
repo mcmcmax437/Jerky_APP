@@ -19,14 +19,14 @@ export function Header({
   role: "CUSTOMER" | "ADMIN" | null;
 }) {
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-ink-950 text-text-light">
+    <header className="sticky top-0 z-50 border-b border-bone/12 bg-coal text-bone">
       <Container className="relative flex h-16 items-center justify-between gap-4 lg:h-[4.75rem]">
         <Link
           href={`/${locale}`}
           aria-label={dict.nav.home}
-          className="relative z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-copper"
+          className="relative z-10 flex h-11 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-copper"
         >
-          <LogoLockup compact />
+          <LogoLockup />
         </Link>
         <div className="absolute top-1/2 left-1/2 hidden -translate-x-1/2 -translate-y-1/2 lg:block">
           <SiteNav locale={locale} dict={dict} />
@@ -35,7 +35,7 @@ export function Header({
           <div className="hidden lg:block">
             <LanguageSwitcher locale={locale} label={dict.nav.language} />
           </div>
-          <span className="hidden h-5 w-px bg-white/15 lg:block" aria-hidden="true" />
+          <span className="hidden h-5 w-px bg-soot lg:block" aria-hidden="true" />
           <Link
             href={role === "ADMIN" ? `/${locale}/admin` : `/${locale}/account`}
             aria-label={role === "ADMIN" ? dict.nav.admin : dict.nav.account}
